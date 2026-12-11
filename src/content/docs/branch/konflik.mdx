@@ -1,0 +1,158 @@
+---
+title: Menyelesaikan Konflik
+description: Memahami kenapa merge bisa berhenti karena konflik, membaca penanda konflik, menyelesaikannya, atau membatalkan merge dengan git merge --abort.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Rani menaikkan harga kopi susu jadi 20000 di branch `harga-baru`. Di hari yang sama, Budi mengubah baris yang sama jadi 19000 langsung di `main`, sekalian menaikkan harga roti bakar. Git nggak bisa menebak harga mana yang benar, jadi merge-nya bakal berhenti dan bertanya.
+
+Blok berikut menyiapkan kondisi itu. Jalankan dari folder yang belum berisi `kedai-kopi`:
+
+<details>
+<summary>Siapkan repo latihan</summary>
+
+```bash
+mkdir kedai-kopi && cd kedai-kopi
+git init -q
+echo "# Kedai Kopi Rani" > README.md
+printf 'Kopi susu 18000\nEs teh 8000\nRoti bakar 15000\n' > menu.txt
+git add . && git commit -q -m "Mulai proyek kedai kopi"
+git switch -q -c harga-baru
+printf 'Kopi susu 20000\nEs teh 8000\nRoti bakar 15000\n' > menu.txt
+git commit -q -am "Naikkan harga kopi susu jadi 20000"
+git switch -q main
+printf 'Kopi susu 19000\nEs teh 8000\nRoti bakar 16000\n' > menu.txt
+git -c user.name=Budi -c user.email=budi@example.com commit -q -am "Sesuaikan harga kopi susu dan roti bakar"
+```
+
+</details>
+
+## Saat merge berhenti
+
+Dari `main`, gabungkan `harga-baru`:
+
+```bash
+git merge harga-baru
+```
+
+```text
+Auto-merging menu.txt
+CONFLICT (content): Merge conflict in menu.txt
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+Merge-nya belum selesai. `git status` menjelaskan posisimu sekarang:
+
+```bash
+git status
+```
+
+```text
+On branch main
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+        both modified:   menu.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+`both modified` berarti kedua branch mengubah `menu.txt` di tempat yang sama. Petunjuk dalam kurung udah menyebut dua jalan keluarnya: selesaikan konfliknya lalu commit, atau batalkan merge-nya.
+
+## Penanda konflik
+
+Git menulis kedua versi langsung ke dalam file:
+
+```bash
+cat menu.txt
+```
+
+```text
+<<<<<<< HEAD
+Kopi susu 19000
+=======
+Kopi susu 20000
+>>>>>>> harga-baru
+Es teh 8000
+Roti bakar 16000
+```
+
+Bagian antara `<<<<<<< HEAD` dan `=======` berasal dari branch yang sedang aktif, yaitu `main`. Bagian antara `=======` dan `>>>>>>> harga-baru` berasal dari branch yang digabungkan. Baris roti bakar justru nggak ditandai. Perubahan Budi di baris itu nggak bentrok dengan apa pun, jadi Git langsung memasukkan `Roti bakar 16000`. Yang ditandai cuma baris yang memang diubah kedua pihak.
+
+## Membatalkan merge
+
+Kalau kamu belum tahu harga mana yang benar, batalkan dulu. Repo kembali ke kondisi sebelum `git merge`:
+
+```bash
+git merge --abort
+git status
+```
+
+```text
+On branch main
+nothing to commit, working tree clean
+```
+
+`menu.txt` kembali berisi versi Budi, seolah merge-nya nggak pernah dimulai.
+
+## Menyelesaikan konflik
+
+Setelah berdiskusi, Rani dan Budi sepakat kopi susu dijual 20000. Ulangi merge-nya, dan konflik yang sama muncul lagi:
+
+```bash
+git merge harga-baru
+```
+
+```text
+Auto-merging menu.txt
+CONFLICT (content): Merge conflict in menu.txt
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+Buka `menu.txt`, hapus ketiga baris penanda, lalu sisakan isi yang benar. Kalau file-nya dibuka di VS Code, di atas blok konflik muncul tombol kayak `Accept Current Change` dan `Accept Incoming Change` yang melakukan hal yang sama. Hasil akhirnya harus seperti ini:
+
+```txt title="menu.txt"
+Kopi susu 20000
+Es teh 8000
+Roti bakar 16000
+```
+
+`git add` memberi tahu Git bahwa konflik di file itu udah beres. Setelah itu, `git commit --no-edit` membuat merge commit dengan pesan bawaan, yang sekalian mencatat daftar file yang tadi berkonflik:
+
+```bash
+git add menu.txt
+git commit --no-edit
+git log --oneline --graph
+```
+
+```text
+[main 8ef4d9c] Merge branch 'harga-baru'
+*   8ef4d9c (HEAD -> main) Merge branch 'harga-baru'
+|\
+| * 4707908 (harga-baru) Naikkan harga kopi susu jadi 20000
+* | ac705e9 Sesuaikan harga kopi susu dan roti bakar
+|/
+* acad009 Mulai proyek kedai kopi
+```
+
+## Biar konflik lebih jarang
+
+Konflik paling sering muncul di branch yang hidup lama dan menyentuh banyak file. Buat branch kecil yang cepat digabung, dan sering-sering tarik perubahan terbaru dari `main` ke branch-mu, lewat merge atau rebase yang dibahas di bab berikutnya. Jangan mencampur perapian format satu file penuh dengan perubahan logika di commit yang sama, karena perapian itu menyentuh hampir semua baris. Kalau kamu tahu ada orang lain yang sedang mengubah file yang sama, kabari dia sebelum mulai.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Setelah agent menyelesaikan konflik, cari sisa penanda. `git diff --check` melaporkan `leftover conflict marker` selama file-nya belum di-add, dan `git diff --cached --check` melakukan hal yang sama setelah di-add. `git grep -n '<<<<<<<'` mencari di semua file yang dilacak, termasuk yang udah di-commit. Terakhir, jalankan test proyekmu, karena file yang bersih dari penanda belum tentu isinya benar.
+</Aside>
+
+## Ringkasan
+
+- Merge berhenti dengan `CONFLICT (content)` kalau dua branch mengubah baris yang sama. Perubahan lain tetap digabung otomatis.
+- `git status` menandai file bermasalah sebagai `both modified`, dan file-nya berisi penanda `<<<<<<<`, `=======`, `>>>>>>>`.
+- Selesaikan dengan mengedit file, menjalankan `git add`, lalu `git commit`.
+- `git merge --abort` mengembalikan repo ke kondisi sebelum merge.
+- Branch yang kecil dan sering disinkronkan dengan `main` jarang berkonflik.

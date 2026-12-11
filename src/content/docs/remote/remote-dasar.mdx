@@ -1,0 +1,141 @@
+---
+title: Remote
+description: Menyambungkan repo lokal ke server lewat remote, mengirim commit dengan git push, dan menyalin repo ke folder lain dengan git clone.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Sampai bab ini, seluruh riwayat `kedai-kopi` cuma tersimpan di laptop Rani. Kalau laptop itu rusak, riwayatnya ikut hilang, dan Budi yang mau ikut mengurus website kedai belum bisa mengambil kodenya.
+
+<details>
+<summary>Siapkan repo latihan</summary>
+
+```bash
+mkdir kedai-kopi && cd kedai-kopi
+git init -q
+printf 'Kopi susu 18000\nEs teh 5000\n' > menu.txt
+git add menu.txt
+git commit -q -m "Tambah menu awal"
+```
+
+</details>
+
+## Server latihan
+
+Di proyek sungguhan, server-nya biasanya GitHub atau GitLab. Buat latihan, satu folder di komputermu sudah cukup. Folder itu diisi **bare repository**: repo tanpa working tree, isinya cuma database Git seperti di dalam folder `.git`. Server Git juga menyimpan repo dengan cara ini, karena nggak ada orang yang mengedit file langsung di server.
+
+```bash
+git init --bare ~/server/kedai-kopi.git
+```
+
+```text
+Initialized empty Git repository in /home/kamu/server/kedai-kopi.git/
+```
+
+Akhiran `.git` pada nama folder cuma kebiasaan penanda bare repository.
+
+## Mendaftarkan remote
+
+Repo Rani perlu tahu alamat server itu. Alamatnya dicatat sebagai remote, lengkap dengan nama pendek supaya nggak perlu diketik ulang. Hampir semua proyek menamai server utamanya `origin`.
+
+```bash
+git remote add origin ~/server/kedai-kopi.git
+git remote -v
+```
+
+```text
+origin  /home/kamu/server/kedai-kopi.git (fetch)
+origin  /home/kamu/server/kedai-kopi.git (push)
+```
+
+Ada dua baris karena alamat untuk mengambil (fetch) dan mengirim (push) boleh dibedakan, walaupun hampir selalu sama. Kalau alamatnya salah ketik, ganti dengan `git remote set-url origin <alamat-baru>`.
+
+## Push pertama
+
+```bash
+git push -u origin main
+```
+
+Terminalmu juga menampilkan beberapa baris progres (`Enumerating objects`, `Writing objects`, dan seterusnya) yang angkanya beda di tiap komputer. Setelah itu, push pertama Rani ditutup dengan tiga baris ini:
+
+```text
+To /home/kamu/server/kedai-kopi.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+```
+
+`[new branch]` muncul karena server belum punya branch `main`, jadi Git membuatnya. Baris terakhir hasil opsi `-u`: branch `main` di laptop Rani sekarang punya **upstream**, yaitu `origin/main`. Berkat upstream, `git push` dan `git pull` berikutnya cukup diketik tanpa argumen, dan `git status` ikut membandingkan branch-mu dengan server:
+
+```bash
+git status
+```
+
+```text
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+```
+
+`origin/main` disebut remote-tracking branch: posisi `main` di server saat terakhir kali repo-mu berkomunikasi dengannya. Catatan ini nggak diperbarui sendiri, dan akibatnya dibahas di bab [Fetch dan Pull](../fetch-pull/).
+
+## Clone di folder lain
+
+Budi nggak perlu `git init` atau `git remote add`. Satu perintah `git clone` menyalin seluruh riwayat, mendaftarkan server sebagai `origin`, dan langsung memasang upstream untuk `main`.
+
+```bash
+cd ~
+git clone ~/server/kedai-kopi.git budi/kedai-kopi
+cd budi/kedai-kopi
+git remote -v
+git log --oneline
+```
+
+```text
+Cloning into 'budi/kedai-kopi'...
+done.
+origin  /home/kamu/server/kedai-kopi.git (fetch)
+origin  /home/kamu/server/kedai-kopi.git (push)
+72dbe73 (HEAD -> main, origin/main, origin/HEAD) Tambah menu awal
+```
+
+Argumen terakhir menentukan folder tujuan. Tanpa argumen itu, Git memakai nama repo tanpa `.git`, dan clone-nya gagal karena folder `kedai-kopi` milik Rani sudah ada di situ. Hash commit di clone Budi sama persis dengan punya Rani, karena commit-nya memang sama, dan label `origin/main` di sampingnya menandakan clone itu sudah tahu posisi `main` di server.
+
+## Alamat GitHub dan login
+
+Kalau server-nya GitHub, yang berubah cuma alamatnya. Tombol Code di halaman repo menampilkan alamat itu dalam bentuk HTTPS dan SSH, pilih salah satu:
+
+```bash title="GitHub"
+# lewat HTTPS
+git remote add origin https://github.com/<akun>/kedai-kopi.git
+# atau lewat SSH
+git remote add origin git@github.com:<akun>/kedai-kopi.git
+```
+
+Alamat HTTPS butuh login, dan GitHub sudah lama menolak password akun untuk operasi Git. Di Windows, Git Credential Manager ikut terpasang bersama Git for Windows. Saat push pertama, dia meminta kamu login lewat jendela atau browser, lalu menyimpan hasilnya. Alamat SSH memakai pasangan kunci: kunci publiknya kamu daftarkan di GitHub lewat Settings > SSH and GPG keys.
+
+```bash title="SSH"
+ssh-keygen -t ed25519 -C "rani@example.com"
+cat ~/.ssh/id_ed25519.pub
+ssh -T git@github.com
+```
+
+Pilihan ketiga, GitHub CLI. `gh auth login` mengurus login lewat browser dan bisa sekalian mengatur Git supaya memakai login itu.
+
+```bash title="GitHub CLI"
+gh auth login
+```
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Minta agent berhenti setelah commit. Sebelum push, cek `git log --oneline origin/main..main` (daftar commit yang bakal terkirim) dan `git remote -v`, siapa tahu alamat remote-nya diganti. Di GitHub, pasang aturan perlindungan untuk `main` di Settings repo (bagian branch protection atau rulesets): wajibkan pull request sebelum merge, dan jangan beri admin pengecualian, karena agent yang push dengan akunmu ikut membawa hak admin-mu.
+</Aside>
+
+## Ringkasan
+
+- Remote mencatat alamat repo lain dengan nama pendek. `origin` cuma nama kebiasaan untuk server utama, dan `git remote -v` menampilkan alamatnya.
+- `git push -u origin main` mengirim branch sekaligus memasang upstream, jadi push dan pull berikutnya cukup tanpa argumen.
+- `origin/main` menyimpan posisi `main` di server saat terakhir kali repo-mu terhubung, dan nggak ikut berubah sendiri.
+- `git clone` menyalin seluruh riwayat dan menyiapkan `origin` beserta upstream dalam satu langkah.
+- Ke GitHub, pilih alamat HTTPS (login lewat Credential Manager atau `gh auth login`) atau SSH (kunci publik didaftarkan di akunmu).

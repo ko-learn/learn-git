@@ -1,0 +1,181 @@
+---
+title: Kolaborasi dan Pull Request
+description: Alur kerja dengan branch fitur, pull request dan review, pilihan merge di GitHub, sampai membersihkan branch yang sudah selesai.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Begitu Rani dan Budi sama-sama aktif, push langsung ke `main` mulai berisiko: perubahan yang belum dicek siapa pun bisa langsung tayang di website kedai. Banyak tim mengatasinya dengan kebiasaan sederhana. Tiap perubahan dikerjakan di branch sendiri, lalu masuk ke `main` lewat pull request.
+
+<details>
+<summary>Siapkan repo latihan</summary>
+
+Sama seperti bab sebelumnya: server latihan, repo Rani yang sudah di-push, dan clone milik Budi lengkap dengan identitasnya.
+
+```bash
+git init -q --bare ~/server/kedai-kopi.git
+mkdir kedai-kopi && cd kedai-kopi
+git init -q
+printf 'Kopi susu 18000\nEs teh 5000\n' > menu.txt
+git add menu.txt
+git commit -q -m "Tambah menu awal"
+git remote add origin ~/server/kedai-kopi.git
+git push -q -u origin main
+git clone -q ~/server/kedai-kopi.git ~/budi/kedai-kopi
+git -C ~/budi/kedai-kopi config user.name Budi
+git -C ~/budi/kedai-kopi config user.email budi@example.com
+```
+
+</details>
+
+## Satu perubahan, satu branch
+
+Rani mau menambah promo Jumat. Dia membuat branch baru dari `main`, lalu commit di sana:
+
+```bash
+git switch -c fitur-promo
+echo "Promo Jumat: kopi susu 15000" > promo.txt
+git add promo.txt
+git commit -m "Tambah promo Jumat"
+```
+
+```text
+Switched to a new branch 'fitur-promo'
+[fitur-promo 6d76d1e] Tambah promo Jumat
+ 1 file changed, 1 insertion(+)
+ create mode 100644 promo.txt
+```
+
+Branch itu lalu dikirim ke server:
+
+```bash
+git push -u origin fitur-promo
+```
+
+Hasilnya mirip push pertama di bab [Remote](../remote-dasar/): ada baris `[new branch]`, ditutup `branch 'fitur-promo' set up to track 'origin/fitur-promo'.` Kalau remote-nya GitHub, ada juga pesan `remote:` berisi link untuk membuat pull request.
+
+## Pull request dan review
+
+Di GitHub, branch yang baru di-push memunculkan tombol Compare & pull request. Pilih `main` sebagai base dan `fitur-promo` sebagai compare, tulis judul dan deskripsi singkat (apa yang berubah dan kenapa), lalu minta Budi jadi reviewer. GitLab punya alur yang sama dengan nama merge request.
+
+Budi membaca perubahannya di tab Files changed, memberi komentar di baris tertentu, lalu memilih Approve atau Request changes. Kalau ada yang perlu diperbaiki, Rani cukup commit lagi di `fitur-promo` lalu push. Pull request-nya ikut ter-update, jadi nggak perlu dibuat ulang.
+
+## Menyusul main yang sudah maju
+
+Selama pull request menunggu review, perubahan lain bisa lebih dulu masuk ke `main`. Di sini Budi menaikkan harga es teh, lalu Rani mengambil `main` terbaru dan menggabungkannya ke branch fitur:
+
+```bash
+cd ~/budi/kedai-kopi
+printf 'Kopi susu 18000\nEs teh 6000\n' > menu.txt
+git commit -qam "Naikkan harga es teh"
+git push -q
+cd ~/kedai-kopi
+git fetch
+git merge --no-edit origin/main
+git push
+```
+
+```text
+From /home/kamu/server/kedai-kopi
+   e052c4e..0eca223  main       -> origin/main
+Merge made by the 'ort' strategy.
+ menu.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+To /home/kamu/server/kedai-kopi.git
+   6d76d1e..ff5bf64  fitur-promo -> fitur-promo
+```
+
+Sekarang pull request Rani diuji bersama kode terbaru. `--no-edit` memakai pesan merge bawaan tanpa membuka editor. Halaman pull request di GitHub juga punya tombol Update branch, yang dengan pilihan bawaannya melakukan merge yang sama. Kalau branch itu cuma kamu yang pakai, `git rebase origin/main` lalu `git push --force-with-lease` juga boleh, hasilnya riwayat yang lurus.
+
+## Merge pull request
+
+Setelah disetujui, pull request di-merge lewat tombol di GitHub. Ada tiga pilihan:
+
+- Create a merge commit: semua commit dari branch masuk apa adanya, ditambah satu merge commit.
+- Squash and merge: semua commit dipadatkan jadi satu commit baru di `main`.
+- Rebase and merge: commit dari branch disalin satu per satu ke atas `main`, tanpa merge commit.
+
+Pilihan pertama bisa disimulasikan dari clone Budi:
+
+```bash
+cd ~/budi/kedai-kopi
+git fetch
+git merge --no-ff --no-edit origin/fitur-promo
+git push
+```
+
+```text
+From /home/kamu/server/kedai-kopi
+ * [new branch]      fitur-promo -> origin/fitur-promo
+Merge made by the 'ort' strategy.
+ promo.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 promo.txt
+To /home/kamu/server/kedai-kopi.git
+   0eca223..5f1330c  main -> main
+```
+
+`--no-ff` memaksa Git membuat merge commit. Tanpa opsi itu, Git bakal memilih fast-forward, karena `fitur-promo` sudah berisi semua commit di `main`.
+
+## Membersihkan branch
+
+Halaman pull request yang sudah di-merge menampilkan tombol Delete branch. Dari terminal, Budi bisa menghapus branch itu langsung di server:
+
+```bash
+git push origin --delete fitur-promo
+```
+
+```text
+To /home/kamu/server/kedai-kopi.git
+ - [deleted]         fitur-promo
+```
+
+Clone lain masih menyimpan `origin/fitur-promo` sampai di-fetch dengan `--prune`. Di folder Rani:
+
+```bash
+cd ~/kedai-kopi
+git fetch --prune
+```
+
+```text
+From /home/kamu/server/kedai-kopi
+ - [deleted]         (none)     -> origin/fitur-promo
+   0eca223..5f1330c  main       -> origin/main
+```
+
+Terakhir, Rani pindah ke `main`:
+
+```bash
+git switch main
+```
+
+Git mengingatkan bahwa `main` di laptop Rani tertinggal dari `origin/main`. Tarik hasil merge-nya, lalu hapus branch lokal:
+
+```bash
+git pull
+git branch -d fitur-promo
+```
+
+```text
+Updating e052c4e..5f1330c
+Fast-forward
+ menu.txt  | 2 +-
+ promo.txt | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+ create mode 100644 promo.txt
+Deleted branch fitur-promo (was ff5bf64).
+```
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Baca seluruh diff pull request buatan agent, jangan cuma deskripsinya: `git fetch`, lalu `git diff origin/main...origin/<branch>`. Cocokkan deskripsinya dengan `git log --stat origin/main..origin/<branch>`. File yang berubah tapi nggak disebut di deskripsi patut ditanyakan. Merge hanya kalau semua pemeriksaan di tab Checks lolos.
+</Aside>
+
+## Ringkasan
+
+- Tiap perubahan dikerjakan di branch sendiri, dikirim dengan `git push -u origin <branch>`, lalu diajukan lewat pull request (merge request di GitLab).
+- Review terjadi di pull request. Perbaikan cukup di-commit dan di-push ke branch yang sama.
+- Kalau `main` sudah maju, gabungkan `origin/main` ke branch-mu, atau rebase kalau branch itu milikmu sendiri.
+- GitHub menawarkan tiga cara merge: merge commit, squash, dan rebase.
+- Setelah merge, hapus branch di server dengan `git push origin --delete`, bersihkan clone lain dengan `git fetch --prune`, lalu hapus branch lokal dengan `git branch -d`.

@@ -1,0 +1,45 @@
+---
+title: Learn Git
+description: Materi Git dalam bahasa Indonesia, dari commit pertama sampai branch, remote, dan cara memulihkan kesalahan, dengan perintah yang bisa kamu jalankan sendiri.
+template: splash
+hero:
+  tagline: Belajar Git dari nol dalam bahasa Indonesia. Tiap perintah disertai output yang bisa kamu cocokkan di terminalmu.
+  actions:
+    - text: Mulai belajar
+      link: mulai/pengenalan/
+      icon: right-arrow
+    - text: Langsung ke Branch
+      link: branch/branch-dasar/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## Isi materi
+
+<CardGrid>
+	<Card title="Mulai" icon="rocket">
+		Kenapa Git dipakai di hampir semua proyek, cara memasang dan mengatur identitasmu, lalu repo pertama dari `git init` sampai commit pertama.
+	</Card>
+	<Card title="Dasar" icon="pencil">
+		Siklus kerja sehari-hari: staging, commit, membaca riwayat, mengabaikan file lewat `.gitignore`, dan membatalkan perubahan dengan aman.
+	</Card>
+	<Card title="Branch" icon="random">
+		Bekerja di beberapa jalur sekaligus: membuat branch, menggabungkannya lewat merge atau rebase, dan menyelesaikan konflik.
+	</Card>
+	<Card title="Remote" icon="github">
+		Menyambungkan repo ke server, mengirim dan mengambil perubahan, lalu alur pull request saat bekerja bareng orang lain.
+	</Card>
+	<Card title="Lanjutan" icon="puzzle">
+		Stash, reflog buat menyelamatkan commit yang hilang, bisect buat melacak bug, worktree, dan tag rilis.
+	</Card>
+	<Card title="Bareng AI agent" icon="laptop">
+		Banyak bab punya catatan "Kalau dikerjakan AI agent" berisi hal yang perlu kamu cek saat agent menjalankan perintah Git untukmu.
+	</Card>
+</CardGrid>
+
+## Cara pakai situs ini
+
+Tiap bab berisi perintah yang bisa kamu ketik di terminal, lengkap dengan output yang seharusnya muncul. Hash commit dan tanggal di komputermu pasti beda, tapi bentuk outputnya sama. Kerjakan contohnya di folder latihan, jangan di proyek sungguhan. Kalau sebuah bab dibuka dengan blok untuk menyiapkan repo latihan, jalankan blok itu dulu biar kondisi repomu sama dengan contoh.
+
+<LinkCard title="Bab 1: Pengenalan Git" href="mulai/pengenalan/" description="Masalah yang diselesaikan Git, bedanya dengan sekadar menyalin folder, dan istilah yang bakal sering kamu temui." />

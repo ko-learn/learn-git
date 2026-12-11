@@ -1,0 +1,109 @@
+---
+title: Instalasi dan Konfigurasi
+description: Memasang Git di Windows, macOS, atau Linux, lalu mengatur nama, email, nama branch default, dan editor yang dipakai Git.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Setiap commit menyimpan nama dan email pembuatnya, jadi Git perlu tahu siapa kamu sebelum commit pertama dibuat.
+
+## Memasang Git
+
+Kalau `git --version` di bab sebelumnya udah mencetak nomor versi, lewati bagian ini.
+
+Di Windows, unduh installer Git for Windows dari [git-scm.com](https://git-scm.com/downloads). Paket ini sekalian membawa Git Bash, dan semua contoh di situs ini bisa kamu jalankan di sana. Opsi bawaan installer udah aman. Kalau kamu terbiasa dengan winget, jalankan perintah ini di PowerShell:
+
+```powershell title="Windows"
+winget install --id Git.Git -e --source winget
+```
+
+Di macOS, Command Line Tools dari Apple udah berisi Git, sementara versi dari Homebrew biasanya lebih baru. Pilih salah satu:
+
+```bash title="macOS"
+xcode-select --install
+# atau, kalau Homebrew udah terpasang:
+brew install git
+```
+
+Di Ubuntu atau Debian, Git tersedia di repository bawaan:
+
+```bash title="Ubuntu"
+sudo apt update
+sudo apt install git
+```
+
+Tutup terminal, buka lagi, lalu cek dengan `git --version`.
+
+## Nama dan email
+
+Ganti nama dan email di bawah dengan punyamu. Kalau berhasil, kedua perintah ini nggak mencetak apa-apa.
+
+```bash
+git config --global user.name "Rani"
+git config --global user.email "rani@example.com"
+```
+
+Kalau nanti kamu memakai GitHub atau GitLab, isi `user.email` dengan email yang terdaftar di akun itu, biar commit-mu terhubung ke profilmu. Riwayat repo publik bisa dibaca siapa pun, jadi kalau kamu nggak ingin email pribadimu terlihat, pakai alamat no-reply yang disediakan kedua layanan itu.
+
+## Branch default dan editor
+
+Tanpa pengaturan tambahan, Git masih menamai branch pertama di repo baru `master`, sementara GitHub dan GitLab udah memakai `main`. Samakan dari awal. Pengaturan kedua menentukan editor yang dibuka Git saat butuh teks panjang, misalnya pesan commit kalau kamu menjalankan `git commit` tanpa `-m`.
+
+```bash
+git config --global init.defaultBranch main
+git config --global core.editor "code --wait"
+```
+
+`code --wait` membuka VS Code dan membuat Git menunggu sampai tab-nya kamu tutup. Kalau lebih suka editor di terminal, pakai `nano`.
+
+## Mengecek hasilnya
+
+Opsi `--list` menampilkan semua isi konfigurasi global:
+
+```bash
+git config --global --list
+```
+
+```text
+user.name=Rani
+user.email=rani@example.com
+init.defaultbranch=main
+core.editor=code --wait
+```
+
+Nama `init.defaultBranch` tercetak dengan huruf kecil semua, dan itu wajar karena Git nggak membedakan huruf besar dan kecil di nama pengaturan. Buat membaca satu nilai, sebutkan nama pengaturannya. Tambahan `--show-origin` ikut menampilkan file asal nilai itu:
+
+```bash
+git config user.name
+git config --show-origin user.email
+```
+
+```text
+Rani
+file:/home/kamu/.gitconfig      rani@example.com
+```
+
+Di komputermu, path-nya mengikuti folder home-mu, misalnya `C:/Users/rani/.gitconfig` di Windows.
+
+## Tiga level konfigurasi
+
+Pengaturan `--global` tersimpan di `~/.gitconfig` dan berlaku buat semua repo milik user-mu. Di bawahnya ada level system, yang berlaku buat semua user di komputer itu dan biasanya diisi installer. Di atasnya ada level local, yang tersimpan di `.git/config` dan cuma berlaku di satu repo. Kalau satu pengaturan muncul di beberapa level, yang paling dekat ke repo menang: local mengalahkan global, global mengalahkan system.
+
+Level local berguna kalau kamu punya repo kantor. Jalankan `git config user.email "rani@kantor.example"` tanpa `--global` dari dalam repo itu, dan commit di sana memakai email kantor, sementara repo lain tetap memakai email pribadi.
+
+<Aside type="caution" title="Akhir baris di Windows">
+Windows menutup baris teks dengan CRLF, sementara macOS dan Linux cukup LF. Installer Git for Windows biasanya menyetel `core.autocrlf` ke `true`, jadi saat `git add` kamu mungkin melihat `warning: in the working copy of 'menu.txt', LF will be replaced by CRLF the next time Git touches it`. Pesan itu cuma pemberitahuan, dan output di situs ini memang nggak menampilkannya. Di macOS dan Linux, biarkan `core.autocrlf` kosong atau isi `input`.
+</Aside>
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Kalau commit gagal karena identitas belum diatur, agent bisa saja menjalankan `git config` sendiri dengan nama atau email karangan. Setelah sesinya selesai, jalankan `git config --global --list`, lalu cek pembuat commit terakhir dengan `git log -1 --format='%an <%ae>'`.
+</Aside>
+
+## Ringkasan
+
+- Windows memakai Git for Windows (sekalian dapat Git Bash), macOS lewat Command Line Tools atau Homebrew, dan Ubuntu lewat `apt`.
+- Isi `user.name` dan `user.email` sebelum commit pertama. Email akun GitHub menghubungkan commit ke profilmu, dan alamat no-reply menjaga email pribadi tetap tersembunyi.
+- `init.defaultBranch main` dan `core.editor` cukup diatur sekali dengan `--global`.
+- Kalau satu pengaturan ada di level system, global, dan local sekaligus, level local yang menang.

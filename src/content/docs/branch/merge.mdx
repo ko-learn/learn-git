@@ -1,0 +1,177 @@
+---
+title: Merge
+description: Menggabungkan branch dengan git merge, membedakan fast-forward dan merge commit, membaca grafiknya, dan merapikan branch yang udah digabungkan.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Kue lapis udah siap dijual dan jam buka udah ditulis, masing-masing di branch-nya sendiri. Sekarang semuanya perlu masuk ke `main`, dan cara Git menggabungkannya tergantung apa yang terjadi di `main` selama branch itu dikerjakan.
+
+Repo latihannya cukup satu commit. Buat dari folder yang belum berisi `kedai-kopi`:
+
+<details>
+<summary>Siapkan repo latihan</summary>
+
+```bash
+mkdir kedai-kopi && cd kedai-kopi
+git init -q
+echo "# Kedai Kopi Rani" > README.md
+printf 'Kopi susu 18000\nEs teh 8000\n' > menu.txt
+git add . && git commit -q -m "Mulai proyek kedai kopi"
+```
+
+</details>
+
+## Fast-forward
+
+Buat branch `tambah-kue`, isi dengan satu commit, lalu gabungkan ke `main`:
+
+```bash
+git switch -c tambah-kue
+echo "Kue lapis 12000" >> menu.txt
+git commit -q -am "Tambah kue lapis"
+git switch main
+git merge tambah-kue
+```
+
+```text
+Switched to a new branch 'tambah-kue'
+Switched to branch 'main'
+Updating bed3f7c..e413196
+Fast-forward
+ menu.txt | 1 +
+ 1 file changed, 1 insertion(+)
+```
+
+Selama `tambah-kue` dikerjakan, `main` nggak punya commit baru. Git cukup memajukan `main` ke commit yang sama dengan `tambah-kue`, tanpa membuat commit baru. Itulah arti `Fast-forward` di output. Grafiknya memperlihatkan kedua branch kini menunjuk ke commit yang sama:
+
+```bash
+git log --oneline --graph --all
+```
+
+```text
+* e413196 (HEAD -> main, tambah-kue) Tambah kue lapis
+* bed3f7c Mulai proyek kedai kopi
+```
+
+## Merge commit
+
+Ceritanya berbeda kalau `main` juga maju. Tulis jam buka di branch `jam-buka`, lalu tambahkan menu baru langsung di `main`:
+
+```bash
+git switch -c jam-buka
+echo "Buka setiap hari 07.00-21.00" >> README.md
+git commit -q -am "Tulis jam buka di README"
+git switch main
+echo "Teh tarik 12000" >> menu.txt
+git commit -q -am "Tambah teh tarik"
+git merge jam-buka
+```
+
+```text
+Switched to a new branch 'jam-buka'
+Switched to branch 'main'
+Merge made by the 'ort' strategy.
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+```
+
+Sekarang kedua branch punya commit yang nggak dimiliki yang lain, jadi `main` nggak bisa sekadar dimajukan. Git membandingkan kedua ujung branch dengan commit tempat keduanya berpisah, menggabungkan perubahannya, lalu membuat **merge commit**. Di terminal, Git membuka editor dengan pesan `Merge branch 'jam-buka'` yang udah terisi. Simpan dan tutup editornya, atau tambahkan `--no-edit` kalau pesan bawaan itu udah cukup.
+
+## Membaca grafik merge
+
+Tampilkan grafiknya, plus detail commit paling atas:
+
+```bash
+git log --oneline --graph --all
+git log -1
+```
+
+```text
+*   a67228c (HEAD -> main) Merge branch 'jam-buka'
+|\
+| * a502248 (jam-buka) Tulis jam buka di README
+* | 9552188 Tambah teh tarik
+|/
+* e413196 (tambah-kue) Tambah kue lapis
+* bed3f7c Mulai proyek kedai kopi
+commit a67228ca928310e36a81539cd2d9901c3f357df1 (HEAD -> main)
+Merge: 9552188 a502248
+Author: Rani <rani@example.com>
+Date:   Mon Jan 5 09:13:00 2026 +0700
+
+    Merge branch 'jam-buka'
+```
+
+Baca grafiknya dari bawah. Garis bercabang di `|/`, tempat `jam-buka` dibuat, lalu bertemu lagi di `|\` pada merge commit. Garis kiri berisi commit dari `main`, dan garis kanan dari `jam-buka`. Baris `* |` berarti commit itu ada di garis kiri, sementara garis kanan cuma lewat di sampingnya. Baris `Merge:` di output kedua menunjukkan bahwa merge commit punya dua induk, satu dari tiap branch.
+
+## Memaksa merge commit dengan --no-ff
+
+Kadang tim ingin setiap fitur tercatat sebagai satu merge commit, walaupun fast-forward sebenarnya bisa dilakukan. Opsi `--no-ff` melakukan itu:
+
+```bash
+git switch -c promo-senin
+echo "Promo Senin: kopi susu 15000" > promo.txt
+git add promo.txt
+git commit -q -m "Tambah promo Senin"
+git switch main
+git merge --no-ff promo-senin
+git log --oneline --graph
+```
+
+```text
+Switched to a new branch 'promo-senin'
+Switched to branch 'main'
+Merge made by the 'ort' strategy.
+ promo.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 promo.txt
+*   d6bb0e0 (HEAD -> main) Merge branch 'promo-senin'
+|\
+| * 41f564e (promo-senin) Tambah promo Senin
+|/
+*   a67228c Merge branch 'jam-buka'
+|\
+| * a502248 (jam-buka) Tulis jam buka di README
+* | 9552188 Tambah teh tarik
+|/
+* e413196 (tambah-kue) Tambah kue lapis
+* bed3f7c Mulai proyek kedai kopi
+```
+
+`main` nggak punya commit baru sejak `promo-senin` dibuat, tapi Git tetap membuat merge commit, dan `Tambah promo Senin` dapat jalurnya sendiri di grafik. Coba juga `git log --oneline --first-parent`: commit di dalam `jam-buka` dan `promo-senin` disembunyikan, dan masing-masing cuma terwakili oleh merge commit-nya.
+
+## Merapikan branch yang udah digabung
+
+`git branch --merged` menampilkan branch yang seluruh commit-nya udah ada di branch aktif. Branch di daftar itu aman dihapus dengan `-d`:
+
+```bash
+git branch --merged
+git branch -d tambah-kue jam-buka promo-senin
+```
+
+```text
+  jam-buka
+* main
+  promo-senin
+  tambah-kue
+Deleted branch tambah-kue (was e413196).
+Deleted branch jam-buka (was a502248).
+Deleted branch promo-senin (was 41f564e).
+```
+
+Commit-nya tetap ada di riwayat `main`. Yang hilang cuma label branch-nya.
+
+<Aside type="caution">
+`git merge nama-branch` selalu menarik branch itu ke branch yang sedang aktif. Kalau kamu lupa pindah ke `main` dulu, `main` malah ikut tergabung ke branch fitur. Cek baris `On branch` di `git status` sebelum merge.
+</Aside>
+
+## Ringkasan
+
+- Kalau branch tujuan belum bergerak, `git merge` cukup melakukan fast-forward tanpa commit baru.
+- Kalau kedua branch sama-sama maju, Git membuat merge commit yang punya dua induk.
+- `git log --oneline --graph --all` memperlihatkan tempat branch berpisah dan bergabung lagi.
+- `--no-ff` memaksa merge commit walaupun fast-forward bisa dilakukan.
+- `git branch --merged` menunjukkan branch yang aman dihapus dengan `git branch -d`.

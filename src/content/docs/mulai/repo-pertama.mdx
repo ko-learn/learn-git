@@ -1,0 +1,164 @@
+---
+title: Repo Pertama
+description: Membuat repo dari folder kosong dengan git init, membuat commit pertama, membaca git status dan git log, lalu mengenal isi folder .git.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Rani mau mulai melacak website kedainya pakai Git. Semuanya berawal dari folder kosong dan satu perintah, `git init`.
+
+## Membuat repo
+
+Buat folder proyek, masuk ke dalamnya, lalu jadikan folder itu repo:
+
+```bash
+mkdir kedai-kopi
+cd kedai-kopi
+git init
+```
+
+```text
+Initialized empty Git repository in /home/kamu/kedai-kopi/.git/
+```
+
+Kalau `init.defaultBranch` belum kamu atur, Git mencetak beberapa baris `hint:` soal nama branch `master` sebelum baris itu. Repo yang baru dibuat masih kosong, dan `git status` mengatakan hal yang sama:
+
+```bash
+git status
+```
+
+```text
+On branch main
+
+No commits yet
+
+nothing to commit (create/copy files and use "git add" to track)
+```
+
+## File pertama
+
+Buat file `README.md` di folder `kedai-kopi` dengan editor apa pun:
+
+```md title="README.md"
+# Kedai Kopi Rani
+
+Website menu dan jam buka kedai.
+```
+
+Lalu tanya Git lagi:
+
+```bash
+git status
+```
+
+```text
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        README.md
+
+nothing added to commit but untracked files present (use "git add" to track)
+```
+
+Git melihat ada file baru, tapi belum melacaknya. File berstatus untracked nggak ikut masuk commit sampai kamu memintanya, dan petunjuk dalam kurung di output itu udah menyebut caranya.
+
+## Staging dan commit
+
+Membuat commit di Git butuh dua langkah. `git add` memasukkan file ke staging area, semacam meja tempat kamu menyusun isi commit berikutnya. `git commit` lalu memotret isi meja itu jadi satu commit.
+
+```bash
+git add README.md
+git status
+```
+
+```text
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   README.md
+```
+
+```bash
+git commit -m "Tambah README"
+```
+
+```text
+[main (root-commit) bf9554d] Tambah README
+ 1 file changed, 3 insertions(+)
+ create mode 100644 README.md
+```
+
+Opsi `-m` berisi pesan commit. Tanpa `-m`, Git membuka editor yang kamu atur di `core.editor` buat menulis pesannya. Keterangan `(root-commit)` cuma muncul di commit pertama, karena commit itu belum punya commit sebelumnya. Tujuh karakter setelahnya, `bf9554d`, itu versi pendek ID commit. Hash dan tanggal commit di komputermu bakal beda dengan yang ada di situs ini, karena hash dihitung dari isi commit, termasuk waktu dan identitas pembuatnya.
+
+## Melihat riwayat
+
+Tambahkan daftar menu sebagai commit kedua, lalu tampilkan riwayatnya:
+
+```bash
+echo "Kopi susu 18000" > menu.txt
+git add menu.txt
+git commit -m "Tambah daftar menu"
+git log --oneline
+```
+
+```text
+[main 5fe2648] Tambah daftar menu
+ 1 file changed, 1 insertion(+)
+ create mode 100644 menu.txt
+5fe2648 (HEAD -> main) Tambah daftar menu
+bf9554d Tambah README
+```
+
+`git log --oneline` menampilkan satu commit per baris, yang terbaru di atas. Keterangan `(HEAD -> main)` di baris pertama berarti kamu sedang berada di branch `main`, dan branch itu menunjuk ke commit paling baru.
+
+## Isi folder .git
+
+Riwayat tadi disimpan di folder tersembunyi `.git`:
+
+```bash
+ls -a
+ls .git
+cat .git/HEAD
+```
+
+```text
+.  ..  .git  README.md  menu.txt
+COMMIT_EDITMSG  config       hooks  info  objects
+HEAD            description  index  logs  refs
+ref: refs/heads/main
+```
+
+Folder `objects` menyimpan isi semua snapshot dalam bentuk terkompresi, `refs` menyimpan posisi tiap branch, dan `config` berisi pengaturan level local. File `HEAD` cuma berisi satu baris yang menunjuk ke branch aktif. Jangan mengubah isi `.git` dengan tangan, karena satu file yang rusak bisa bikin Git menolak membaca repo-mu.
+
+Menghapus `.git` sama dengan menghapus seluruh riwayat. File `README.md` dan `menu.txt` tetap ada, tapi foldernya kembali jadi folder biasa. Coba buktikan di salinan repo, bukan di aslinya:
+
+```bash
+cd ..
+cp -r kedai-kopi salinan-kedai
+cd salinan-kedai
+rm -rf .git
+git status
+```
+
+```text
+fatal: not a git repository (or any of the parent directories): .git
+```
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Jalankan `git status` sebelum agent mulai dan setelah agent selesai. File yang baru dibuatnya muncul di bagian `Untracked files`, termasuk yang mungkin nggak kamu minta, kayak skrip uji coba atau file log. File lama yang diubahnya muncul di `Changes not staged for commit`.
+</Aside>
+
+## Ringkasan
+
+- `git init` mengubah folder biasa jadi repo dengan membuat subfolder `.git`.
+- File baru berstatus untracked sampai kamu menjalankan `git add`, yang memasukkannya ke staging area.
+- `git commit -m "pesan"` membuat snapshot dari isi staging area, dan `git log --oneline` menampilkan riwayatnya.
+- Seluruh riwayat tinggal di `.git`. Jangan diubah manual, dan jangan dihapus kecuali kamu memang mau membuang riwayatnya.
