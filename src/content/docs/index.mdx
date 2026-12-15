@@ -5,7 +5,7 @@ template: splash
 hero:
   tagline: Belajar Git dari nol dalam bahasa Indonesia. Tiap perintah disertai output yang bisa kamu cocokkan di terminalmu.
   image:
-    html: "<div class=\"hero-term\" aria-hidden=\"true\"><div class=\"hero-term__bar\"><i></i><i></i><i></i><span>terminal</span></div><pre>$ git log --oneline --graph\n* 3f2a9c1 feat: add login page\n*   b81d0e4 Merge branch 'fix-nav'\n|\\\n| * 9c4e7aa fix: nav overflow\n* | 1d5f3b2 docs: update README\n|/</pre></div>"
+    html: "<div class=\"hero-term\"><div class=\"hero-term__bar\"><i></i><i></i><i></i><span>terminal</span></div><pre>$ git log --oneline -- README.md</pre><pre>7106513 Document opening hours in the README\n54a3968 Start the coffee shop project</pre><a class=\"hero-term__link\" href=\"basics/history/\">Dari bab Membaca Riwayat</a></div>"
   actions:
     - text: Mulai belajar
       link: getting-started/introduction/
@@ -15,7 +15,7 @@ hero:
       variant: minimal
 ---
 
-import { Card, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+import { LinkCard, Steps } from '@astrojs/starlight/components';
 
 <div class="home-stats">
 	<div><strong>19</strong><span>bab pendek</span></div>
@@ -25,26 +25,38 @@ import { Card, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 
 ## Isi materi
 
-<CardGrid>
-	<Card title="Mulai" icon="rocket">
-		Kenapa Git dipakai di hampir semua proyek, cara memasang dan mengatur identitasmu, lalu repo pertama dari `git init` sampai commit pertama.
-	</Card>
-	<Card title="Dasar" icon="pencil">
-		Siklus kerja sehari-hari: staging, commit, membaca riwayat, mengabaikan file lewat `.gitignore`, dan membatalkan perubahan dengan aman.
-	</Card>
-	<Card title="Branch" icon="random">
-		Bekerja di beberapa jalur sekaligus: membuat branch, menggabungkannya lewat merge atau rebase, dan menyelesaikan konflik.
-	</Card>
-	<Card title="Remote" icon="github">
-		Menyambungkan repo ke server, mengirim dan mengambil perubahan, lalu alur pull request saat bekerja bareng orang lain.
-	</Card>
-	<Card title="Lanjutan" icon="puzzle">
-		Stash, reflog buat menyelamatkan commit yang hilang, bisect buat melacak bug, worktree, dan tag rilis.
-	</Card>
-	<Card title="Bareng AI agent" icon="laptop">
-		Banyak bab punya catatan "Kalau dikerjakan AI agent" berisi hal yang perlu kamu cek saat agent menjalankan perintah Git untukmu.
-	</Card>
-</CardGrid>
+<div class="topic-grid">
+<a class="topic" href="getting-started/introduction/" data-section="getting-started" data-total="3">
+<strong class="topic__title">Mulai</strong>
+<span class="topic__desc">Kenapa Git dipakai di hampir semua proyek, cara memasang dan mengatur identitasmu, lalu repo pertama dari <code>git init</code> sampai commit pertama.</span>
+<span class="topic__meta">3 bab · sekitar 10 menit<em data-progress></em></span>
+</a>
+<a class="topic" href="basics/staging-commit/" data-section="basics" data-total="4">
+<strong class="topic__title">Dasar</strong>
+<span class="topic__desc">Siklus kerja sehari-hari: staging, commit, membaca riwayat, mengabaikan file lewat <code>.gitignore</code>, dan membatalkan perubahan dengan aman.</span>
+<span class="topic__meta">4 bab · sekitar 15 menit<em data-progress></em></span>
+</a>
+<a class="topic" href="branch/branch-basics/" data-section="branch" data-total="4">
+<strong class="topic__title">Branch</strong>
+<span class="topic__desc">Bekerja di beberapa jalur sekaligus: membuat branch, menggabungkannya lewat merge atau rebase, dan menyelesaikan konflik.</span>
+<span class="topic__meta">4 bab · sekitar 10 menit<em data-progress></em></span>
+</a>
+<a class="topic" href="remote/remote-basics/" data-section="remote" data-total="3">
+<strong class="topic__title">Remote</strong>
+<span class="topic__desc">Menyambungkan repo ke server, mengirim dan mengambil perubahan, lalu alur pull request saat bekerja bareng orang lain.</span>
+<span class="topic__meta">3 bab · sekitar 10 menit<em data-progress></em></span>
+</a>
+<a class="topic" href="advanced/stash/" data-section="advanced" data-total="5">
+<strong class="topic__title">Lanjutan</strong>
+<span class="topic__desc">Stash, reflog buat menyelamatkan commit yang hilang, bisect buat melacak bug, worktree, dan tag rilis.</span>
+<span class="topic__meta">5 bab · sekitar 15 menit<em data-progress></em></span>
+</a>
+<div class="topic">
+<strong class="topic__title">Bareng AI agent</strong>
+<span class="topic__desc">Banyak bab punya catatan "Kalau dikerjakan AI agent" berisi hal yang perlu kamu cek saat agent menjalankan perintah Git untukmu.</span>
+<span class="topic__meta">Ada di banyak bab</span>
+</div>
+</div>
 
 <div class="home-split">
 
