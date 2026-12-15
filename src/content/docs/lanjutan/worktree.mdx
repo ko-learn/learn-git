@@ -7,21 +7,21 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Rani sedang mengerjakan menu baru di branch `fitur-menu`, lengkap dengan perubahan yang belum di-commit, saat pelanggan protes: harga es teh di website tertulis 50000. Perbaikannya harus naik dari `main` sekarang juga, tanpa mengganggu pekerjaan yang sedang terbuka.
+Rani sedang mengerjakan menu baru di branch `menu-feature`, lengkap dengan perubahan yang belum di-commit, saat pelanggan protes: harga es teh di website tertulis 50000. Perbaikannya harus naik dari `main` sekarang juga, tanpa mengganggu pekerjaan yang sedang terbuka.
 
 <details>
 <summary>Siapkan repo latihan</summary>
 
 ```bash
-mkdir kedai-kopi && cd kedai-kopi
+mkdir coffee-shop && cd coffee-shop
 git init -q
-printf 'Kopi susu 18000\nEs teh 50000\n' > menu.txt
+printf 'Milk coffee 18000\nIced tea 50000\n' > menu.txt
 git add menu.txt
-git commit -q -m "Tambah menu awal"
-git switch -q -c fitur-menu
-echo "Wedang jahe 12000" >> menu.txt
-git commit -qam "Tambah wedang jahe"
-echo "Kopi jahe 16000" >> menu.txt
+git commit -q -m "Add initial menu"
+git switch -q -c menu-feature
+echo "Ginger drink 12000" >> menu.txt
+git commit -qam "Add ginger drink"
+echo "Ginger coffee 16000" >> menu.txt
 ```
 
 </details>
@@ -32,24 +32,24 @@ Alih-alih [stash](../stash/), buka folder kerja kedua lewat `git worktree add`. 
 
 ```bash
 git status --short
-git worktree add ../kedai-kopi-hotfix -b hotfix main
+git worktree add ../coffee-shop-hotfix -b hotfix main
 ```
 
 ```text
  M menu.txt
 Preparing worktree (new branch 'hotfix')
-HEAD is now at 02b2f38 Tambah menu awal
+HEAD is now at 7fedcdd Add initial menu
 ```
 
-Argumen `main` di akhir menentukan titik awal branch baru. Tanpa argumen itu, `hotfix` bakal dibuat dari commit yang sedang dipakai, yaitu ujung `fitur-menu`.
+Argumen `main` di akhir menentukan titik awal branch baru. Tanpa argumen itu, `hotfix` bakal dibuat dari commit yang sedang dipakai, yaitu ujung `menu-feature`.
 
 ```bash
 git worktree list
 ```
 
 ```text
-/home/kamu/kedai-kopi         5ae40e6 [fitur-menu]
-/home/kamu/kedai-kopi-hotfix  02b2f38 [hotfix]
+/home/kamu/coffee-shop         4e0f93e [menu-feature]
+/home/kamu/coffee-shop-hotfix  7fedcdd [hotfix]
 ```
 
 Tiap worktree punya folder, branch, dan working tree sendiri, tapi riwayatnya tetap satu.
@@ -59,15 +59,15 @@ Tiap worktree punya folder, branch, dan working tree sendiri, tapi riwayatnya te
 Folder baru itu folder kerja biasa. Bedanya, `.git` di dalamnya cuma file kecil yang menunjuk ke repo utama:
 
 ```bash
-cd ../kedai-kopi-hotfix
+cd ../coffee-shop-hotfix
 cat .git
-printf 'Kopi susu 18000\nEs teh 5000\n' > menu.txt
-git commit -am "Perbaiki harga es teh"
+printf 'Milk coffee 18000\nIced tea 5000\n' > menu.txt
+git commit -am "Fix iced tea price"
 ```
 
 ```text
-gitdir: /home/kamu/kedai-kopi/.git/worktrees/kedai-kopi-hotfix
-[hotfix 0369653] Perbaiki harga es teh
+gitdir: /home/kamu/coffee-shop/.git/worktrees/coffee-shop-hotfix
+[hotfix c50e3b1] Fix iced tea price
  1 file changed, 1 insertion(+), 1 deletion(-)
 ```
 
@@ -81,44 +81,44 @@ git branch -d hotfix
 
 ```text
 Switched to branch 'main'
-Updating 02b2f38..0369653
+Updating 7fedcdd..c50e3b1
 Fast-forward
  menu.txt | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
-Deleted branch hotfix (was 0369653).
+Deleted branch hotfix (was c50e3b1).
 ```
 
 ## Satu branch, satu worktree
 
-Coba pindah ke `fitur-menu` dari folder yang sama:
+Coba pindah ke `menu-feature` dari folder yang sama:
 
 ```bash
-git switch fitur-menu
+git switch menu-feature
 ```
 
 ```text
-fatal: 'fitur-menu' is already used by worktree at '/home/kamu/kedai-kopi'
+fatal: 'menu-feature' is already used by worktree at '/home/kamu/coffee-shop'
 ```
 
-Git menolak karena `fitur-menu` sedang dipakai folder utama. Git versi lama menulis pesannya sedikit beda, `is already checked out at`. Kalau dua folder memegang branch yang sama, commit dari satu folder bakal menggeser branch itu tanpa sepengetahuan folder lainnya, dan working tree di sana jadi nggak cocok lagi dengan isi branch-nya.
+Git menolak karena `menu-feature` sedang dipakai folder utama. Git versi lama menulis pesannya sedikit beda, `is already checked out at`. Kalau dua folder memegang branch yang sama, commit dari satu folder bakal menggeser branch itu tanpa sepengetahuan folder lainnya, dan working tree di sana jadi nggak cocok lagi dengan isi branch-nya.
 
 ## Kembali dan membersihkan
 
 Kembali ke folder utama, lalu tutup worktree yang sudah selesai:
 
 ```bash
-cd ../kedai-kopi
+cd ../coffee-shop
 git status --short
 git log --oneline main
-git worktree remove ../kedai-kopi-hotfix
+git worktree remove ../coffee-shop-hotfix
 git worktree list
 ```
 
 ```text
  M menu.txt
-0369653 (main) Perbaiki harga es teh
-02b2f38 Tambah menu awal
-/home/kamu/kedai-kopi  5ae40e6 [fitur-menu]
+c50e3b1 (main) Fix iced tea price
+7fedcdd Add initial menu
+/home/kamu/coffee-shop  4e0f93e [menu-feature]
 ```
 
 Perubahan Rani di `menu.txt` masih utuh. Commit hotfix juga langsung terlihat dari folder utama tanpa push atau fetch, karena semua worktree memakai database yang sama. `git worktree remove` menghapus folder hotfix beserta catatannya, tapi menolak kalau di dalamnya masih ada perubahan atau file untracked, kecuali kamu menambahkan `--force`. Kalau folder worktree terlanjur dihapus manual, `git worktree prune` membersihkan catatan yang tertinggal.
@@ -128,11 +128,11 @@ Perubahan Rani di `menu.txt` masih utuh. Commit hotfix juga langsung terlihat da
 Worktree juga cocok untuk menjalankan beberapa AI coding agent bersamaan. Beri tiap agent folder dan branch sendiri, supaya agent yang satu nggak menimpa file yang sedang diubah agent lain:
 
 ```bash title="Dua agent"
-git worktree add ../kedai-kopi-agent-promo -b agent/promo main
-git worktree add ../kedai-kopi-agent-jam -b agent/jam-buka main
+git worktree add ../coffee-shop-agent-promo -b agent/promo main
+git worktree add ../coffee-shop-agent-jam -b agent/opening-hours main
 ```
 
-Jalankan agent pertama di `../kedai-kopi-agent-promo` dan agent kedua di `../kedai-kopi-agent-jam`. Worktree baru cuma berisi file yang dilacak Git, jadi file untracked seperti `.env` dan folder `node_modules` nggak ikut. Siapkan keduanya di tiap folder sebelum agent mulai bekerja.
+Jalankan agent pertama di `../coffee-shop-agent-promo` dan agent kedua di `../coffee-shop-agent-jam`. Worktree baru cuma berisi file yang dilacak Git, jadi file untracked seperti `.env` dan folder `node_modules` nggak ikut. Siapkan keduanya di tiap folder sebelum agent mulai bekerja.
 
 <Aside type="tip" title="Kalau dikerjakan AI agent">
 Pegang aturan satu agent, satu worktree, satu branch. Review tiap branch terpisah sebelum di-merge, misalnya dengan `git log --oneline main..agent/promo` dan `git diff main...agent/promo`. Setelah selesai, cek `git worktree list`, hapus folder yang sudah nggak dipakai dengan `git worktree remove`, lalu hapus branch-nya dengan `git branch -d`.

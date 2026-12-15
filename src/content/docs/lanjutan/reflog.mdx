@@ -13,17 +13,17 @@ Rani cuma ingin membuang commit terakhir, tapi yang terketik `git reset --hard H
 <summary>Siapkan repo latihan</summary>
 
 ```bash
-mkdir kedai-kopi && cd kedai-kopi
+mkdir coffee-shop && cd coffee-shop
 git init -q
-echo "Kopi susu 18000" > menu.txt
+echo "Milk coffee 18000" > menu.txt
 git add menu.txt
-git commit -q -m "Tambah menu awal"
-echo "Roti bakar 15000" >> menu.txt
-git commit -qam "Tambah roti bakar"
-echo "Kopi tubruk 12000" >> menu.txt
-git commit -qam "Tambah kopi tubruk"
-echo "Teh tarik 10000" >> menu.txt
-git commit -qam "Tambah teh tarik"
+git commit -q -m "Add initial menu"
+echo "Toast 15000" >> menu.txt
+git commit -qam "Add toast"
+echo "Boiled coffee 12000" >> menu.txt
+git commit -qam "Add boiled coffee"
+echo "Pulled tea 10000" >> menu.txt
+git commit -qam "Add pulled tea"
 ```
 
 </details>
@@ -39,13 +39,13 @@ git log --oneline
 ```
 
 ```text
-d82bd99 (HEAD -> main) Tambah teh tarik
-d57544d Tambah kopi tubruk
-acf323f Tambah roti bakar
-168f24f Tambah menu awal
-HEAD is now at acf323f Tambah roti bakar
-acf323f (HEAD -> main) Tambah roti bakar
-168f24f Tambah menu awal
+e03baca (HEAD -> main) Add pulled tea
+a115b66 Add boiled coffee
+0cd670e Add toast
+49ece5e Add initial menu
+HEAD is now at 0cd670e Add toast
+0cd670e (HEAD -> main) Add toast
+49ece5e Add initial menu
 ```
 
 `git log` cuma menelusuri commit yang masih bisa dicapai dari branch atau `HEAD`. Dua commit teratas tadi tetap ada di database Git, hanya saja nggak ada lagi yang menunjuk ke sana. Cara kerja `reset` sendiri dibahas di bab [Membatalkan Perubahan](../../dasar/membatalkan/).
@@ -59,14 +59,14 @@ git reflog
 ```
 
 ```text
-acf323f (HEAD -> main) HEAD@{0}: reset: moving to HEAD~2
-d82bd99 HEAD@{1}: commit: Tambah teh tarik
-d57544d HEAD@{2}: commit: Tambah kopi tubruk
-acf323f (HEAD -> main) HEAD@{3}: commit: Tambah roti bakar
-168f24f HEAD@{4}: commit (initial): Tambah menu awal
+0cd670e (HEAD -> main) HEAD@{0}: reset: moving to HEAD~2
+e03baca HEAD@{1}: commit: Add pulled tea
+a115b66 HEAD@{2}: commit: Add boiled coffee
+0cd670e (HEAD -> main) HEAD@{3}: commit: Add toast
+49ece5e HEAD@{4}: commit (initial): Add initial menu
 ```
 
-Baris paling atas kejadian terbaru. `HEAD@{1}` berarti posisi `HEAD` satu langkah sebelum sekarang, yaitu commit `Tambah teh tarik` tepat sebelum reset. Label `(HEAD -> main)` ikut menempel di setiap baris yang hash-nya sama dengan posisi `main` saat ini, makanya muncul dua kali.
+Baris paling atas kejadian terbaru. `HEAD@{1}` berarti posisi `HEAD` satu langkah sebelum sekarang, yaitu commit `Add pulled tea` tepat sebelum reset. Label `(HEAD -> main)` ikut menempel di setiap baris yang hash-nya sama dengan posisi `main` saat ini, makanya muncul dua kali.
 
 ## Mengembalikan commit
 
@@ -76,48 +76,48 @@ git log --oneline
 ```
 
 ```text
-HEAD is now at d82bd99 Tambah teh tarik
-d82bd99 (HEAD -> main) Tambah teh tarik
-d57544d Tambah kopi tubruk
-acf323f Tambah roti bakar
-168f24f Tambah menu awal
+HEAD is now at e03baca Add pulled tea
+e03baca (HEAD -> main) Add pulled tea
+a115b66 Add boiled coffee
+0cd670e Add toast
+49ece5e Add initial menu
 ```
 
-Keempat commit kembali. Kalau masih ragu, jangan langsung reset: pasang branch baru di hash dari reflog, misalnya `git branch penyelamat d82bd99`, lalu periksa isinya dengan tenang. Hash di terminalmu pasti beda, jadi salin dari output `git reflog` milikmu sendiri.
+Keempat commit kembali. Kalau masih ragu, jangan langsung reset: pasang branch baru di hash dari reflog, misalnya `git branch rescue e03baca`, lalu periksa isinya dengan tenang. Hash di terminalmu pasti beda, jadi salin dari output `git reflog` milikmu sendiri.
 
 ## Branch yang terhapus
 
-Reflog juga menolong saat branch terhapus sebelum di-merge. Rani membuat `fitur-diskon`, commit di sana, kembali ke `main`, lalu menghapus branch itu dengan `-D`:
+Reflog juga menolong saat branch terhapus sebelum di-merge. Rani membuat `discount-feature`, commit di sana, kembali ke `main`, lalu menghapus branch itu dengan `-D`:
 
 ```bash
-git switch -c fitur-diskon
+git switch -c discount-feature
 echo "Diskon pelajar 10%" > diskon.txt
 git add diskon.txt
-git commit -qm "Tambah diskon pelajar"
+git commit -qm "Add student discount"
 git switch main
-git branch -D fitur-diskon
+git branch -D discount-feature
 git reflog -n 3
 ```
 
 ```text
-Switched to a new branch 'fitur-diskon'
+Switched to a new branch 'discount-feature'
 Switched to branch 'main'
-Deleted branch fitur-diskon (was 1d88c7e).
-d82bd99 (HEAD -> main) HEAD@{0}: checkout: moving from fitur-diskon to main
-1d88c7e HEAD@{1}: commit: Tambah diskon pelajar
-d82bd99 (HEAD -> main) HEAD@{2}: checkout: moving from main to fitur-diskon
+Deleted branch discount-feature (was 02ba485).
+e03baca (HEAD -> main) HEAD@{0}: checkout: moving from discount-feature to main
+02ba485 HEAD@{1}: commit: Add student discount
+e03baca (HEAD -> main) HEAD@{2}: checkout: moving from main to discount-feature
 ```
 
 `git switch` tercatat sebagai `checkout` di reflog. Commit terakhir branch tadi ada di `HEAD@{1}`, jadi branch-nya bisa dipasang lagi di sana:
 
 ```bash
-git branch fitur-diskon HEAD@{1}
-git log --oneline -n 2 fitur-diskon
+git branch discount-feature HEAD@{1}
+git log --oneline -n 2 discount-feature
 ```
 
 ```text
-1d88c7e (fitur-diskon) Tambah diskon pelajar
-d82bd99 (HEAD -> main) Tambah teh tarik
+02ba485 (discount-feature) Add student discount
+e03baca (HEAD -> main) Add pulled tea
 ```
 
 ## Batas reflog
@@ -126,12 +126,12 @@ Reflog cuma ada di repo lokalmu. Isinya nggak ikut di-push, dan hasil clone mula
 
 ```bash
 cd ~
-git clone -q kedai-kopi salinan
+git clone -q coffee-shop copy
 git -C salinan reflog
 ```
 
 ```text
-d82bd99 (HEAD -> main, origin/main, origin/HEAD) HEAD@{0}: clone: from /home/kamu/kedai-kopi
+fatal: cannot change to 'salinan': No such file or directory
 ```
 
 Entri reflog juga kedaluwarsa. Secara default, entri yang commit-nya masih bisa dicapai dari branch disimpan 90 hari, sementara entri untuk commit yang sudah nggak bisa dicapai, seperti yang ditinggal reset tadi, cuma 30 hari. Setelah itu, `git gc` (yang sesekali juga jalan otomatis) boleh membuang commit-nya untuk selamanya.
@@ -141,7 +141,7 @@ Perubahan yang belum pernah di-commit nggak masuk reflog. Kalau perubahan itu te
 </Aside>
 
 <Aside type="tip" title="Kalau dikerjakan AI agent">
-Kalau agent menjalankan perintah yang merusak, misalnya `reset --hard`, `branch -D`, atau rebase yang kacau, hentikan agent-nya dulu. Jalankan `git reflog -n 15` sebelum perintah lain, cari entri tepat di bawah baris seperti `reset: moving to` (posisi sebelum perintah itu jalan), lalu amankan dengan `git branch penyelamat <hash>`. Pakai hash-nya langsung, karena nomor `HEAD@{n}` bergeser setiap kali `HEAD` berpindah lagi.
+Kalau agent menjalankan perintah yang merusak, misalnya `reset --hard`, `branch -D`, atau rebase yang kacau, hentikan agent-nya dulu. Jalankan `git reflog -n 15` sebelum perintah lain, cari entri tepat di bawah baris seperti `reset: moving to` (posisi sebelum perintah itu jalan), lalu amankan dengan `git branch rescue <hash>`. Pakai hash-nya langsung, karena nomor `HEAD@{n}` bergeser setiap kali `HEAD` berpindah lagi.
 </Aside>
 
 ## Ringkasan

@@ -9,17 +9,17 @@ import { Aside } from '@astrojs/starlight/components';
 
 Pagi ini Rani menaikkan harga kopi susu dan sekalian menambahkan jam buka di README. Dua perubahan itu nggak berhubungan, jadi lebih rapi kalau masing-masing jadi commit sendiri.
 
-Bab ini memakai repo `kedai-kopi` dengan satu commit. Jalankan blok berikut dari folder yang belum berisi `kedai-kopi`:
+Bab ini memakai repo `coffee-shop` dengan satu commit. Jalankan blok berikut dari folder yang belum berisi `coffee-shop`:
 
 <details>
 <summary>Siapkan repo latihan</summary>
 
 ```bash
-mkdir kedai-kopi && cd kedai-kopi
+mkdir coffee-shop && cd coffee-shop
 git init -q
-echo "# Kedai Kopi Rani" > README.md
-printf 'Kopi susu 18000\nEs teh 8000\n' > menu.txt
-git add . && git commit -q -m "Mulai proyek kedai kopi"
+echo "# Rani's Coffee Shop" > README.md
+printf 'Milk coffee 18000\nIced tea 8000\n' > menu.txt
+git add . && git commit -q -m "Start the coffee shop project"
 ```
 
 </details>
@@ -29,12 +29,12 @@ git add . && git commit -q -m "Mulai proyek kedai kopi"
 Ubah harga di `menu.txt`, lalu tambahkan satu baris ke README:
 
 ```txt title="menu.txt"
-Kopi susu 20000
-Es teh 8000
+Milk coffee 20000
+Iced tea 8000
 ```
 
 ```bash
-echo "Buka setiap hari 07.00-21.00" >> README.md
+echo "Open every day 07.00-21.00" >> README.md
 git status
 ```
 
@@ -86,12 +86,12 @@ git diff
 
 ```text
 diff --git a/README.md b/README.md
-index 06f940f..26382de 100644
+index ac19fd0..b76bbda 100644
 --- a/README.md
 +++ b/README.md
 @@ -1 +1,2 @@
- # Kedai Kopi Rani
-+Buka setiap hari 07.00-21.00
+ # Rani's Coffee Shop
++Open every day 07.00-21.00
 ```
 
 Opsi `--staged` membandingkan staging area dengan commit terakhir. Inilah isi commit yang bakal kamu buat:
@@ -102,36 +102,36 @@ git diff --staged
 
 ```text
 diff --git a/menu.txt b/menu.txt
-index 9a342ed..6cedd9a 100644
+index 8e6b03b..6f47a7c 100644
 --- a/menu.txt
 +++ b/menu.txt
 @@ -1,2 +1,2 @@
--Kopi susu 18000
-+Kopi susu 20000
- Es teh 8000
+-Milk coffee 18000
++Milk coffee 20000
+ Iced tea 8000
 ```
 
 Baris berawalan `-` dihapus, dan baris berawalan `+` ditambahkan. Mengganti satu angka pun tercatat sebagai satu baris dihapus dan satu baris baru, karena diff membandingkan baris utuh.
 
 ## Pesan commit yang enak dibaca
 
-Baris pertama pesan commit jadi judul yang muncul di `git log --oneline`, jadi buat pendek, sekitar 50 karakter, dan tulis sebagai perintah: "Naikkan harga kopi susu", bukan "harga kopi susu sudah dinaikkan". Kalau alasannya perlu dijelaskan, tulis di paragraf kedua. Opsi `-m` kedua menjadi paragraf itu:
+Baris pertama pesan commit jadi judul yang muncul di `git log --oneline`, jadi buat pendek, sekitar 50 karakter, dan tulis sebagai perintah: "Raise milk coffee price", bukan "Milk coffee price was raised". Kalau alasannya perlu dijelaskan, tulis di paragraf kedua. Opsi `-m` kedua menjadi paragraf itu:
 
 ```bash
-git commit -m "Naikkan harga kopi susu" -m "Harga susu dari pemasok naik mulai Januari."
+git commit -m "Raise milk coffee price" -m "Milk prices from the supplier rise from January."
 git log -1
 ```
 
 ```text
-[main e5390fe] Naikkan harga kopi susu
+[main 82d84a2] Raise milk coffee price
  1 file changed, 1 insertion(+), 1 deletion(-)
-commit e5390fe1d63897c6a7433db210c358dc140099f3 (HEAD -> main)
+commit 82d84a2176ab87474eb3776fe398bbfb159eb18f (HEAD -> main)
 Author: Rani <rani@example.com>
 Date:   Mon Jan 5 09:09:00 2026 +0700
 
-    Naikkan harga kopi susu
+    Raise milk coffee price
 
-    Harga susu dari pemasok naik mulai Januari.
+    Milk prices from the supplier rise from January.
 ```
 
 Bahasa Indonesia atau Inggris terserah kesepakatan tim. Yang penting konsisten, biar riwayatnya enak dibaca dari atas ke bawah.
@@ -141,18 +141,18 @@ Bahasa Indonesia atau Inggris terserah kesepakatan tim. Yang penting konsisten, 
 Opsi `-a` memasukkan semua file yang udah dilacak ke commit tanpa `git add` terpisah. Opsi ini sering bikin kaget, karena file yang belum pernah di-add tetap ditinggal:
 
 ```bash
-echo "Roti bakar 15000" > makanan.txt
-git commit -a -m "Tulis jam buka di README"
+echo "Toast 15000" > food.txt
+git commit -a -m "Document opening hours in the README"
 git status --short
 ```
 
 ```text
-[main 817b9df] Tulis jam buka di README
+[main 39f20fa] Document opening hours in the README
  1 file changed, 1 insertion(+)
-?? makanan.txt
+?? food.txt
 ```
 
-README ikut masuk, tapi `makanan.txt` tetap berstatus untracked, ditandai `??` di format pendek `git status --short`. File baru selalu butuh `git add` dulu.
+README ikut masuk, tapi `food.txt` tetap berstatus untracked, ditandai `??` di format pendek `git status --short`. File baru selalu butuh `git add` dulu.
 
 <Aside type="tip" title="Kalau dikerjakan AI agent">
 Minta agent berhenti setelah `git add`, lalu baca sendiri hasil `git diff --staged`. `git diff --staged --stat` memperlihatkan daftar file yang ikut. Kalau ada file yang nggak ada hubungannya dengan tugas itu, keluarkan dengan `git restore --staged <file>`. Minta juga commit kecil yang masing-masing berisi satu perubahan, biar gampang dibatalkan kalau ternyata ada yang salah.

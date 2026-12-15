@@ -9,76 +9,76 @@ import { Aside } from '@astrojs/starlight/components';
 
 Kue lapis udah siap dijual dan jam buka udah ditulis, masing-masing di branch-nya sendiri. Sekarang semuanya perlu masuk ke `main`, dan cara Git menggabungkannya tergantung apa yang terjadi di `main` selama branch itu dikerjakan.
 
-Repo latihannya cukup satu commit. Buat dari folder yang belum berisi `kedai-kopi`:
+Repo latihannya cukup satu commit. Buat dari folder yang belum berisi `coffee-shop`:
 
 <details>
 <summary>Siapkan repo latihan</summary>
 
 ```bash
-mkdir kedai-kopi && cd kedai-kopi
+mkdir coffee-shop && cd coffee-shop
 git init -q
-echo "# Kedai Kopi Rani" > README.md
-printf 'Kopi susu 18000\nEs teh 8000\n' > menu.txt
-git add . && git commit -q -m "Mulai proyek kedai kopi"
+echo "# Rani's Coffee Shop" > README.md
+printf 'Milk coffee 18000\nIced tea 8000\n' > menu.txt
+git add . && git commit -q -m "Start the coffee shop project"
 ```
 
 </details>
 
 ## Fast-forward
 
-Buat branch `tambah-kue`, isi dengan satu commit, lalu gabungkan ke `main`:
+Buat branch `add-cake`, isi dengan satu commit, lalu gabungkan ke `main`:
 
 ```bash
-git switch -c tambah-kue
-echo "Kue lapis 12000" >> menu.txt
-git commit -q -am "Tambah kue lapis"
+git switch -c add-cake
+echo "Layer cake 12000" >> menu.txt
+git commit -q -am "Add layer cake"
 git switch main
-git merge tambah-kue
+git merge add-cake
 ```
 
 ```text
-Switched to a new branch 'tambah-kue'
+Switched to a new branch 'add-cake'
 Switched to branch 'main'
-Updating bed3f7c..e413196
+Updating 54a3968..82eb938
 Fast-forward
  menu.txt | 1 +
  1 file changed, 1 insertion(+)
 ```
 
-Selama `tambah-kue` dikerjakan, `main` nggak punya commit baru. Git cukup memajukan `main` ke commit yang sama dengan `tambah-kue`, tanpa membuat commit baru. Itulah arti `Fast-forward` di output. Grafiknya memperlihatkan kedua branch kini menunjuk ke commit yang sama:
+Selama `add-cake` dikerjakan, `main` nggak punya commit baru. Git cukup memajukan `main` ke commit yang sama dengan `add-cake`, tanpa membuat commit baru. Itulah arti `Fast-forward` di output. Grafiknya memperlihatkan kedua branch kini menunjuk ke commit yang sama:
 
 ```bash
 git log --oneline --graph --all
 ```
 
 ```text
-* e413196 (HEAD -> main, tambah-kue) Tambah kue lapis
-* bed3f7c Mulai proyek kedai kopi
+* 82eb938 (HEAD -> main, add-cake) Add layer cake
+* 54a3968 Start the coffee shop project
 ```
 
 ## Merge commit
 
-Ceritanya berbeda kalau `main` juga maju. Tulis jam buka di branch `jam-buka`, lalu tambahkan menu baru langsung di `main`:
+Ceritanya berbeda kalau `main` juga maju. Tulis jam buka di branch `opening-hours`, lalu tambahkan menu baru langsung di `main`:
 
 ```bash
-git switch -c jam-buka
-echo "Buka setiap hari 07.00-21.00" >> README.md
-git commit -q -am "Tulis jam buka di README"
+git switch -c opening-hours
+echo "Open every day 07.00-21.00" >> README.md
+git commit -q -am "Document opening hours in the README"
 git switch main
-echo "Teh tarik 12000" >> menu.txt
-git commit -q -am "Tambah teh tarik"
-git merge jam-buka
+echo "Pulled tea 12000" >> menu.txt
+git commit -q -am "Add pulled tea"
+git merge opening-hours
 ```
 
 ```text
-Switched to a new branch 'jam-buka'
+Switched to a new branch 'opening-hours'
 Switched to branch 'main'
 Merge made by the 'ort' strategy.
  README.md | 1 +
  1 file changed, 1 insertion(+)
 ```
 
-Sekarang kedua branch punya commit yang nggak dimiliki yang lain, jadi `main` nggak bisa sekadar dimajukan. Git membandingkan kedua ujung branch dengan commit tempat keduanya berpisah, menggabungkan perubahannya, lalu membuat **merge commit**. Di terminal, Git membuka editor dengan pesan `Merge branch 'jam-buka'` yang udah terisi. Simpan dan tutup editornya, atau tambahkan `--no-edit` kalau pesan bawaan itu udah cukup.
+Sekarang kedua branch punya commit yang nggak dimiliki yang lain, jadi `main` nggak bisa sekadar dimajukan. Git membandingkan kedua ujung branch dengan commit tempat keduanya berpisah, menggabungkan perubahannya, lalu membuat **merge commit**. Di terminal, Git membuka editor dengan pesan `Merge branch 'opening-hours'` yang udah terisi. Simpan dan tutup editornya, atau tambahkan `--no-edit` kalau pesan bawaan itu udah cukup.
 
 ## Membaca grafik merge
 
@@ -90,58 +90,58 @@ git log -1
 ```
 
 ```text
-*   a67228c (HEAD -> main) Merge branch 'jam-buka'
+*   e21cee6 (HEAD -> main) Merge branch 'opening-hours'
 |\
-| * a502248 (jam-buka) Tulis jam buka di README
-* | 9552188 Tambah teh tarik
+| * 722c0ec (opening-hours) Document opening hours in the README
+* | 96e2695 Add pulled tea
 |/
-* e413196 (tambah-kue) Tambah kue lapis
-* bed3f7c Mulai proyek kedai kopi
-commit a67228ca928310e36a81539cd2d9901c3f357df1 (HEAD -> main)
-Merge: 9552188 a502248
+* 82eb938 (add-cake) Add layer cake
+* 54a3968 Start the coffee shop project
+commit e21cee6a21c699b85de08cb8105137df869e9e65 (HEAD -> main)
+Merge: 96e2695 722c0ec
 Author: Rani <rani@example.com>
 Date:   Mon Jan 5 09:13:00 2026 +0700
 
-    Merge branch 'jam-buka'
+    Merge branch 'opening-hours'
 ```
 
-Baca grafiknya dari bawah. Garis bercabang di `|/`, tempat `jam-buka` dibuat, lalu bertemu lagi di `|\` pada merge commit. Garis kiri berisi commit dari `main`, dan garis kanan dari `jam-buka`. Baris `* |` berarti commit itu ada di garis kiri, sementara garis kanan cuma lewat di sampingnya. Baris `Merge:` di output kedua menunjukkan bahwa merge commit punya dua induk, satu dari tiap branch.
+Baca grafiknya dari bawah. Garis bercabang di `|/`, tempat `opening-hours` dibuat, lalu bertemu lagi di `|\` pada merge commit. Garis kiri berisi commit dari `main`, dan garis kanan dari `opening-hours`. Baris `* |` berarti commit itu ada di garis kiri, sementara garis kanan cuma lewat di sampingnya. Baris `Merge:` di output kedua menunjukkan bahwa merge commit punya dua induk, satu dari tiap branch.
 
 ## Memaksa merge commit dengan --no-ff
 
 Kadang tim ingin setiap fitur tercatat sebagai satu merge commit, walaupun fast-forward sebenarnya bisa dilakukan. Opsi `--no-ff` melakukan itu:
 
 ```bash
-git switch -c promo-senin
-echo "Promo Senin: kopi susu 15000" > promo.txt
+git switch -c monday-promo
+echo "Monday promo: milk coffee 15000" > promo.txt
 git add promo.txt
-git commit -q -m "Tambah promo Senin"
+git commit -q -m "Add Monday promo"
 git switch main
-git merge --no-ff promo-senin
+git merge --no-ff monday-promo
 git log --oneline --graph
 ```
 
 ```text
-Switched to a new branch 'promo-senin'
+Switched to a new branch 'monday-promo'
 Switched to branch 'main'
 Merge made by the 'ort' strategy.
  promo.txt | 1 +
  1 file changed, 1 insertion(+)
  create mode 100644 promo.txt
-*   d6bb0e0 (HEAD -> main) Merge branch 'promo-senin'
+*   20ca5c9 (HEAD -> main) Merge branch 'monday-promo'
 |\
-| * 41f564e (promo-senin) Tambah promo Senin
+| * 293980c (monday-promo) Add Monday promo
 |/
-*   a67228c Merge branch 'jam-buka'
+*   e21cee6 Merge branch 'opening-hours'
 |\
-| * a502248 (jam-buka) Tulis jam buka di README
-* | 9552188 Tambah teh tarik
+| * 722c0ec (opening-hours) Document opening hours in the README
+* | 96e2695 Add pulled tea
 |/
-* e413196 (tambah-kue) Tambah kue lapis
-* bed3f7c Mulai proyek kedai kopi
+* 82eb938 (add-cake) Add layer cake
+* 54a3968 Start the coffee shop project
 ```
 
-`main` nggak punya commit baru sejak `promo-senin` dibuat, tapi Git tetap membuat merge commit, dan `Tambah promo Senin` dapat jalurnya sendiri di grafik. Coba juga `git log --oneline --first-parent`: commit di dalam `jam-buka` dan `promo-senin` disembunyikan, dan masing-masing cuma terwakili oleh merge commit-nya.
+`main` nggak punya commit baru sejak `monday-promo` dibuat, tapi Git tetap membuat merge commit, dan `Add Monday promo` dapat jalurnya sendiri di grafik. Coba juga `git log --oneline --first-parent`: commit di dalam `opening-hours` dan `monday-promo` disembunyikan, dan masing-masing cuma terwakili oleh merge commit-nya.
 
 ## Merapikan branch yang udah digabung
 
@@ -149,17 +149,17 @@ Merge made by the 'ort' strategy.
 
 ```bash
 git branch --merged
-git branch -d tambah-kue jam-buka promo-senin
+git branch -d add-cake opening-hours monday-promo
 ```
 
 ```text
-  jam-buka
+  add-cake
 * main
-  promo-senin
-  tambah-kue
-Deleted branch tambah-kue (was e413196).
-Deleted branch jam-buka (was a502248).
-Deleted branch promo-senin (was 41f564e).
+  monday-promo
+  opening-hours
+Deleted branch add-cake (was 82eb938).
+Deleted branch opening-hours (was 722c0ec).
+Deleted branch monday-promo (was 293980c).
 ```
 
 Commit-nya tetap ada di riwayat `main`. Yang hilang cuma label branch-nya.

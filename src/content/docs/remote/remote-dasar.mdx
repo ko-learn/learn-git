@@ -7,17 +7,17 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Sampai bab ini, seluruh riwayat `kedai-kopi` cuma tersimpan di laptop Rani. Kalau laptop itu rusak, riwayatnya ikut hilang, dan Budi yang mau ikut mengurus website kedai belum bisa mengambil kodenya.
+Sampai bab ini, seluruh riwayat `coffee-shop` cuma tersimpan di laptop Rani. Kalau laptop itu rusak, riwayatnya ikut hilang, dan Budi yang mau ikut mengurus website kedai belum bisa mengambil kodenya.
 
 <details>
 <summary>Siapkan repo latihan</summary>
 
 ```bash
-mkdir kedai-kopi && cd kedai-kopi
+mkdir coffee-shop && cd coffee-shop
 git init -q
-printf 'Kopi susu 18000\nEs teh 5000\n' > menu.txt
+printf 'Milk coffee 18000\nIced tea 5000\n' > menu.txt
 git add menu.txt
-git commit -q -m "Tambah menu awal"
+git commit -q -m "Add initial menu"
 ```
 
 </details>
@@ -27,11 +27,11 @@ git commit -q -m "Tambah menu awal"
 Di proyek sungguhan, server-nya biasanya GitHub atau GitLab. Buat latihan, satu folder di komputermu sudah cukup. Folder itu diisi **bare repository**: repo tanpa working tree, isinya cuma database Git seperti di dalam folder `.git`. Server Git juga menyimpan repo dengan cara ini, karena nggak ada orang yang mengedit file langsung di server.
 
 ```bash
-git init --bare ~/server/kedai-kopi.git
+git init --bare ~/server/coffee-shop.git
 ```
 
 ```text
-Initialized empty Git repository in /home/kamu/server/kedai-kopi.git/
+Initialized empty Git repository in /home/kamu/server/coffee-shop.git/
 ```
 
 Akhiran `.git` pada nama folder cuma kebiasaan penanda bare repository.
@@ -41,13 +41,13 @@ Akhiran `.git` pada nama folder cuma kebiasaan penanda bare repository.
 Repo Rani perlu tahu alamat server itu. Alamatnya dicatat sebagai remote, lengkap dengan nama pendek supaya nggak perlu diketik ulang. Hampir semua proyek menamai server utamanya `origin`.
 
 ```bash
-git remote add origin ~/server/kedai-kopi.git
+git remote add origin ~/server/coffee-shop.git
 git remote -v
 ```
 
 ```text
-origin  /home/kamu/server/kedai-kopi.git (fetch)
-origin  /home/kamu/server/kedai-kopi.git (push)
+origin  /home/kamu/server/coffee-shop.git (fetch)
+origin  /home/kamu/server/coffee-shop.git (push)
 ```
 
 Ada dua baris karena alamat untuk mengambil (fetch) dan mengirim (push) boleh dibedakan, walaupun hampir selalu sama. Kalau alamatnya salah ketik, ganti dengan `git remote set-url origin <alamat-baru>`.
@@ -61,7 +61,7 @@ git push -u origin main
 Terminalmu juga menampilkan beberapa baris progres (`Enumerating objects`, `Writing objects`, dan seterusnya) yang angkanya beda di tiap komputer. Setelah itu, push pertama Rani ditutup dengan tiga baris ini:
 
 ```text
-To /home/kamu/server/kedai-kopi.git
+To /home/kamu/server/coffee-shop.git
  * [new branch]      main -> main
 branch 'main' set up to track 'origin/main'.
 ```
@@ -87,21 +87,21 @@ Budi nggak perlu `git init` atau `git remote add`. Satu perintah `git clone` men
 
 ```bash
 cd ~
-git clone ~/server/kedai-kopi.git budi/kedai-kopi
-cd budi/kedai-kopi
+git clone ~/server/coffee-shop.git budi/coffee-shop
+cd budi/coffee-shop
 git remote -v
 git log --oneline
 ```
 
 ```text
-Cloning into 'budi/kedai-kopi'...
+Cloning into 'budi/coffee-shop'...
 done.
-origin  /home/kamu/server/kedai-kopi.git (fetch)
-origin  /home/kamu/server/kedai-kopi.git (push)
-72dbe73 (HEAD -> main, origin/main, origin/HEAD) Tambah menu awal
+origin  /home/kamu/server/coffee-shop.git (fetch)
+origin  /home/kamu/server/coffee-shop.git (push)
+9250ba4 (HEAD -> main, origin/main, origin/HEAD) Add initial menu
 ```
 
-Argumen terakhir menentukan folder tujuan. Tanpa argumen itu, Git memakai nama repo tanpa `.git`, dan clone-nya gagal karena folder `kedai-kopi` milik Rani sudah ada di situ. Hash commit di clone Budi sama persis dengan punya Rani, karena commit-nya memang sama, dan label `origin/main` di sampingnya menandakan clone itu sudah tahu posisi `main` di server.
+Argumen terakhir menentukan folder tujuan. Tanpa argumen itu, Git memakai nama repo tanpa `.git`, dan clone-nya gagal karena folder `coffee-shop` milik Rani sudah ada di situ. Hash commit di clone Budi sama persis dengan punya Rani, karena commit-nya memang sama, dan label `origin/main` di sampingnya menandakan clone itu sudah tahu posisi `main` di server.
 
 ## Alamat GitHub dan login
 
@@ -109,9 +109,9 @@ Kalau server-nya GitHub, yang berubah cuma alamatnya. Tombol Code di halaman rep
 
 ```bash title="GitHub"
 # lewat HTTPS
-git remote add origin https://github.com/<akun>/kedai-kopi.git
-# atau lewat SSH
-git remote add origin git@github.com:<akun>/kedai-kopi.git
+git remote add origin https://github.com/<account>/coffee-shop.git
+# or over SSH
+git remote add origin git@github.com:<account>/coffee-shop.git
 ```
 
 Alamat HTTPS butuh login, dan GitHub sudah lama menolak password akun untuk operasi Git. Di Windows, Git Credential Manager ikut terpasang bersama Git for Windows. Saat push pertama, dia meminta kamu login lewat jendela atau browser, lalu menyimpan hasilnya. Alamat SSH memakai pasangan kunci: kunci publiknya kamu daftarkan di GitHub lewat Settings > SSH and GPG keys.

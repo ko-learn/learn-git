@@ -9,18 +9,18 @@ import { Aside } from '@astrojs/starlight/components';
 
 Website kedai Rani sekarang punya form pesanan berbasis Node.js. Begitu proyeknya jalan, folder repo mulai dipenuhi file yang nggak boleh masuk commit: dependency, hasil build, log, dan file berisi kunci API.
 
-Jalankan blok berikut dari folder yang belum berisi `kedai-kopi`. Commit awalnya sengaja ikut memuat `debug.log`:
+Jalankan blok berikut dari folder yang belum berisi `coffee-shop`. Commit awalnya sengaja ikut memuat `debug.log`:
 
 <details>
 <summary>Siapkan repo latihan</summary>
 
 ```bash
-mkdir kedai-kopi && cd kedai-kopi
+mkdir coffee-shop && cd coffee-shop
 git init -q
-echo "# Kedai Kopi Rani" > README.md
-printf 'Kopi susu 18000\nEs teh 8000\n' > menu.txt
-echo "pesanan 1 gagal dicetak" > debug.log
-git add . && git commit -q -m "Mulai proyek kedai kopi"
+echo "# Rani's Coffee Shop" > README.md
+printf 'Milk coffee 18000\nIced tea 8000\n' > menu.txt
+echo "order 1 failed to print" > debug.log
+git add . && git commit -q -m "Start the coffee shop project"
 ```
 
 </details>
@@ -33,12 +33,12 @@ Buat beberapa file tiruan biar kondisinya mirip proyek sungguhan:
 mkdir -p node_modules/express build docs/build src/tmp
 echo "module.exports = {}" > node_modules/express/index.js
 echo "<h1>Menu</h1>" > build/index.html
-echo "catatan rilis" > docs/build/catatan.txt
-echo "console.log('pesanan')" > src/app.js
+echo "release notes" > docs/build/notes.txt
+echo "console.log('order')" > src/app.js
 echo "cache" > src/tmp/cache.txt
-echo "server jalan di port 3000" > server.log
-echo "rekap omzet" > penting.log
-echo "PAYMENT_KEY=rahasia123" > .env
+echo "server running on port 3000" > server.log
+echo "revenue summary" > important.log
+echo "PAYMENT_KEY=secret123" > .env
 git status
 ```
 
@@ -49,8 +49,8 @@ Untracked files:
         .env
         build/
         docs/
+        important.log
         node_modules/
-        penting.log
         server.log
         src/
 
@@ -64,18 +64,18 @@ Folder `node_modules/` bisa dibuat ulang dengan `npm install`, `build/` dihasilk
 Buat file `.gitignore` di folder paling atas repo:
 
 ```txt title=".gitignore"
-# dependency dan hasil build
+# dependencies and build output
 node_modules/
 /build
 
-# log, kecuali satu file
+# logs, except one file
 *.log
-!penting.log
+!important.log
 
-# folder sementara di mana pun
+# temporary folders anywhere
 **/tmp
 
-# rahasia
+# secrets
 .env
 ```
 
@@ -89,13 +89,13 @@ Untracked files:
   (use "git add <file>..." to include in what will be committed)
         .gitignore
         docs/
-        penting.log
+        important.log
         src/
 
 nothing added to commit but untracked files present (use "git add" to track)
 ```
 
-Daftarnya langsung menyusut. Pola `*.log` cocok dengan file berakhiran `.log` di folder mana pun, dan `!penting.log` membuat pengecualian buat satu file. Garis miring di akhir `node_modules/` berarti pola itu cuma berlaku buat folder. Garis miring di depan `/build` mengikatnya ke folder paling atas, makanya `docs/` masih muncul: `docs/build` nggak ikut diabaikan. Pola `**/tmp` cocok dengan folder `tmp` di kedalaman berapa pun.
+Daftarnya langsung menyusut. Pola `*.log` cocok dengan file berakhiran `.log` di folder mana pun, dan `!important.log` membuat pengecualian buat satu file. Garis miring di akhir `node_modules/` berarti pola itu cuma berlaku buat folder. Garis miring di depan `/build` mengikatnya ke folder paling atas, makanya `docs/` masih muncul: `docs/build` nggak ikut diabaikan. Pola `**/tmp` cocok dengan folder `tmp` di kedalaman berapa pun.
 
 ## Mengecek pola yang berlaku
 
@@ -108,7 +108,7 @@ git status --short --ignored
 ```text
 ?? .gitignore
 ?? docs/
-?? penting.log
+?? important.log
 ?? src/
 !! .env
 !! build/
@@ -120,23 +120,23 @@ git status --short --ignored
 Kalau ada file yang diabaikan padahal nggak seharusnya, tanya Git aturan mana yang cocok:
 
 ```bash
-git check-ignore -v server.log src/tmp/cache.txt penting.log
+git check-ignore -v server.log src/tmp/cache.txt important.log
 ```
 
 ```text
 .gitignore:6:*.log      server.log
 .gitignore:10:**/tmp    src/tmp/cache.txt
-.gitignore:7:!penting.log       penting.log
+.gitignore:7:!important.log     important.log
 ```
 
-Tiap baris berisi file aturannya, nomor baris, pola, dan path yang dicek. Baris terakhir menunjukkan `penting.log` cocok dengan pola pengecualian, jadi file itu tetap dilacak.
+Tiap baris berisi file aturannya, nomor baris, pola, dan path yang dicek. Baris terakhir menunjukkan `important.log` cocok dengan pola pengecualian, jadi file itu tetap dilacak.
 
 ## File yang terlanjur dilacak
 
 `.gitignore` cuma berlaku buat file yang belum dilacak. `debug.log` udah masuk commit awal, jadi perubahannya tetap muncul walaupun cocok dengan `*.log`:
 
 ```bash
-echo "pesanan 2 gagal dicetak" >> debug.log
+echo "order 2 failed to print" >> debug.log
 git status --short
 ```
 
@@ -144,7 +144,7 @@ git status --short
  M debug.log
 ?? .gitignore
 ?? docs/
-?? penting.log
+?? important.log
 ?? src/
 ```
 
@@ -153,13 +153,13 @@ git status --short
 ```bash
 git rm --cached debug.log
 git add .gitignore
-git commit -m "Abaikan log, build, dan file rahasia"
+git commit -m "Ignore logs, builds, and secret files"
 ls debug.log
 ```
 
 ```text
 rm 'debug.log'
-[main d649df0] Abaikan log, build, dan file rahasia
+[main 88990a7] Ignore logs, builds, and secret files
  2 files changed, 13 insertions(+), 1 deletion(-)
  create mode 100644 .gitignore
  delete mode 100644 debug.log

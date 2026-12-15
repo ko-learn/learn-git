@@ -13,12 +13,12 @@ Rani sedang menyusun menu musim hujan saat Budi mengabari bahwa jam tutup di `RE
 <summary>Siapkan repo latihan</summary>
 
 ```bash
-mkdir kedai-kopi && cd kedai-kopi
+mkdir coffee-shop && cd coffee-shop
 git init -q
-printf '# Kedai Kopi\nBuka setiap hari 07.00-21.00\n' > README.md
-printf 'Kopi susu 18000\nEs teh 5000\n' > menu.txt
+printf '# Coffee Shop\nOpen every day 07.00-21.00\n' > README.md
+printf 'Milk coffee 18000\nIced tea 5000\n' > menu.txt
 git add .
-git commit -q -m "Tambah menu awal"
+git commit -q -m "Add initial menu"
 ```
 
 </details>
@@ -28,14 +28,14 @@ git commit -q -m "Tambah menu awal"
 `git stash` menyimpan perubahan yang belum di-commit ke tempat terpisah, lalu mengembalikan working tree ke kondisi commit terakhir. Rani sudah mengubah `menu.txt` dan membuat file baru `promo.txt`:
 
 ```bash
-printf 'Wedang jahe 12000\nKopi jahe 16000\n' >> menu.txt
+printf 'Ginger drink 12000\nGinger coffee 16000\n' >> menu.txt
 echo "Promo musim hujan: wedang jahe 10000" > promo.txt
-git stash push -m "menu musim hujan"
+git stash push -m "rainy season menu"
 git status --short
 ```
 
 ```text
-Saved working directory and index state On main: menu musim hujan
+Saved working directory and index state On main: rainy season menu
 ?? promo.txt
 ```
 
@@ -43,12 +43,12 @@ Saved working directory and index state On main: menu musim hujan
 
 ```bash
 git stash pop -q
-git stash push -u -m "menu musim hujan"
+git stash push -u -m "rainy season menu"
 git status --short
 ```
 
 ```text
-Saved working directory and index state On main: menu musim hujan
+Saved working directory and index state On main: rainy season menu
 ```
 
 Kali ini `git status --short` nggak mencetak apa-apa, tanda working tree sudah bersih. Teks dari `-m` jadi label stash. Perintah `git stash` tanpa argumen juga menyimpan perubahan, hanya saja labelnya otomatis berupa `WIP on main` diikuti commit terakhir, dan label seperti itu susah dibedakan kalau stash-nya banyak.
@@ -56,12 +56,12 @@ Kali ini `git status --short` nggak mencetak apa-apa, tanda working tree sudah b
 Dengan working tree bersih, Rani membereskan jam tutup:
 
 ```bash
-printf '# Kedai Kopi\nBuka setiap hari 07.00-22.00\n' > README.md
-git commit -am "Perbaiki jam tutup"
+printf '# Coffee Shop\nOpen every day 07.00-22.00\n' > README.md
+git commit -am "Fix closing time"
 ```
 
 ```text
-[main b15ce12] Perbaiki jam tutup
+[main 3c03540] Fix closing time
  1 file changed, 1 insertion(+), 1 deletion(-)
 ```
 
@@ -75,16 +75,16 @@ git stash show -p stash@{0}
 ```
 
 ```text
-stash@{0}: On main: menu musim hujan
+stash@{0}: On main: rainy season menu
 diff --git a/menu.txt b/menu.txt
-index f5d4e4b..4c8c23a 100644
+index 8dfe230..39dc90b 100644
 --- a/menu.txt
 +++ b/menu.txt
 @@ -1,2 +1,4 @@
- Kopi susu 18000
- Es teh 5000
-+Wedang jahe 12000
-+Kopi jahe 16000
+ Milk coffee 18000
+ Iced tea 5000
++Ginger drink 12000
++Ginger coffee 16000
 ```
 
 `stash@{0}` selalu stash terbaru, dan yang lebih lama bergeser jadi `stash@{1}`, `stash@{2}`, dan seterusnya. Diff di atas cuma memuat `menu.txt`, karena `git stash show` menyembunyikan file untracked. Tambahkan `--include-untracked` kalau mau melihat `promo.txt` juga.
@@ -109,7 +109,7 @@ Untracked files:
         promo.txt
 
 no changes added to commit (use "git add" and/or "git commit -a")
-Dropped refs/stash@{0} (81ae5343096b9b78073bd170c9e31f4eb20c2f0e)
+Dropped refs/stash@{0} (15c387ba1d5a6d1c78428e28499c294f990404a9)
 ```
 
 `pop` mengembalikan perubahan, lalu membuang stash-nya dari daftar, seperti terlihat di baris `Dropped`. `git stash apply` juga mengembalikan perubahan, tapi stash-nya tetap disimpan. Ini berguna kalau perubahan yang sama mau dipasang di beberapa branch. Stash yang sudah nggak perlu dibuang dengan `git stash drop`.
@@ -123,21 +123,21 @@ Kalau isi stash bentrok dengan commit yang masuk belakangan, `pop` berhenti deng
 Stash gampang terlupa, karena nggak muncul di `git log` dan nggak ikut ter-push. Kalau pekerjaannya bakal ditinggal lebih lama, commit sementara di branch sendiri lebih aman. `git add -A` memasukkan semua perubahan, termasuk file baru:
 
 ```bash
-git switch -c wip-musim-hujan
+git switch -c wip-rainy-season
 git add -A
-git commit -m "WIP: menu dan promo musim hujan"
+git commit -m "WIP: rainy season menu and promo"
 git switch main
 ```
 
 ```text
-Switched to a new branch 'wip-musim-hujan'
-[wip-musim-hujan 9b1f34c] WIP: menu dan promo musim hujan
+Switched to a new branch 'wip-rainy-season'
+[wip-rainy-season 3a364db] WIP: rainy season menu and promo
  2 files changed, 3 insertions(+)
  create mode 100644 promo.txt
 Switched to branch 'main'
 ```
 
-`main` kembali bersih, sementara pekerjaan tadi aman di branch `wip-musim-hujan` dan bisa di-push sebagai cadangan. Saat dilanjutkan, rapikan commit WIP itu dengan `git commit --amend` sebelum diajukan lewat pull request.
+`main` kembali bersih, sementara pekerjaan tadi aman di branch `wip-rainy-season` dan bisa di-push sebagai cadangan. Saat dilanjutkan, rapikan commit WIP itu dengan `git commit --amend` sebelum diajukan lewat pull request.
 
 <Aside type="tip" title="Kalau dikerjakan AI agent">
 Agent bisa saja menjalankan `git stash` supaya test berjalan di working tree yang bersih, lalu lupa mengembalikannya. Setelah sesi agent selesai, jalankan `git stash list`. Kalau ada entri yang nggak kamu kenal, periksa isinya dengan `git stash show -p --include-untracked stash@{0}` sebelum memutuskan pop atau drop.

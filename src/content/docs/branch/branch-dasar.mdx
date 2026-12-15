@@ -9,19 +9,19 @@ import { Aside } from '@astrojs/starlight/components';
 
 Rani mau mencoba menu musiman, es kopi gula aren, tapi menu di website tetap harus aman selama idenya belum pasti. Branch memberinya jalur kerja terpisah: commit di jalur itu nggak menyentuh `main` sampai dia memutuskan untuk menggabungkannya.
 
-Jalankan blok berikut dari folder yang belum berisi `kedai-kopi`:
+Jalankan blok berikut dari folder yang belum berisi `coffee-shop`:
 
 <details>
 <summary>Siapkan repo latihan</summary>
 
 ```bash
-mkdir kedai-kopi && cd kedai-kopi
+mkdir coffee-shop && cd coffee-shop
 git init -q
-echo "# Kedai Kopi Rani" > README.md
-printf 'Kopi susu 18000\nEs teh 8000\n' > menu.txt
-git add . && git commit -q -m "Mulai proyek kedai kopi"
-echo "Roti bakar 15000" >> menu.txt
-git commit -q -am "Tambah roti bakar"
+echo "# Rani's Coffee Shop" > README.md
+printf 'Milk coffee 18000\nIced tea 8000\n' > menu.txt
+git add . && git commit -q -m "Start the coffee shop project"
+echo "Toast 15000" >> menu.txt
+git commit -q -am "Add toast"
 ```
 
 </details>
@@ -39,9 +39,9 @@ cat .git/HEAD
 
 ```text
 * main
-68c492c (HEAD -> main) Tambah roti bakar
-bed3f7c Mulai proyek kedai kopi
-68c492c109e5bae186d7e6a49be4291168ff150d
+5ec3b78 (HEAD -> main) Add toast
+54a3968 Start the coffee shop project
+5ec3b78827c9b493b01321e3402156c6ab9b9a98
 ref: refs/heads/main
 ```
 
@@ -52,86 +52,86 @@ Di repo latihan ini, branch `main` cuma file kecil berisi hash commit terakhir. 
 `git switch -c` membuat branch baru dari commit saat ini dan langsung pindah ke sana:
 
 ```bash
-git switch -c fitur-menu
+git switch -c menu-feature
 git branch
 ```
 
 ```text
-Switched to a new branch 'fitur-menu'
-* fitur-menu
+Switched to a new branch 'menu-feature'
   main
+* menu-feature
 ```
 
-Di tutorial yang lebih lama, kamu bakal sering ketemu `git checkout -b fitur-menu`. Hasilnya sama, tapi `checkout` juga dipakai buat urusan lain, misalnya memulihkan file. `git switch` khusus buat berpindah branch, jadi lebih susah salah pakai.
+Di tutorial yang lebih lama, kamu bakal sering ketemu `git checkout -b menu-feature`. Hasilnya sama, tapi `checkout` juga dipakai buat urusan lain, misalnya memulihkan file. `git switch` khusus buat berpindah branch, jadi lebih susah salah pakai.
 
 ## Commit di branch lain
 
-Tambahkan menu baru di `fitur-menu`, lalu kembali ke `main`:
+Tambahkan menu baru di `menu-feature`, lalu kembali ke `main`:
 
 ```bash
-echo "Es kopi gula aren 22000" >> menu.txt
-git commit -am "Tambah es kopi gula aren"
+echo "Iced palm sugar coffee 22000" >> menu.txt
+git commit -am "Add iced palm sugar coffee"
 git switch main
 cat menu.txt
 ```
 
 ```text
-[fitur-menu 3f2ac11] Tambah es kopi gula aren
+[menu-feature cda5ed8] Add iced palm sugar coffee
  1 file changed, 1 insertion(+)
 Switched to branch 'main'
-Kopi susu 18000
-Es teh 8000
-Roti bakar 15000
+Milk coffee 18000
+Iced tea 8000
+Toast 15000
 ```
 
 Es kopi gula aren nggak ada di `menu.txt`. Waktu kamu pindah branch, Git menyesuaikan isi folder dengan commit yang ditunjuk branch tujuan. Sementara itu, pekerjaan di `main` jalan terus:
 
 ```bash
-echo "Buka setiap hari 07.00-21.00" >> README.md
-git commit -am "Tulis jam buka di README"
+echo "Open every day 07.00-21.00" >> README.md
+git commit -am "Document opening hours in the README"
 git log --oneline --graph --all
 ```
 
 ```text
-[main 9a0f399] Tulis jam buka di README
+[main 340e1d8] Document opening hours in the README
  1 file changed, 1 insertion(+)
-* 9a0f399 (HEAD -> main) Tulis jam buka di README
-| * 3f2ac11 (fitur-menu) Tambah es kopi gula aren
+* 340e1d8 (HEAD -> main) Document opening hours in the README
+| * cda5ed8 (menu-feature) Add iced palm sugar coffee
 |/
-* 68c492c Tambah roti bakar
-* bed3f7c Mulai proyek kedai kopi
+* 5ec3b78 Add toast
+* 54a3968 Start the coffee shop project
 ```
 
-Kedua branch berangkat dari commit `Tambah roti bakar`, lalu masing-masing punya commit sendiri. Commit jam buka nggak ada di `fitur-menu`, dan commit es kopi gula aren nggak ada di `main`.
+Kedua branch berangkat dari commit `Add toast`, lalu masing-masing punya commit sendiri. Commit jam buka nggak ada di `menu-feature`, dan commit es kopi gula aren nggak ada di `main`.
 
 ## Menghapus branch
 
 Ternyata stok gula aren susah didapat, jadi Rani membatalkan menu itu. Sebelum menghapus branch-nya, cek dulu commit apa saja yang cuma ada di sana:
 
 ```bash
-git log --oneline main..fitur-menu
-git branch -d fitur-menu
+git log --oneline main..menu-feature
+git branch -d menu-feature
 ```
 
 ```text
-3f2ac11 (fitur-menu) Tambah es kopi gula aren
-error: the branch 'fitur-menu' is not fully merged
-hint: If you are sure you want to delete it, run 'git branch -D fitur-menu'
+cda5ed8 (menu-feature) Add iced palm sugar coffee
+error: the branch 'menu-feature' is not fully merged
+hint: If you are sure you want to delete it, run 'git branch -D menu-feature'
 hint: Disable this message with "git config advice.forceDeleteBranch false"
 ```
 
-`main..fitur-menu` berarti commit yang ada di `fitur-menu` tapi belum ada di `main`. Karena `main` sedang aktif dan commit itu belum masuk ke sana, `-d` menolak menghapus branch-nya. Kalau kamu memang yakin, pakai `-D`:
+`main..menu-feature` berarti commit yang ada di `menu-feature` tapi belum ada di `main`. Karena `main` sedang aktif dan commit itu belum masuk ke sana, `-d` menolak menghapus branch-nya. Kalau kamu memang yakin, pakai `-D`:
 
 ```bash
-git branch -D fitur-menu
+git branch -D menu-feature
 ```
 
 ```text
-Deleted branch fitur-menu (was 3f2ac11).
+Deleted branch menu-feature (was cda5ed8).
 ```
 
 <Aside type="caution">
-Setelah branch dihapus dengan `-D`, commit-nya nggak lagi ditunjuk branch mana pun dan nggak muncul di `git log --all`. Commit itu masih bisa dicari lewat [reflog](../../lanjutan/reflog/) selama belum dibersihkan Git. Output `-D` sekalian mencetak hash-nya, di sini `3f2ac11`, jadi catat kalau ragu.
+Setelah branch dihapus dengan `-D`, commit-nya nggak lagi ditunjuk branch mana pun dan nggak muncul di `git log --all`. Commit itu masih bisa dicari lewat [reflog](../../lanjutan/reflog/) selama belum dibersihkan Git. Output `-D` sekalian mencetak hash-nya, di sini `cda5ed8`, jadi catat kalau ragu.
 </Aside>
 
 <Aside type="tip" title="Kalau dikerjakan AI agent">

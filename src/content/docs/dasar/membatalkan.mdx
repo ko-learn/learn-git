@@ -9,19 +9,19 @@ import { Aside } from '@astrojs/starlight/components';
 
 Cara membatalkan sesuatu di Git tergantung seberapa jauh perubahannya udah berjalan: masih di folder kerja, udah di-add, atau udah jadi commit. Sebagian perintahnya juga menulis ulang riwayat, dan bagian itu yang paling perlu diwaspadai.
 
-Siapkan repo dengan dua commit dulu, dari folder yang belum berisi `kedai-kopi`:
+Siapkan repo dengan dua commit dulu, dari folder yang belum berisi `coffee-shop`:
 
 <details>
 <summary>Siapkan repo latihan</summary>
 
 ```bash
-mkdir kedai-kopi && cd kedai-kopi
+mkdir coffee-shop && cd coffee-shop
 git init -q
-echo "# Kedai Kopi Rani" > README.md
-printf 'Kopi susu 18000\nEs teh 8000\n' > menu.txt
-git add . && git commit -q -m "Mulai proyek kedai kopi"
-echo "Roti bakar 15000" >> menu.txt
-git commit -q -am "Tambah roti bakar"
+echo "# Rani's Coffee Shop" > README.md
+printf 'Milk coffee 18000\nIced tea 8000\n' > menu.txt
+git add . && git commit -q -m "Start the coffee shop project"
+echo "Toast 15000" >> menu.txt
+git commit -q -am "Add toast"
 ```
 
 </details>
@@ -31,7 +31,7 @@ git commit -q -am "Tambah roti bakar"
 Rani mau menambah teh tarik, tapi mengetik `>` alih-alih `>>`. Seluruh isi menu tertimpa satu baris, dan file itu bahkan udah terlanjur di-add:
 
 ```bash
-echo "Teh tarik 12000" > menu.txt
+echo "Pulled tea 12000" > menu.txt
 git add menu.txt
 git status --short
 ```
@@ -51,9 +51,9 @@ cat menu.txt
 
 ```text
  M menu.txt
-Kopi susu 18000
-Es teh 8000
-Roti bakar 15000
+Milk coffee 18000
+Iced tea 8000
+Toast 15000
 ```
 
 Tanda `M` pindah dari kolom pertama (staged) ke kolom kedua (belum staged), lalu `git restore` mengembalikan isi menu seperti di commit terakhir. Perubahan yang dibuang `git restore` nggak bisa dikembalikan, karena Git memang belum pernah menyimpannya.
@@ -63,13 +63,13 @@ Tanda `M` pindah dari kolom pertama (staged) ke kolom kedua (belum staged), lalu
 Kali ini Rani mengetik `>>` dengan benar, tapi pesan commit-nya typo:
 
 ```bash
-echo "Teh tarik 12000" >> menu.txt
-git commit -q -am "Tambah teh trik"
-git commit --amend -m "Tambah teh tarik"
+echo "Pulled tea 12000" >> menu.txt
+git commit -q -am "Add pulld tea"
+git commit --amend -m "Add pulled tea"
 ```
 
 ```text
-[main 25f020e] Tambah teh tarik
+[main 2fd586b] Add pulled tea
  Date: Mon Jan 5 09:10:00 2026 +0700
  1 file changed, 1 insertion(+)
 ```
@@ -77,19 +77,19 @@ git commit --amend -m "Tambah teh tarik"
 Opsi `-q` cuma membuat commit pertama diam, dan baris `Date` berisi tanggal commit aslinya, yang dipertahankan oleh `--amend`. Karena commit lama diganti yang baru, `--amend` juga bisa memasukkan file yang lupa di-add. Opsi `--no-edit` mempertahankan pesannya:
 
 ```bash
-echo "Menu baru: teh tarik" >> README.md
+echo "New menu: pulled tea" >> README.md
 git add README.md
 git commit --amend --no-edit
 git log --oneline
 ```
 
 ```text
-[main 79fe524] Tambah teh tarik
+[main 86dbb17] Add pulled tea
  Date: Mon Jan 5 09:10:00 2026 +0700
  2 files changed, 2 insertions(+)
-79fe524 (HEAD -> main) Tambah teh tarik
-68c492c Tambah roti bakar
-bed3f7c Mulai proyek kedai kopi
+86dbb17 (HEAD -> main) Add pulled tea
+5ec3b78 Add toast
+54a3968 Start the coffee shop project
 ```
 
 Riwayatnya tetap tiga commit, tapi hash commit teratas berubah setiap kali di-amend.
@@ -99,23 +99,23 @@ Riwayatnya tetap tiga commit, tapi hash commit teratas berubah setiap kali di-am
 Harga es teh dinaikkan, commit-nya udah dibagikan ke tim, lalu ternyata kenaikannya batal. Ubah dulu `menu.txt`:
 
 ```txt title="menu.txt"
-Kopi susu 18000
-Es teh 9000
-Roti bakar 15000
-Teh tarik 12000
+Milk coffee 18000
+Iced tea 9000
+Toast 15000
+Pulled tea 12000
 ```
 
 ```bash
-git commit -q -am "Naikkan harga es teh"
+git commit -q -am "Raise iced tea price"
 git revert --no-edit HEAD
-grep "Es teh" menu.txt
+grep "Iced tea" menu.txt
 ```
 
 ```text
-[main 4cd61e1] Revert "Naikkan harga es teh"
+[main 94dac3c] Revert "Raise iced tea price"
  Date: Mon Jan 5 09:16:00 2026 +0700
  1 file changed, 1 insertion(+), 1 deletion(-)
-Es teh 8000
+Iced tea 8000
 ```
 
 `git revert` membuat commit baru yang isinya kebalikan dari commit yang dipilih. Riwayat lama nggak disentuh, jadi aman buat commit yang udah dimiliki orang lain. Tanpa `--no-edit`, Git membuka editor dengan pesan `Revert "..."` yang udah terisi.
@@ -125,8 +125,8 @@ Es teh 8000
 `git reset HEAD~1` memindahkan branch mundur satu commit. Mode-nya menentukan nasib perubahan dari commit yang dibuang. Dengan `--soft`, perubahannya tetap di staging area:
 
 ```bash
-echo "Kue lapis 12000" >> menu.txt
-git commit -q -am "Tambah kue lapis"
+echo "Layer cake 12000" >> menu.txt
+git commit -q -am "Add layer cake"
 git reset --soft HEAD~1
 git status --short
 ```
@@ -138,7 +138,7 @@ M  menu.txt
 Tanpa opsi, mode-nya `--mixed`: perubahan kembali ke working tree, tapi keluar dari staging area.
 
 ```bash
-git commit -q -m "Tambah kue lapis"
+git commit -q -m "Add layer cake"
 git reset HEAD~1
 git status --short
 ```
@@ -152,13 +152,13 @@ M       menu.txt
 `--hard` membuang semuanya, termasuk perubahan di working tree:
 
 ```bash
-git commit -q -am "Tambah kue lapis"
+git commit -q -am "Add layer cake"
 git reset --hard HEAD~1
 git status --short
 ```
 
 ```text
-HEAD is now at 4cd61e1 Revert "Naikkan harga es teh"
+HEAD is now at 94dac3c Revert "Raise iced tea price"
 ```
 
 Kali ini `git status --short` kosong. Commit kue lapis beserta perubahannya hilang dari branch dan dari `menu.txt`.

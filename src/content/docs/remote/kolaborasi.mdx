@@ -15,17 +15,17 @@ Begitu Rani dan Budi sama-sama aktif, push langsung ke `main` mulai berisiko: pe
 Sama seperti bab sebelumnya: server latihan, repo Rani yang sudah di-push, dan clone milik Budi lengkap dengan identitasnya.
 
 ```bash
-git init -q --bare ~/server/kedai-kopi.git
-mkdir kedai-kopi && cd kedai-kopi
+git init -q --bare ~/server/coffee-shop.git
+mkdir coffee-shop && cd coffee-shop
 git init -q
-printf 'Kopi susu 18000\nEs teh 5000\n' > menu.txt
+printf 'Milk coffee 18000\nIced tea 5000\n' > menu.txt
 git add menu.txt
-git commit -q -m "Tambah menu awal"
-git remote add origin ~/server/kedai-kopi.git
+git commit -q -m "Add initial menu"
+git remote add origin ~/server/coffee-shop.git
 git push -q -u origin main
-git clone -q ~/server/kedai-kopi.git ~/budi/kedai-kopi
-git -C ~/budi/kedai-kopi config user.name Budi
-git -C ~/budi/kedai-kopi config user.email budi@example.com
+git clone -q ~/server/coffee-shop.git ~/budi/coffee-shop
+git -C ~/budi/coffee-shop config user.name Budi
+git -C ~/budi/coffee-shop config user.email budi@example.com
 ```
 
 </details>
@@ -35,15 +35,15 @@ git -C ~/budi/kedai-kopi config user.email budi@example.com
 Rani mau menambah promo Jumat. Dia membuat branch baru dari `main`, lalu commit di sana:
 
 ```bash
-git switch -c fitur-promo
-echo "Promo Jumat: kopi susu 15000" > promo.txt
+git switch -c promo-feature
+echo "Friday promo: milk coffee 15000" > promo.txt
 git add promo.txt
-git commit -m "Tambah promo Jumat"
+git commit -m "Add Friday promo"
 ```
 
 ```text
-Switched to a new branch 'fitur-promo'
-[fitur-promo 6d76d1e] Tambah promo Jumat
+Switched to a new branch 'promo-feature'
+[promo-feature 34854c3] Add Friday promo
  1 file changed, 1 insertion(+)
  create mode 100644 promo.txt
 ```
@@ -51,40 +51,40 @@ Switched to a new branch 'fitur-promo'
 Branch itu lalu dikirim ke server:
 
 ```bash
-git push -u origin fitur-promo
+git push -u origin promo-feature
 ```
 
-Hasilnya mirip push pertama di bab [Remote](../remote-dasar/): ada baris `[new branch]`, ditutup `branch 'fitur-promo' set up to track 'origin/fitur-promo'.` Kalau remote-nya GitHub, ada juga pesan `remote:` berisi link untuk membuat pull request.
+Hasilnya mirip push pertama di bab [Remote](../remote-dasar/): ada baris `[new branch]`, ditutup `branch 'promo-feature' set up to track 'origin/promo-feature'.` Kalau remote-nya GitHub, ada juga pesan `remote:` berisi link untuk membuat pull request.
 
 ## Pull request dan review
 
-Di GitHub, branch yang baru di-push memunculkan tombol Compare & pull request. Pilih `main` sebagai base dan `fitur-promo` sebagai compare, tulis judul dan deskripsi singkat (apa yang berubah dan kenapa), lalu minta Budi jadi reviewer. GitLab punya alur yang sama dengan nama merge request.
+Di GitHub, branch yang baru di-push memunculkan tombol Compare & pull request. Pilih `main` sebagai base dan `promo-feature` sebagai compare, tulis judul dan deskripsi singkat (apa yang berubah dan kenapa), lalu minta Budi jadi reviewer. GitLab punya alur yang sama dengan nama merge request.
 
-Budi membaca perubahannya di tab Files changed, memberi komentar di baris tertentu, lalu memilih Approve atau Request changes. Kalau ada yang perlu diperbaiki, Rani cukup commit lagi di `fitur-promo` lalu push. Pull request-nya ikut ter-update, jadi nggak perlu dibuat ulang.
+Budi membaca perubahannya di tab Files changed, memberi komentar di baris tertentu, lalu memilih Approve atau Request changes. Kalau ada yang perlu diperbaiki, Rani cukup commit lagi di `promo-feature` lalu push. Pull request-nya ikut ter-update, jadi nggak perlu dibuat ulang.
 
 ## Menyusul main yang sudah maju
 
 Selama pull request menunggu review, perubahan lain bisa lebih dulu masuk ke `main`. Di sini Budi menaikkan harga es teh, lalu Rani mengambil `main` terbaru dan menggabungkannya ke branch fitur:
 
 ```bash
-cd ~/budi/kedai-kopi
-printf 'Kopi susu 18000\nEs teh 6000\n' > menu.txt
-git commit -qam "Naikkan harga es teh"
+cd ~/budi/coffee-shop
+printf 'Milk coffee 18000\nIced tea 6000\n' > menu.txt
+git commit -qam "Raise iced tea price"
 git push -q
-cd ~/kedai-kopi
+cd ~/coffee-shop
 git fetch
 git merge --no-edit origin/main
 git push
 ```
 
 ```text
-From /home/kamu/server/kedai-kopi
-   e052c4e..0eca223  main       -> origin/main
+From /home/kamu/server/coffee-shop
+   c248ec0..02c5174  main       -> origin/main
 Merge made by the 'ort' strategy.
  menu.txt | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
-To /home/kamu/server/kedai-kopi.git
-   6d76d1e..ff5bf64  fitur-promo -> fitur-promo
+To /home/kamu/server/coffee-shop.git
+   34854c3..11353c6  promo-feature -> promo-feature
 ```
 
 Sekarang pull request Rani diuji bersama kode terbaru. `--no-edit` memakai pesan merge bawaan tanpa membuka editor. Halaman pull request di GitHub juga punya tombol Update branch, yang dengan pilihan bawaannya melakukan merge yang sama. Kalau branch itu cuma kamu yang pakai, `git rebase origin/main` lalu `git push --force-with-lease` juga boleh, hasilnya riwayat yang lurus.
@@ -100,49 +100,49 @@ Setelah disetujui, pull request di-merge lewat tombol di GitHub. Ada tiga piliha
 Pilihan pertama bisa disimulasikan dari clone Budi:
 
 ```bash
-cd ~/budi/kedai-kopi
+cd ~/budi/coffee-shop
 git fetch
-git merge --no-ff --no-edit origin/fitur-promo
+git merge --no-ff --no-edit origin/promo-feature
 git push
 ```
 
 ```text
-From /home/kamu/server/kedai-kopi
- * [new branch]      fitur-promo -> origin/fitur-promo
+From /home/kamu/server/coffee-shop
+ * [new branch]      promo-feature -> origin/promo-feature
 Merge made by the 'ort' strategy.
  promo.txt | 1 +
  1 file changed, 1 insertion(+)
  create mode 100644 promo.txt
-To /home/kamu/server/kedai-kopi.git
-   0eca223..5f1330c  main -> main
+To /home/kamu/server/coffee-shop.git
+   02c5174..2ac5c0e  main -> main
 ```
 
-`--no-ff` memaksa Git membuat merge commit. Tanpa opsi itu, Git bakal memilih fast-forward, karena `fitur-promo` sudah berisi semua commit di `main`.
+`--no-ff` memaksa Git membuat merge commit. Tanpa opsi itu, Git bakal memilih fast-forward, karena `promo-feature` sudah berisi semua commit di `main`.
 
 ## Membersihkan branch
 
 Halaman pull request yang sudah di-merge menampilkan tombol Delete branch. Dari terminal, Budi bisa menghapus branch itu langsung di server:
 
 ```bash
-git push origin --delete fitur-promo
+git push origin --delete promo-feature
 ```
 
 ```text
-To /home/kamu/server/kedai-kopi.git
- - [deleted]         fitur-promo
+To /home/kamu/server/coffee-shop.git
+ - [deleted]         promo-feature
 ```
 
-Clone lain masih menyimpan `origin/fitur-promo` sampai di-fetch dengan `--prune`. Di folder Rani:
+Clone lain masih menyimpan `origin/promo-feature` sampai di-fetch dengan `--prune`. Di folder Rani:
 
 ```bash
-cd ~/kedai-kopi
+cd ~/coffee-shop
 git fetch --prune
 ```
 
 ```text
-From /home/kamu/server/kedai-kopi
- - [deleted]         (none)     -> origin/fitur-promo
-   0eca223..5f1330c  main       -> origin/main
+From /home/kamu/server/coffee-shop
+ - [deleted]         (none)     -> origin/promo-feature
+   02c5174..2ac5c0e  main       -> origin/main
 ```
 
 Terakhir, Rani pindah ke `main`:
@@ -155,17 +155,17 @@ Git mengingatkan bahwa `main` di laptop Rani tertinggal dari `origin/main`. Tari
 
 ```bash
 git pull
-git branch -d fitur-promo
+git branch -d promo-feature
 ```
 
 ```text
-Updating e052c4e..5f1330c
+Updating c248ec0..2ac5c0e
 Fast-forward
  menu.txt  | 2 +-
  promo.txt | 1 +
  2 files changed, 2 insertions(+), 1 deletion(-)
  create mode 100644 promo.txt
-Deleted branch fitur-promo (was ff5bf64).
+Deleted branch promo-feature (was 11353c6).
 ```
 
 <Aside type="tip" title="Kalau dikerjakan AI agent">

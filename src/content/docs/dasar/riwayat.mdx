@@ -9,29 +9,29 @@ import { Aside } from '@astrojs/starlight/components';
 
 Seorang pelanggan protes karena harga kopi susu di website beda dengan minggu lalu. Rani perlu tahu siapa yang mengubahnya, kapan, dan apa alasannya, dan semua jawabannya ada di riwayat Git.
 
-Bab ini butuh repo dengan beberapa commit dari Rani dan Budi, plus satu branch. Jalankan blok berikut dari folder yang belum berisi `kedai-kopi`:
+Bab ini butuh repo dengan beberapa commit dari Rani dan Budi, plus satu branch. Jalankan blok berikut dari folder yang belum berisi `coffee-shop`:
 
 <details>
 <summary>Siapkan repo latihan</summary>
 
 ```bash
-mkdir kedai-kopi && cd kedai-kopi
+mkdir coffee-shop && cd coffee-shop
 git init -q
-echo "# Kedai Kopi Rani" > README.md
-printf 'Kopi susu 18000\nEs teh 8000\n' > menu.txt
-git add . && git commit -q -m "Mulai proyek kedai kopi"
-echo "Roti bakar 15000" >> menu.txt
-git -c user.name=Budi -c user.email=budi@example.com commit -q -am "Tambah roti bakar"
-printf 'Kopi susu 20000\nEs teh 8000\nRoti bakar 15000\n' > menu.txt
-git commit -q -am "Naikkan harga kopi susu"
-echo "Buka setiap hari 07.00-21.00" >> README.md
-git -c user.name=Budi -c user.email=budi@example.com commit -q -am "Tulis jam buka di README"
-git switch -q -c fitur-promo
-echo "Promo Senin: kopi susu 15000" > promo.txt
-git add promo.txt && git commit -q -m "Tambah promo Senin"
+echo "# Rani's Coffee Shop" > README.md
+printf 'Milk coffee 18000\nIced tea 8000\n' > menu.txt
+git add . && git commit -q -m "Start the coffee shop project"
+echo "Toast 15000" >> menu.txt
+git -c user.name=Budi -c user.email=budi@example.com commit -q -am "Add toast"
+printf 'Milk coffee 20000\nIced tea 8000\nToast 15000\n' > menu.txt
+git commit -q -am "Raise milk coffee price"
+echo "Open every day 07.00-21.00" >> README.md
+git -c user.name=Budi -c user.email=budi@example.com commit -q -am "Document opening hours in the README"
+git switch -q -c promo-feature
+echo "Monday promo: milk coffee 15000" > promo.txt
+git add promo.txt && git commit -q -m "Add Monday promo"
 git switch -q main
-printf 'Kopi susu 20000\nEs teh manis 8000\nRoti bakar 15000\n' > menu.txt
-git commit -q -am "Perjelas nama es teh"
+printf 'Milk coffee 20000\nSweet iced tea 8000\nToast 15000\n' > menu.txt
+git commit -q -am "Clarify the iced tea name"
 ```
 
 </details>
@@ -45,17 +45,17 @@ git log -2
 ```
 
 ```text
-commit a0f274bf06efc2974c0ab0f9c498ce5d405d716e (HEAD -> main)
+commit 21913b0a16d2343b4a31de01a7dea4fb2eb33ab2 (HEAD -> main)
 Author: Rani <rani@example.com>
 Date:   Mon Jan 5 09:11:00 2026 +0700
 
-    Perjelas nama es teh
+    Clarify the iced tea name
 
-commit 5487738d2b53ffb0753b31dc85bc2bab8401b2e0
+commit 7106513be1c51b2246a45ec8deaf29e99e7007a8
 Author: Budi <budi@example.com>
 Date:   Mon Jan 5 09:06:00 2026 +0700
 
-    Tulis jam buka di README
+    Document opening hours in the README
 ```
 
 Kalau riwayatnya panjang, Git membukanya di pager. Gulir pakai tombol panah, lalu tekan `q` buat keluar.
@@ -67,16 +67,16 @@ git log --oneline --graph --all
 ```
 
 ```text
-* a0f274b (HEAD -> main) Perjelas nama es teh
-| * c49ac35 (fitur-promo) Tambah promo Senin
+* 21913b0 (HEAD -> main) Clarify the iced tea name
+| * 706158f (promo-feature) Add Monday promo
 |/
-* 5487738 Tulis jam buka di README
-* 24bcda8 Naikkan harga kopi susu
-* b620f17 Tambah roti bakar
-* bed3f7c Mulai proyek kedai kopi
+* 7106513 Document opening hours in the README
+* 54c7408 Raise milk coffee price
+* cc8f602 Add toast
+* 54a3968 Start the coffee shop project
 ```
 
-Commit `Tambah promo Senin` cuma ada di branch `fitur-promo`, jadi tanpa `--all` commit itu nggak bakal muncul. Cara membaca garis bercabang di grafik dibahas lebih jauh di bab [Merge](../../branch/merge/).
+Commit `Add Monday promo` cuma ada di branch `promo-feature`, jadi tanpa `--all` commit itu nggak bakal muncul. Cara membaca garis bercabang di grafik dibahas lebih jauh di bab [Merge](../../branch/merge/).
 
 ## Membuka isi commit
 
@@ -87,11 +87,11 @@ git show --stat HEAD~1
 ```
 
 ```text
-commit 5487738d2b53ffb0753b31dc85bc2bab8401b2e0
+commit 7106513be1c51b2246a45ec8deaf29e99e7007a8
 Author: Budi <budi@example.com>
 Date:   Mon Jan 5 09:06:00 2026 +0700
 
-    Tulis jam buka di README
+    Document opening hours in the README
 
  README.md | 1 +
  1 file changed, 1 insertion(+)
@@ -104,21 +104,21 @@ git show HEAD~2
 ```
 
 ```text
-commit 24bcda8395926539940f5f58ca8ea9b82d98492c
+commit 54c7408e41ab586589cff053a51d6d05ee151a5e
 Author: Rani <rani@example.com>
 Date:   Mon Jan 5 09:05:00 2026 +0700
 
-    Naikkan harga kopi susu
+    Raise milk coffee price
 
 diff --git a/menu.txt b/menu.txt
-index 9b7c76e..1df976d 100644
+index 3bc3135..fd776c1 100644
 --- a/menu.txt
 +++ b/menu.txt
 @@ -1,3 +1,3 @@
--Kopi susu 18000
-+Kopi susu 20000
- Es teh 8000
- Roti bakar 15000
+-Milk coffee 18000
++Milk coffee 20000
+ Iced tea 8000
+ Toast 15000
 ```
 
 Opsi yang sama juga berlaku di `git log`. Misalnya, `git log -p -3` menampilkan diff tiga commit terakhir, dan `git log --stat` menampilkan daftar file yang berubah di tiap commit.
@@ -132,8 +132,8 @@ git log --oneline -- README.md
 ```
 
 ```text
-5487738 Tulis jam buka di README
-bed3f7c Mulai proyek kedai kopi
+7106513 Document opening hours in the README
+54a3968 Start the coffee shop project
 ```
 
 Opsi `--author` menyaring berdasarkan pembuat, dan `--grep` berdasarkan isi pesan commit:
@@ -143,16 +143,16 @@ git log --oneline --author=Budi
 ```
 
 ```text
-5487738 Tulis jam buka di README
-b620f17 Tambah roti bakar
+7106513 Document opening hours in the README
+cc8f602 Add toast
 ```
 
 ```bash
-git log --oneline --grep=harga
+git log --oneline --grep=price
 ```
 
 ```text
-24bcda8 Naikkan harga kopi susu
+54c7408 Raise milk coffee price
 ```
 
 Kadang yang kamu ingat justru isi kodenya, bukan pesan commit-nya. Opsi `-S` (pickaxe) mencari commit yang menambah atau menghapus sebuah teks:
@@ -162,11 +162,11 @@ git log --oneline -S "18000"
 ```
 
 ```text
-24bcda8 Naikkan harga kopi susu
-bed3f7c Mulai proyek kedai kopi
+54c7408 Raise milk coffee price
+54a3968 Start the coffee shop project
 ```
 
-Angka `18000` muncul di commit pertama dan hilang di commit kenaikan harga, jadi dua-duanya ikut tampil. Coba ganti teksnya jadi `"Kopi susu"`: commit kenaikan harga malah nggak muncul, karena jumlah teks `Kopi susu` di file itu nggak berubah.
+Angka `18000` muncul di commit pertama dan hilang di commit kenaikan harga, jadi dua-duanya ikut tampil. Coba ganti teksnya jadi `"Milk coffee"`: commit kenaikan harga malah nggak muncul, karena jumlah teks `Milk coffee` di file itu nggak berubah.
 
 ## Siapa yang menulis baris ini
 
@@ -177,12 +177,12 @@ git blame menu.txt
 ```
 
 ```text
-24bcda83 (Rani 2026-01-05 09:05:00 +0700 1) Kopi susu 20000
-a0f274bf (Rani 2026-01-05 09:11:00 +0700 2) Es teh manis 8000
-b620f17d (Budi 2026-01-05 09:04:00 +0700 3) Roti bakar 15000
+54c7408e (Rani 2026-01-05 09:05:00 +0700 1) Milk coffee 20000
+21913b0a (Rani 2026-01-05 09:11:00 +0700 2) Sweet iced tea 8000
+cc8f6021 (Budi 2026-01-05 09:04:00 +0700 3) Toast 15000
 ```
 
-Setiap baris diawali hash pendek, nama pembuat, waktu, dan nomor baris. Baris kopi susu menunjuk ke `24bcda83`, commit kenaikan harga yang tadi dibuka lewat `git show HEAD~2`, dan baris roti bakar berasal dari commit Budi. Hash di `git blame` sedikit lebih panjang dari biasanya, tapi bisa langsung dipakai di `git show`.
+Setiap baris diawali hash pendek, nama pembuat, waktu, dan nomor baris. Baris kopi susu menunjuk ke `54c7408e`, commit kenaikan harga yang tadi dibuka lewat `git show HEAD~2`, dan baris roti bakar berasal dari commit Budi. Hash di `git blame` sedikit lebih panjang dari biasanya, tapi bisa langsung dipakai di `git show`.
 
 <Aside type="tip" title="Kalau dikerjakan AI agent">
 Kalau agent bilang perbaikannya ada di commit tertentu, cek sendiri. `git show --stat <hash>` memperlihatkan file yang disentuh commit itu, dan `git show <hash>` menampilkan diff-nya. Perubahan yang nggak disebut di pesan commit, misalnya file konfigurasi yang ikut berubah, pantas ditanyakan sebelum kamu menerimanya.

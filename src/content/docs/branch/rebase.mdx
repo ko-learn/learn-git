@@ -9,25 +9,25 @@ import { Aside } from '@astrojs/starlight/components';
 
 Merge menyatukan dua branch dengan merge commit, dan riwayatnya bercabang. Rebase mengambil jalan lain: commit di branch fitur ditempel ulang di atas `main` terbaru, seolah fitur itu baru dimulai setelah commit terakhir di `main`.
 
-Blok berikut membuat repo dengan branch `fitur-promo` yang tertinggal satu commit dari `main`. Jalankan dari folder yang belum berisi `kedai-kopi`:
+Blok berikut membuat repo dengan branch `promo-feature` yang tertinggal satu commit dari `main`. Jalankan dari folder yang belum berisi `coffee-shop`:
 
 <details>
 <summary>Siapkan repo latihan</summary>
 
 ```bash
-mkdir kedai-kopi && cd kedai-kopi
+mkdir coffee-shop && cd coffee-shop
 git init -q
-echo "# Kedai Kopi Rani" > README.md
-printf 'Kopi susu 18000\nEs teh 8000\nRoti bakar 15000\n' > menu.txt
-git add . && git commit -q -m "Mulai proyek kedai kopi"
-git switch -q -c fitur-promo
-echo "Promo pagi: diskon 10%" > promo.txt
-git add promo.txt && git commit -q -m "Tambah promo pagi"
-echo "Promo sore: beli 2 gratis 1" >> promo.txt
-git commit -q -am "Tambah promo sore"
+echo "# Rani's Coffee Shop" > README.md
+printf 'Milk coffee 18000\nIced tea 8000\nToast 15000\n' > menu.txt
+git add . && git commit -q -m "Start the coffee shop project"
+git switch -q -c promo-feature
+echo "Morning promo: 10% off" > promo.txt
+git add promo.txt && git commit -q -m "Add morning promo"
+echo "Afternoon promo: buy 2 get 1 free" >> promo.txt
+git commit -q -am "Add afternoon promo"
 git switch -q main
-echo "Buka setiap hari 07.00-21.00" >> README.md
-git commit -q -am "Tulis jam buka di README"
+echo "Open every day 07.00-21.00" >> README.md
+git commit -q -am "Document opening hours in the README"
 ```
 
 </details>
@@ -41,27 +41,27 @@ git log --oneline --graph --all
 ```
 
 ```text
-* 1abfb61 (HEAD -> main) Tulis jam buka di README
-| * 24f9d89 (fitur-promo) Tambah promo sore
-| * 3ef6b23 Tambah promo pagi
+* 15b62a7 (HEAD -> main) Document opening hours in the README
+| * f4dd8bf (promo-feature) Add afternoon promo
+| * 0ccf31c Add morning promo
 |/
-* acad009 Mulai proyek kedai kopi
+* 45457dd Start the coffee shop project
 ```
 
-`fitur-promo` berangkat dari commit pertama, lalu `main` maju dengan commit jam buka.
+`promo-feature` berangkat dari commit pertama, lalu `main` maju dengan commit jam buka.
 
 ## git rebase main
 
 Pindah ke branch fitur, lalu rebase ke `main`:
 
 ```bash
-git switch fitur-promo
+git switch promo-feature
 git rebase main
 ```
 
 ```text
-Switched to branch 'fitur-promo'
-Successfully rebased and updated refs/heads/fitur-promo.
+Switched to branch 'promo-feature'
+Successfully rebased and updated refs/heads/promo-feature.
 ```
 
 Git menempelkan ulang kedua commit satu per satu. Baris `Rebasing (1/2)` dan `Rebasing (2/2)` sempat muncul sekilas di terminal, lalu tertimpa pesan `Successfully rebased`. Sekarang lihat grafiknya:
@@ -71,22 +71,22 @@ git log --oneline --graph --all
 ```
 
 ```text
-* 9fdc61f (HEAD -> fitur-promo) Tambah promo sore
-* ae035f4 Tambah promo pagi
-* 1abfb61 (main) Tulis jam buka di README
-* acad009 Mulai proyek kedai kopi
+* d24cdff (HEAD -> promo-feature) Add afternoon promo
+* 5e64017 Add morning promo
+* 15b62a7 (main) Document opening hours in the README
+* 45457dd Start the coffee shop project
 ```
 
-Riwayatnya sekarang lurus. Hash kedua commit promo juga berubah (`3ef6b23` jadi `ae035f4`, `24f9d89` jadi `9fdc61f`), karena commit lama nggak dipindahkan, tapi dibuat ulang dengan induk yang baru. Menggabungkannya ke `main` cukup lewat fast-forward:
+Riwayatnya sekarang lurus. Hash kedua commit promo juga berubah (`0ccf31c` jadi `5e64017`, `f4dd8bf` jadi `d24cdff`), karena commit lama nggak dipindahkan, tapi dibuat ulang dengan induk yang baru. Menggabungkannya ke `main` cukup lewat fast-forward:
 
 ```bash
 git switch main
-git merge fitur-promo
+git merge promo-feature
 ```
 
 ```text
 Switched to branch 'main'
-Updating 1abfb61..9fdc61f
+Updating 15b62a7..d24cdff
 Fast-forward
  promo.txt | 2 ++
  1 file changed, 2 insertions(+)
@@ -98,19 +98,19 @@ Fast-forward
 Rebase bisa berhenti karena konflik, sama seperti merge. Siapkan dua commit yang mengubah harga roti bakar, satu di branch baru dan satu di `main`:
 
 ```bash
-git switch -c diskon-roti
-printf 'Kopi susu 18000\nEs teh 8000\nRoti bakar 14000\n' > menu.txt
-git commit -q -am "Diskon roti bakar"
+git switch -c toast-discount
+printf 'Milk coffee 18000\nIced tea 8000\nToast 14000\n' > menu.txt
+git commit -q -am "Discount on toast"
 git switch main
-printf 'Kopi susu 18000\nEs teh 8000\nRoti bakar 16000\n' > menu.txt
-git commit -q -am "Naikkan harga roti bakar"
-git switch diskon-roti
+printf 'Milk coffee 18000\nIced tea 8000\nToast 16000\n' > menu.txt
+git commit -q -am "Raise toast price"
+git switch toast-discount
 ```
 
 ```text
-Switched to a new branch 'diskon-roti'
+Switched to a new branch 'toast-discount'
 Switched to branch 'main'
-Switched to branch 'diskon-roti'
+Switched to branch 'toast-discount'
 ```
 
 Kali ini rebase-nya berhenti di tengah jalan:
@@ -122,13 +122,13 @@ git rebase main
 ```text
 Auto-merging menu.txt
 CONFLICT (content): Merge conflict in menu.txt
-error: could not apply 97ec68a... Diskon roti bakar
+error: could not apply ca9043b... Discount on toast
 hint: Resolve all conflicts manually, mark them as resolved with
 hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
 hint: You can instead skip this commit: run "git rebase --skip".
 hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
 hint: Disable this message with "git config advice.mergeConflict false"
-Could not apply 97ec68a... Diskon roti bakar
+Could not apply ca9043b... Discount on toast
 ```
 
 ```bash
@@ -136,21 +136,21 @@ cat menu.txt
 ```
 
 ```text
-Kopi susu 18000
-Es teh 8000
+Milk coffee 18000
+Iced tea 8000
 <<<<<<< HEAD
-Roti bakar 16000
+Toast 16000
 =======
-Roti bakar 14000
->>>>>>> 97ec68a (Diskon roti bakar)
+Toast 14000
+>>>>>>> ca9043b (Discount on toast)
 ```
 
 Saat rebase, `HEAD` berisi versi `main`, karena commit-mu sedang ditempel di atasnya. Versi dari commit yang sedang diterapkan ada di bawah `=======`. Pilih isinya:
 
 ```txt title="menu.txt"
-Kopi susu 18000
-Es teh 8000
-Roti bakar 14000
+Milk coffee 18000
+Iced tea 8000
+Toast 14000
 ```
 
 Tandai konfliknya selesai dengan `git add`, lalu lanjutkan. `git rebase --continue` membuka editor berisi pesan commit tadi. Simpan dan tutup editornya, dan rebase pun selesai:
@@ -161,9 +161,9 @@ git rebase --continue
 ```
 
 ```text
-[detached HEAD a12dcb4] Diskon roti bakar
+[detached HEAD 8df49e0] Discount on toast
  1 file changed, 1 insertion(+), 1 deletion(-)
-Successfully rebased and updated refs/heads/diskon-roti.
+Successfully rebased and updated refs/heads/toast-discount.
 ```
 
 Kalau di tengah jalan kamu berubah pikiran, `git rebase --abort` mengembalikan branch ke kondisi sebelum rebase dimulai.
@@ -176,19 +176,19 @@ Rebase aman buat commit yang masih ada di komputermu sendiri. Itulah yang dilaku
 
 ## Rebase interaktif
 
-`git rebase -i` membuka daftar commit di editor sebelum rebase dimulai. Misalnya, `git rebase -i HEAD~2` di branch `fitur-promo` tadi bakal menampilkan:
+`git rebase -i` membuka daftar commit di editor sebelum rebase dimulai. Misalnya, `git rebase -i HEAD~2` di branch `promo-feature` tadi bakal menampilkan:
 
 ```text title="Editor"
-pick ae035f4 Tambah promo pagi
-pick 9fdc61f Tambah promo sore
+pick 5e64017 Add morning promo
+pick d24cdff Add afternoon promo
 
-# Rebase 1abfb61..9fdc61f onto 1abfb61 (2 commands)
+# Rebase 15b62a7..d24cdff onto 15b62a7 (2 commands)
 ```
 
 Di bawahnya masih ada daftar perintah dalam komentar. Setiap baris commit diawali perintah. Ganti `pick` jadi `squash` buat menggabungkan commit ke commit di atasnya, `reword` buat mengubah pesannya, atau `drop` buat membuangnya. Urutan baris juga boleh ditukar. Rebase interaktif cocok buat merapikan commit sebelum dibagikan, dan aturan emasnya tetap berlaku.
 
 <Aside type="tip" title="Kalau dikerjakan AI agent">
-Kalau agent me-rebase branch yang udah ada di server, bandingkan `git log --oneline fitur-promo..origin/fitur-promo` dengan `git log --oneline origin/fitur-promo..fitur-promo`. Kalau perintah pertama menampilkan commit, riwayat lokal udah menyimpang dari server. Jangan izinkan agent menjalankan `git push --force` ke branch bersama. Di branch milikmu sendiri, pakai `git push --force-with-lease`, yang batal kalau ada orang lain yang push ke branch itu sejak terakhir kamu fetch.
+Kalau agent me-rebase branch yang udah ada di server, bandingkan `git log --oneline promo-feature..origin/promo-feature` dengan `git log --oneline origin/promo-feature..promo-feature`. Kalau perintah pertama menampilkan commit, riwayat lokal udah menyimpang dari server. Jangan izinkan agent menjalankan `git push --force` ke branch bersama. Di branch milikmu sendiri, pakai `git push --force-with-lease`, yang batal kalau ada orang lain yang push ke branch itu sejak terakhir kamu fetch.
 </Aside>
 
 ## Ringkasan

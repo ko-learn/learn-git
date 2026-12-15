@@ -14,13 +14,13 @@ Rani mau mulai melacak website kedainya pakai Git. Semuanya berawal dari folder 
 Buat folder proyek, masuk ke dalamnya, lalu jadikan folder itu repo:
 
 ```bash
-mkdir kedai-kopi
-cd kedai-kopi
+mkdir coffee-shop
+cd coffee-shop
 git init
 ```
 
 ```text
-Initialized empty Git repository in /home/kamu/kedai-kopi/.git/
+Initialized empty Git repository in /home/kamu/coffee-shop/.git/
 ```
 
 Kalau `init.defaultBranch` belum kamu atur, Git mencetak beberapa baris `hint:` soal nama branch `master` sebelum baris itu. Repo yang baru dibuat masih kosong, dan `git status` mengatakan hal yang sama:
@@ -39,12 +39,12 @@ nothing to commit (create/copy files and use "git add" to track)
 
 ## File pertama
 
-Buat file `README.md` di folder `kedai-kopi` dengan editor apa pun:
+Buat file `README.md` di folder `coffee-shop` dengan editor apa pun:
 
 ```md title="README.md"
-# Kedai Kopi Rani
+# Rani's Coffee Shop
 
-Website menu dan jam buka kedai.
+Website with the menu and opening hours of the shop.
 ```
 
 Lalu tanya Git lagi:
@@ -87,34 +87,34 @@ Changes to be committed:
 ```
 
 ```bash
-git commit -m "Tambah README"
+git commit -m "Add README"
 ```
 
 ```text
-[main (root-commit) bf9554d] Tambah README
+[main (root-commit) 9e8ec92] Add README
  1 file changed, 3 insertions(+)
  create mode 100644 README.md
 ```
 
-Opsi `-m` berisi pesan commit. Tanpa `-m`, Git membuka editor yang kamu atur di `core.editor` buat menulis pesannya. Keterangan `(root-commit)` cuma muncul di commit pertama, karena commit itu belum punya commit sebelumnya. Tujuh karakter setelahnya, `bf9554d`, itu versi pendek ID commit. Hash dan tanggal commit di komputermu bakal beda dengan yang ada di situs ini, karena hash dihitung dari isi commit, termasuk waktu dan identitas pembuatnya.
+Opsi `-m` berisi pesan commit. Tanpa `-m`, Git membuka editor yang kamu atur di `core.editor` buat menulis pesannya. Keterangan `(root-commit)` cuma muncul di commit pertama, karena commit itu belum punya commit sebelumnya. Tujuh karakter setelahnya, `9e8ec92`, itu versi pendek ID commit. Hash dan tanggal commit di komputermu bakal beda dengan yang ada di situs ini, karena hash dihitung dari isi commit, termasuk waktu dan identitas pembuatnya.
 
 ## Melihat riwayat
 
 Tambahkan daftar menu sebagai commit kedua, lalu tampilkan riwayatnya:
 
 ```bash
-echo "Kopi susu 18000" > menu.txt
+echo "Milk coffee 18000" > menu.txt
 git add menu.txt
-git commit -m "Tambah daftar menu"
+git commit -m "Add menu list"
 git log --oneline
 ```
 
 ```text
-[main 5fe2648] Tambah daftar menu
+[main 379ffce] Add menu list
  1 file changed, 1 insertion(+)
  create mode 100644 menu.txt
-5fe2648 (HEAD -> main) Tambah daftar menu
-bf9554d Tambah README
+379ffce (HEAD -> main) Add menu list
+9e8ec92 Add README
 ```
 
 `git log --oneline` menampilkan satu commit per baris, yang terbaru di atas. Keterangan `(HEAD -> main)` di baris pertama berarti kamu sedang berada di branch `main`, dan branch itu menunjuk ke commit paling baru.
@@ -142,8 +142,8 @@ Menghapus `.git` sama dengan menghapus seluruh riwayat. File `README.md` dan `me
 
 ```bash
 cd ..
-cp -r kedai-kopi salinan-kedai
-cd salinan-kedai
+cp -r coffee-shop shop-copy
+cd shop-copy
 rm -rf .git
 git status
 ```
