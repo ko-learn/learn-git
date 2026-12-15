@@ -4,6 +4,8 @@ description: Materi Git dalam bahasa Indonesia, dari commit pertama sampai branc
 template: splash
 hero:
   tagline: Belajar Git dari nol dalam bahasa Indonesia. Tiap perintah disertai output yang bisa kamu cocokkan di terminalmu.
+  image:
+    html: "<div class=\"hero-term\" aria-hidden=\"true\"><div class=\"hero-term__bar\"><i></i><i></i><i></i><span>terminal</span></div><pre>$ git log --oneline --graph\n* 3f2a9c1 feat: add login page\n*   b81d0e4 Merge branch 'fix-nav'\n|\\\n| * 9c4e7aa fix: nav overflow\n* | 1d5f3b2 docs: update README\n|/</pre></div>"
   actions:
     - text: Mulai belajar
       link: getting-started/introduction/
@@ -14,6 +16,12 @@ hero:
 ---
 
 import { Card, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+
+<div class="home-stats">
+	<div><strong>19</strong><span>bab pendek</span></div>
+	<div><strong>5</strong><span>bagian materi</span></div>
+	<div><strong>149</strong><span>blok kode untuk dicoba</span></div>
+</div>
 
 ## Isi materi
 
