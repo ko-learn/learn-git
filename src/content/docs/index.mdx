@@ -16,7 +16,7 @@ hero:
       variant: minimal
 ---
 
-import { Icon, LinkCard, Steps } from '@astrojs/starlight/components';
+import { LinkCard, Steps } from '@astrojs/starlight/components';
 
 <div class="home-stats">
 	<div><strong>19</strong><span>bab pendek</span></div>
@@ -26,43 +26,92 @@ import { Icon, LinkCard, Steps } from '@astrojs/starlight/components';
 
 ## Isi materi
 
-<div class="topic-grid">
-<a class="topic" href="getting-started/introduction/" data-section="getting-started" data-total="3">
-<span class="topic__icon" style="--i: 0"><Icon name="rocket" size="1.5rem" /></span>
-<strong class="topic__title">Mulai</strong>
-<span class="topic__desc">Kenapa Git dipakai di hampir semua proyek, cara memasang dan mengatur identitasmu, lalu repo pertama dari <code>git init</code> sampai commit pertama.</span>
-<span class="topic__meta">3 bab · sekitar 10 menit<em data-progress></em></span>
-</a>
-<a class="topic" href="basics/staging-commit/" data-section="basics" data-total="4">
-<span class="topic__icon" style="--i: 1"><Icon name="pencil" size="1.5rem" /></span>
-<strong class="topic__title">Dasar</strong>
-<span class="topic__desc">Siklus kerja sehari-hari: staging, commit, membaca riwayat, mengabaikan file lewat <code>.gitignore</code>, dan membatalkan perubahan dengan aman.</span>
-<span class="topic__meta">4 bab · sekitar 15 menit<em data-progress></em></span>
-</a>
-<a class="topic" href="branch/branch-basics/" data-section="branch" data-total="4">
-<span class="topic__icon" style="--i: 2"><Icon name="random" size="1.5rem" /></span>
-<strong class="topic__title">Branch</strong>
-<span class="topic__desc">Bekerja di beberapa jalur sekaligus: membuat branch, menggabungkannya lewat merge atau rebase, dan menyelesaikan konflik.</span>
-<span class="topic__meta">4 bab · sekitar 10 menit<em data-progress></em></span>
-</a>
-<a class="topic" href="remote/remote-basics/" data-section="remote" data-total="3">
-<span class="topic__icon" style="--i: 3"><Icon name="github" size="1.5rem" /></span>
-<strong class="topic__title">Remote</strong>
-<span class="topic__desc">Menyambungkan repo ke server, mengirim dan mengambil perubahan, lalu alur pull request saat bekerja bareng orang lain.</span>
-<span class="topic__meta">3 bab · sekitar 10 menit<em data-progress></em></span>
-</a>
-<a class="topic" href="advanced/stash/" data-section="advanced" data-total="5">
-<span class="topic__icon" style="--i: 4"><Icon name="puzzle" size="1.5rem" /></span>
-<strong class="topic__title">Lanjutan</strong>
-<span class="topic__desc">Stash, reflog buat menyelamatkan commit yang hilang, bisect buat melacak bug, worktree, dan tag rilis.</span>
-<span class="topic__meta">5 bab · sekitar 15 menit<em data-progress></em></span>
-</a>
-<div class="topic">
-<span class="topic__icon" style="--i: 5"><Icon name="laptop" size="1.5rem" /></span>
-<strong class="topic__title">Bareng AI agent</strong>
-<span class="topic__desc">Banyak bab punya catatan "Kalau dikerjakan AI agent" berisi hal yang perlu kamu cek saat agent menjalankan perintah Git untukmu.</span>
-<span class="topic__meta">Ada di banyak bab</span>
-</div>
+<div class="home-chapters">
+
+<section class="chap" data-section="getting-started" data-total="3">
+<img class="chap__art" src="sections/getting-started.svg" alt="" width="240" height="96" loading="lazy" />
+
+### Mulai
+
+<p class="chap__desc">Kenapa Git dipakai di hampir semua proyek, cara memasang dan mengatur identitasmu, lalu repo pertama dari git init sampai commit pertama.</p>
+<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
+
+<ol class="chap__list">
+<li><a href="getting-started/introduction/" title="Masalah yang diselesaikan Git, cara Git menyimpan riwayat proyek, bedanya dengan GitHub, dan istilah yang bakal sering kamu temui.">Pengenalan Git</a><small>3 mnt</small></li>
+<li><a href="getting-started/installation-configuration/" title="Memasang Git di Windows, macOS, atau Linux, lalu mengatur nama, email, nama branch default, dan editor yang dipakai Git.">Instalasi dan Konfigurasi</a><small>3 mnt</small></li>
+<li><a href="getting-started/first-repo/" title="Membuat repo dari folder kosong dengan git init, membuat commit pertama, membaca git status dan git log, lalu mengenal isi folder .git.">Repo Pertama</a><small>3 mnt</small></li>
+</ol>
+
+</section>
+
+<section class="chap" data-section="basics" data-total="4">
+<img class="chap__art" src="sections/basics.svg" alt="" width="240" height="96" loading="lazy" />
+
+### Dasar
+
+<p class="chap__desc">Siklus kerja sehari-hari: staging, commit, membaca riwayat, mengabaikan file lewat .gitignore, dan membatalkan perubahan dengan aman.</p>
+<p class="chap__meta">4 bab · sekitar 15 menit<em data-progress></em></p>
+
+<ol class="chap__list">
+<li><a href="basics/staging-commit/" title="Memilih perubahan yang masuk ke commit lewat staging area, membandingkan git diff dengan git diff --staged, dan menulis pesan commit yang enak dibaca.">Staging dan Commit</a><small>3 mnt</small></li>
+<li><a href="basics/history/" title="Menelusuri riwayat repo dengan git log dan opsinya, membuka isi commit dengan git show, mencari commit tertentu, dan melacak asal sebuah baris dengan git blame.">Membaca Riwayat</a><small>3 mnt</small></li>
+<li><a href="basics/gitignore/" title="Menjauhkan dependency, hasil build, log, dan file rahasia dari repo dengan .gitignore, mengecek pola yang berlaku, dan berhenti melacak file yang terlanjur di-commit.">.gitignore</a><small>3 mnt</small></li>
+<li><a href="basics/undoing/" title="Membuang perubahan dengan git restore, memperbaiki commit terakhir dengan --amend, membatalkan commit lewat git revert, dan memahami tiga mode git reset.">Membatalkan Perubahan</a><small>4 mnt</small></li>
+</ol>
+
+</section>
+
+<section class="chap" data-section="branch" data-total="4">
+<img class="chap__art" src="sections/branch.svg" alt="" width="240" height="96" loading="lazy" />
+
+### Branch
+
+<p class="chap__desc">Bekerja di beberapa jalur sekaligus: membuat branch, menggabungkannya lewat merge atau rebase, dan menyelesaikan konflik.</p>
+<p class="chap__meta">4 bab · sekitar 10 menit<em data-progress></em></p>
+
+<ol class="chap__list">
+<li><a href="branch/branch-basics/" title="Memahami branch sebagai penunjuk ke commit, membuat dan berpindah branch dengan git switch, dan menghapus branch yang udah nggak dipakai.">Branch</a><small>3 mnt</small></li>
+<li><a href="branch/merge/" title="Menggabungkan branch dengan git merge, membedakan fast-forward dan merge commit, membaca grafiknya, dan merapikan branch yang udah digabungkan.">Merge</a><small>3 mnt</small></li>
+<li><a href="branch/conflicts/" title="Memahami kenapa merge bisa berhenti karena konflik, membaca penanda konflik, menyelesaikannya, atau membatalkan merge dengan git merge --abort.">Menyelesaikan Konflik</a><small>3 mnt</small></li>
+<li><a href="branch/rebase/" title="Memindahkan commit branch fitur ke atas main terbaru dengan git rebase, menyelesaikan konflik di tengah rebase, aturan emasnya, dan sekilas rebase interaktif.">Rebase</a><small>3 mnt</small></li>
+</ol>
+
+</section>
+
+<section class="chap" data-section="remote" data-total="3">
+<img class="chap__art" src="sections/remote.svg" alt="" width="240" height="96" loading="lazy" />
+
+### Remote
+
+<p class="chap__desc">Menyambungkan repo ke server, mengirim dan mengambil perubahan, lalu alur pull request saat bekerja bareng orang lain.</p>
+<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
+
+<ol class="chap__list">
+<li><a href="remote/remote-basics/" title="Menyambungkan repo lokal ke server lewat remote, mengirim commit dengan git push, dan menyalin repo ke folder lain dengan git clone.">Remote</a><small>4 mnt</small></li>
+<li><a href="remote/fetch-pull/" title="Mengambil commit teman setim dengan git fetch, menggabungkannya lewat git pull, dan memilih rebase atau merge saat riwayat bercabang.">Fetch dan Pull</a><small>3 mnt</small></li>
+<li><a href="remote/collaboration/" title="Alur kerja dengan branch fitur, pull request dan review, pilihan merge di GitHub, sampai membersihkan branch yang sudah selesai.">Kolaborasi dan Pull Request</a><small>3 mnt</small></li>
+</ol>
+
+</section>
+
+<section class="chap" data-section="advanced" data-total="5">
+<img class="chap__art" src="sections/advanced.svg" alt="" width="240" height="96" loading="lazy" />
+
+### Lanjutan
+
+<p class="chap__desc">Stash, reflog buat menyelamatkan commit yang hilang, bisect buat melacak bug, worktree, dan tag rilis.</p>
+<p class="chap__meta">5 bab · sekitar 15 menit<em data-progress></em></p>
+
+<ol class="chap__list">
+<li><a href="advanced/stash/" title="Menyimpan perubahan setengah jadi dengan git stash, menyelesaikan urusan lain, lalu mengembalikannya lewat pop atau apply.">Stash</a><small>3 mnt</small></li>
+<li><a href="advanced/reflog/" title="Menemukan lagi commit yang hilang setelah reset atau branch yang terhapus, lewat catatan perpindahan HEAD di git reflog.">Reflog</a><small>3 mnt</small></li>
+<li><a href="advanced/bisect/" title="Melacak commit pertama yang memunculkan bug dengan git bisect, secara manual maupun otomatis lewat skrip pengecek.">Bisect</a><small>3 mnt</small></li>
+<li><a href="advanced/worktree/" title="Membuka beberapa folder kerja dari satu repo dengan git worktree, untuk hotfix mendadak atau beberapa AI agent yang bekerja bersamaan.">Worktree</a><small>3 mnt</small></li>
+<li><a href="advanced/release-tags/" title="Menandai versi dengan lightweight dan annotated tag, mengirim tag ke server, lalu mengenal semantic versioning dan GitHub Releases.">Tag dan Rilis</a><small>3 mnt</small></li>
+</ol>
+
+</section>
+
 </div>
 
 <div class="home-sample">
@@ -122,81 +171,6 @@ Kalau bingung mau mulai dari mana, ikuti urutan ini. Setiap langkah cuma beberap
 5. Simpan jurus penyelamat: [Reflog](advanced/reflog/), [Stash](advanced/stash/), dan [Bisect](advanced/bisect/).
 
 </Steps>
-
-</div>
-
-## Semua bab
-
-<div class="home-chapters">
-
-<section class="chap">
-<img class="chap__art" src="sections/getting-started.svg" alt="" width="240" height="96" loading="lazy" />
-
-### Mulai
-
-<ol class="chap__list">
-<li><a href="getting-started/introduction/" title="Masalah yang diselesaikan Git, cara Git menyimpan riwayat proyek, bedanya dengan GitHub, dan istilah yang bakal sering kamu temui.">Pengenalan Git</a><small>3 mnt</small></li>
-<li><a href="getting-started/installation-configuration/" title="Memasang Git di Windows, macOS, atau Linux, lalu mengatur nama, email, nama branch default, dan editor yang dipakai Git.">Instalasi dan Konfigurasi</a><small>3 mnt</small></li>
-<li><a href="getting-started/first-repo/" title="Membuat repo dari folder kosong dengan git init, membuat commit pertama, membaca git status dan git log, lalu mengenal isi folder .git.">Repo Pertama</a><small>3 mnt</small></li>
-</ol>
-
-</section>
-
-<section class="chap">
-<img class="chap__art" src="sections/basics.svg" alt="" width="240" height="96" loading="lazy" />
-
-### Dasar
-
-<ol class="chap__list">
-<li><a href="basics/staging-commit/" title="Memilih perubahan yang masuk ke commit lewat staging area, membandingkan git diff dengan git diff --staged, dan menulis pesan commit yang enak dibaca.">Staging dan Commit</a><small>3 mnt</small></li>
-<li><a href="basics/history/" title="Menelusuri riwayat repo dengan git log dan opsinya, membuka isi commit dengan git show, mencari commit tertentu, dan melacak asal sebuah baris dengan git blame.">Membaca Riwayat</a><small>3 mnt</small></li>
-<li><a href="basics/gitignore/" title="Menjauhkan dependency, hasil build, log, dan file rahasia dari repo dengan .gitignore, mengecek pola yang berlaku, dan berhenti melacak file yang terlanjur di-commit.">.gitignore</a><small>3 mnt</small></li>
-<li><a href="basics/undoing/" title="Membuang perubahan dengan git restore, memperbaiki commit terakhir dengan --amend, membatalkan commit lewat git revert, dan memahami tiga mode git reset.">Membatalkan Perubahan</a><small>4 mnt</small></li>
-</ol>
-
-</section>
-
-<section class="chap">
-<img class="chap__art" src="sections/branch.svg" alt="" width="240" height="96" loading="lazy" />
-
-### Branch
-
-<ol class="chap__list">
-<li><a href="branch/branch-basics/" title="Memahami branch sebagai penunjuk ke commit, membuat dan berpindah branch dengan git switch, dan menghapus branch yang udah nggak dipakai.">Branch</a><small>3 mnt</small></li>
-<li><a href="branch/merge/" title="Menggabungkan branch dengan git merge, membedakan fast-forward dan merge commit, membaca grafiknya, dan merapikan branch yang udah digabungkan.">Merge</a><small>3 mnt</small></li>
-<li><a href="branch/conflicts/" title="Memahami kenapa merge bisa berhenti karena konflik, membaca penanda konflik, menyelesaikannya, atau membatalkan merge dengan git merge --abort.">Menyelesaikan Konflik</a><small>3 mnt</small></li>
-<li><a href="branch/rebase/" title="Memindahkan commit branch fitur ke atas main terbaru dengan git rebase, menyelesaikan konflik di tengah rebase, aturan emasnya, dan sekilas rebase interaktif.">Rebase</a><small>3 mnt</small></li>
-</ol>
-
-</section>
-
-<section class="chap">
-<img class="chap__art" src="sections/remote.svg" alt="" width="240" height="96" loading="lazy" />
-
-### Remote
-
-<ol class="chap__list">
-<li><a href="remote/remote-basics/" title="Menyambungkan repo lokal ke server lewat remote, mengirim commit dengan git push, dan menyalin repo ke folder lain dengan git clone.">Remote</a><small>4 mnt</small></li>
-<li><a href="remote/fetch-pull/" title="Mengambil commit teman setim dengan git fetch, menggabungkannya lewat git pull, dan memilih rebase atau merge saat riwayat bercabang.">Fetch dan Pull</a><small>3 mnt</small></li>
-<li><a href="remote/collaboration/" title="Alur kerja dengan branch fitur, pull request dan review, pilihan merge di GitHub, sampai membersihkan branch yang sudah selesai.">Kolaborasi dan Pull Request</a><small>3 mnt</small></li>
-</ol>
-
-</section>
-
-<section class="chap">
-<img class="chap__art" src="sections/advanced.svg" alt="" width="240" height="96" loading="lazy" />
-
-### Lanjutan
-
-<ol class="chap__list">
-<li><a href="advanced/stash/" title="Menyimpan perubahan setengah jadi dengan git stash, menyelesaikan urusan lain, lalu mengembalikannya lewat pop atau apply.">Stash</a><small>3 mnt</small></li>
-<li><a href="advanced/reflog/" title="Menemukan lagi commit yang hilang setelah reset atau branch yang terhapus, lewat catatan perpindahan HEAD di git reflog.">Reflog</a><small>3 mnt</small></li>
-<li><a href="advanced/bisect/" title="Melacak commit pertama yang memunculkan bug dengan git bisect, secara manual maupun otomatis lewat skrip pengecek.">Bisect</a><small>3 mnt</small></li>
-<li><a href="advanced/worktree/" title="Membuka beberapa folder kerja dari satu repo dengan git worktree, untuk hotfix mendadak atau beberapa AI agent yang bekerja bersamaan.">Worktree</a><small>3 mnt</small></li>
-<li><a href="advanced/release-tags/" title="Menandai versi dengan lightweight dan annotated tag, mengirim tag ke server, lalu mengenal semantic versioning dan GitHub Releases.">Tag dan Rilis</a><small>3 mnt</small></li>
-</ol>
-
-</section>
 
 </div>
 
