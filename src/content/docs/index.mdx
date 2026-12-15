@@ -38,12 +38,20 @@ import { Card, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 	</Card>
 </CardGrid>
 
+<div class="home-split">
+
+<section>
+
 ## Setelah belajar di sini
 
 - Menyimpan dan menelusuri riwayat proyek dengan commit yang rapi.
 - Bekerja di branch terpisah, lalu menggabungkannya dengan merge atau rebase.
 - Menyelesaikan konflik dan membatalkan kesalahan tanpa kehilangan pekerjaan.
 - Berkolaborasi lewat remote, fetch, pull, dan push.
+
+</section>
+
+<section>
 
 ## Jalur belajar
 
@@ -59,13 +67,25 @@ Kalau bingung mau mulai dari mana, ikuti urutan ini. Setiap langkah cuma beberap
 
 </Steps>
 
+</section>
+
+</div>
+
 ## Semua bab
+
+<div class="home-chapters">
+
+<section>
 
 ### Mulai
 
 - [Pengenalan Git](getting-started/introduction/): Masalah yang diselesaikan Git, cara Git menyimpan riwayat proyek, bedanya dengan GitHub, dan istilah yang bakal sering kamu temui.
 - [Instalasi dan Konfigurasi](getting-started/installation-configuration/): Memasang Git di Windows, macOS, atau Linux, lalu mengatur nama, email, nama branch default, dan editor yang dipakai Git.
 - [Repo Pertama](getting-started/first-repo/): Membuat repo dari folder kosong dengan git init, membuat commit pertama, membaca git status dan git log, lalu mengenal isi folder .git.
+
+</section>
+
+<section>
 
 ### Dasar
 
@@ -74,6 +94,10 @@ Kalau bingung mau mulai dari mana, ikuti urutan ini. Setiap langkah cuma beberap
 - [.gitignore](basics/gitignore/): Menjauhkan dependency, hasil build, log, dan file rahasia dari repo dengan .gitignore, mengecek pola yang berlaku, dan berhenti melacak file yang terlanjur di-commit.
 - [Membatalkan Perubahan](basics/undoing/): Membuang perubahan dengan git restore, memperbaiki commit terakhir dengan --amend, membatalkan commit lewat git revert, dan memahami tiga mode git reset.
 
+</section>
+
+<section>
+
 ### Branch
 
 - [Branch](branch/branch-basics/): Memahami branch sebagai penunjuk ke commit, membuat dan berpindah branch dengan git switch, dan menghapus branch yang udah nggak dipakai.
@@ -81,11 +105,19 @@ Kalau bingung mau mulai dari mana, ikuti urutan ini. Setiap langkah cuma beberap
 - [Menyelesaikan Konflik](branch/conflicts/): Memahami kenapa merge bisa berhenti karena konflik, membaca penanda konflik, menyelesaikannya, atau membatalkan merge dengan git merge --abort.
 - [Rebase](branch/rebase/): Memindahkan commit branch fitur ke atas main terbaru dengan git rebase, menyelesaikan konflik di tengah rebase, aturan emasnya, dan sekilas rebase interaktif.
 
+</section>
+
+<section>
+
 ### Remote
 
 - [Remote](remote/remote-basics/): Menyambungkan repo lokal ke server lewat remote, mengirim commit dengan git push, dan menyalin repo ke folder lain dengan git clone.
 - [Fetch dan Pull](remote/fetch-pull/): Mengambil commit teman setim dengan git fetch, menggabungkannya lewat git pull, dan memilih rebase atau merge saat riwayat bercabang.
 - [Kolaborasi dan Pull Request](remote/collaboration/): Alur kerja dengan branch fitur, pull request dan review, pilihan merge di GitHub, sampai membersihkan branch yang sudah selesai.
+
+</section>
+
+<section>
 
 ### Lanjutan
 
@@ -95,9 +127,21 @@ Kalau bingung mau mulai dari mana, ikuti urutan ini. Setiap langkah cuma beberap
 - [Worktree](advanced/worktree/): Membuka beberapa folder kerja dari satu repo dengan git worktree, untuk hotfix mendadak atau beberapa AI agent yang bekerja bersamaan.
 - [Tag dan Rilis](advanced/release-tags/): Menandai versi dengan lightweight dan annotated tag, mengirim tag ke server, lalu mengenal semantic versioning dan GitHub Releases.
 
+</section>
+
+</div>
+
+<div class="home-split">
+
+<section>
+
 ## Cara pakai situs ini
 
 Tiap bab berisi perintah yang bisa kamu ketik di terminal, lengkap dengan output yang seharusnya muncul. Hash commit dan tanggal di komputermu pasti beda, tapi bentuk outputnya sama. Kerjakan contohnya di folder latihan, jangan di proyek sungguhan. Kalau sebuah bab dibuka dengan blok untuk menyiapkan repo latihan, jalankan blok itu dulu biar kondisi repomu sama dengan contoh.
+
+</section>
+
+<section>
 
 ## Pertanyaan umum
 
@@ -121,5 +165,9 @@ Contohnya dijalankan di folder baru, jadi repositori sungguhanmu aman. Bab Lanju
 Ya, semua contoh memakai perintah `git` di terminal. Editor dengan antarmuka Git tetap bisa dipakai setelah kamu paham perintah dasarnya.
 
 </details>
+
+</section>
+
+</div>
 
 <LinkCard title="Bab 1: Pengenalan Git" href="getting-started/introduction/" description="Masalah yang diselesaikan Git, bedanya dengan sekadar menyalin folder, dan istilah yang bakal sering kamu temui." />
