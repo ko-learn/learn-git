@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 96" width="240" height="96">
+<style>@media (prefers-reduced-motion: reduce) { .anim { display: none; } }</style>
+<rect x="0.5" y="0.5" width="239" height="95" rx="12" fill="#0d1117" stroke="#30363d"/>
+<g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10">
+
+<path d="M24 48 H216" stroke="#484f58" stroke-width="2"/>
+<circle cx="40" cy="48" r="8" fill="#161b22" stroke="#30363d" stroke-width="2"/><circle cx="80" cy="48" r="8" fill="#161b22" stroke="#30363d" stroke-width="2"/><circle cx="120" cy="48" r="8" fill="#161b22" stroke="#30363d" stroke-width="2"/><circle cx="160" cy="48" r="8" fill="#161b22" stroke="#30363d" stroke-width="2"/><circle cx="200" cy="48" r="8" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+<circle class="anim" r="4.5" fill="hsl(6 80% 62%)"><animateMotion dur="3.5s" repeatCount="indefinite" path="M40 48 H200"/></circle>
+</g></svg>
