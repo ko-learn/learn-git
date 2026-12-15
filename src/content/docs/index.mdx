@@ -36,11 +36,16 @@ import { LinkCard, Steps } from '@astrojs/starlight/components';
 <p class="chap__desc">Kenapa Git dipakai di hampir semua proyek, cara memasang dan mengatur identitasmu, lalu repo pertama dari git init sampai commit pertama.</p>
 <p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
 
+<details class="chap__more">
+<summary>Lihat 3 bab</summary>
+
 <ol class="chap__list">
 <li><a href="getting-started/introduction/" title="Masalah yang diselesaikan Git, cara Git menyimpan riwayat proyek, bedanya dengan GitHub, dan istilah yang bakal sering kamu temui.">Pengenalan Git</a><small>3 mnt</small></li>
 <li><a href="getting-started/installation-configuration/" title="Memasang Git di Windows, macOS, atau Linux, lalu mengatur nama, email, nama branch default, dan editor yang dipakai Git.">Instalasi dan Konfigurasi</a><small>3 mnt</small></li>
 <li><a href="getting-started/first-repo/" title="Membuat repo dari folder kosong dengan git init, membuat commit pertama, membaca git status dan git log, lalu mengenal isi folder .git.">Repo Pertama</a><small>3 mnt</small></li>
 </ol>
+
+</details>
 
 </section>
 
@@ -52,12 +57,17 @@ import { LinkCard, Steps } from '@astrojs/starlight/components';
 <p class="chap__desc">Siklus kerja sehari-hari: staging, commit, membaca riwayat, mengabaikan file lewat .gitignore, dan membatalkan perubahan dengan aman.</p>
 <p class="chap__meta">4 bab · sekitar 15 menit<em data-progress></em></p>
 
+<details class="chap__more">
+<summary>Lihat 4 bab</summary>
+
 <ol class="chap__list">
 <li><a href="basics/staging-commit/" title="Memilih perubahan yang masuk ke commit lewat staging area, membandingkan git diff dengan git diff --staged, dan menulis pesan commit yang enak dibaca.">Staging dan Commit</a><small>3 mnt</small></li>
 <li><a href="basics/history/" title="Menelusuri riwayat repo dengan git log dan opsinya, membuka isi commit dengan git show, mencari commit tertentu, dan melacak asal sebuah baris dengan git blame.">Membaca Riwayat</a><small>3 mnt</small></li>
 <li><a href="basics/gitignore/" title="Menjauhkan dependency, hasil build, log, dan file rahasia dari repo dengan .gitignore, mengecek pola yang berlaku, dan berhenti melacak file yang terlanjur di-commit.">.gitignore</a><small>3 mnt</small></li>
 <li><a href="basics/undoing/" title="Membuang perubahan dengan git restore, memperbaiki commit terakhir dengan --amend, membatalkan commit lewat git revert, dan memahami tiga mode git reset.">Membatalkan Perubahan</a><small>4 mnt</small></li>
 </ol>
+
+</details>
 
 </section>
 
@@ -69,12 +79,17 @@ import { LinkCard, Steps } from '@astrojs/starlight/components';
 <p class="chap__desc">Bekerja di beberapa jalur sekaligus: membuat branch, menggabungkannya lewat merge atau rebase, dan menyelesaikan konflik.</p>
 <p class="chap__meta">4 bab · sekitar 10 menit<em data-progress></em></p>
 
+<details class="chap__more">
+<summary>Lihat 4 bab</summary>
+
 <ol class="chap__list">
 <li><a href="branch/branch-basics/" title="Memahami branch sebagai penunjuk ke commit, membuat dan berpindah branch dengan git switch, dan menghapus branch yang udah nggak dipakai.">Branch</a><small>3 mnt</small></li>
 <li><a href="branch/merge/" title="Menggabungkan branch dengan git merge, membedakan fast-forward dan merge commit, membaca grafiknya, dan merapikan branch yang udah digabungkan.">Merge</a><small>3 mnt</small></li>
 <li><a href="branch/conflicts/" title="Memahami kenapa merge bisa berhenti karena konflik, membaca penanda konflik, menyelesaikannya, atau membatalkan merge dengan git merge --abort.">Menyelesaikan Konflik</a><small>3 mnt</small></li>
 <li><a href="branch/rebase/" title="Memindahkan commit branch fitur ke atas main terbaru dengan git rebase, menyelesaikan konflik di tengah rebase, aturan emasnya, dan sekilas rebase interaktif.">Rebase</a><small>3 mnt</small></li>
 </ol>
+
+</details>
 
 </section>
 
@@ -86,11 +101,16 @@ import { LinkCard, Steps } from '@astrojs/starlight/components';
 <p class="chap__desc">Menyambungkan repo ke server, mengirim dan mengambil perubahan, lalu alur pull request saat bekerja bareng orang lain.</p>
 <p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
 
+<details class="chap__more">
+<summary>Lihat 3 bab</summary>
+
 <ol class="chap__list">
 <li><a href="remote/remote-basics/" title="Menyambungkan repo lokal ke server lewat remote, mengirim commit dengan git push, dan menyalin repo ke folder lain dengan git clone.">Remote</a><small>4 mnt</small></li>
 <li><a href="remote/fetch-pull/" title="Mengambil commit teman setim dengan git fetch, menggabungkannya lewat git pull, dan memilih rebase atau merge saat riwayat bercabang.">Fetch dan Pull</a><small>3 mnt</small></li>
 <li><a href="remote/collaboration/" title="Alur kerja dengan branch fitur, pull request dan review, pilihan merge di GitHub, sampai membersihkan branch yang sudah selesai.">Kolaborasi dan Pull Request</a><small>3 mnt</small></li>
 </ol>
+
+</details>
 
 </section>
 
@@ -102,6 +122,9 @@ import { LinkCard, Steps } from '@astrojs/starlight/components';
 <p class="chap__desc">Stash, reflog buat menyelamatkan commit yang hilang, bisect buat melacak bug, worktree, dan tag rilis.</p>
 <p class="chap__meta">5 bab · sekitar 15 menit<em data-progress></em></p>
 
+<details class="chap__more">
+<summary>Lihat 5 bab</summary>
+
 <ol class="chap__list">
 <li><a href="advanced/stash/" title="Menyimpan perubahan setengah jadi dengan git stash, menyelesaikan urusan lain, lalu mengembalikannya lewat pop atau apply.">Stash</a><small>3 mnt</small></li>
 <li><a href="advanced/reflog/" title="Menemukan lagi commit yang hilang setelah reset atau branch yang terhapus, lewat catatan perpindahan HEAD di git reflog.">Reflog</a><small>3 mnt</small></li>
@@ -109,6 +132,8 @@ import { LinkCard, Steps } from '@astrojs/starlight/components';
 <li><a href="advanced/worktree/" title="Membuka beberapa folder kerja dari satu repo dengan git worktree, untuk hotfix mendadak atau beberapa AI agent yang bekerja bersamaan.">Worktree</a><small>3 mnt</small></li>
 <li><a href="advanced/release-tags/" title="Menandai versi dengan lightweight dan annotated tag, mengirim tag ke server, lalu mengenal semantic versioning dan GitHub Releases.">Tag dan Rilis</a><small>3 mnt</small></li>
 </ol>
+
+</details>
 
 </section>
 
@@ -127,8 +152,7 @@ Tiap bab pendek dan berisi contoh yang bisa kamu jalankan sendiri, lengkap denga
 
 </div>
 
-<div class="hero-term"><div class="hero-term__bar"><i></i><i></i><i></i><span>terminal</span></div><pre>$ git log --oneline -- README.md</pre><pre>7106513 Document opening hours in the README
-54a3968 Start the coffee shop project</pre><a class="hero-term__link" href="basics/history/">Dari bab Membaca Riwayat</a></div>
+<div class="hero-term"><div class="hero-term__bar"><i></i><i></i><i></i><span>terminal</span></div><pre>{"$ git log --oneline -- README.md"}</pre><pre>{"7106513 Document opening hours in the README\n54a3968 Start the coffee shop project"}</pre><a class="hero-term__link" href="basics/history/">Dari bab Membaca Riwayat</a></div>
 
 </div>
 
