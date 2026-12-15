@@ -16,3 +16,4 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
 
 ## Diagrams from Wikimedia Commons
 - Git_branches_rebase.svg by Bunyk, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), https://commons.wikimedia.org/wiki/File:Git_branches_rebase.svg. Used unmodified in the chapter branch/rebase.
+- Git_branches_merge.svg by Bunyk, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), https://commons.wikimedia.org/wiki/File:Git_branches_merge.svg. Used unmodified in the chapter branch/merge.
