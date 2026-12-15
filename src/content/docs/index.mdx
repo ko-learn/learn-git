@@ -36,8 +36,10 @@ import { LinkCard, Steps } from '@astrojs/starlight/components';
 <p class="chap__desc">Kenapa Git dipakai di hampir semua proyek, cara memasang dan mengatur identitasmu, lalu repo pertama dari git init sampai commit pertama.</p>
 <p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
 
-<details class="chap__more">
-<summary>Lihat 3 bab</summary>
+<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
+
+<dialog class="chap__dialog" aria-label="Daftar bab Mulai">
+<form method="dialog" class="chap__dialog-head"><strong>Mulai</strong><button type="submit" aria-label="Tutup">&times;</button></form>
 
 <ol class="chap__list">
 <li><a href="getting-started/introduction/" title="Masalah yang diselesaikan Git, cara Git menyimpan riwayat proyek, bedanya dengan GitHub, dan istilah yang bakal sering kamu temui.">Pengenalan Git</a><small>3 mnt</small></li>
@@ -45,7 +47,7 @@ import { LinkCard, Steps } from '@astrojs/starlight/components';
 <li><a href="getting-started/first-repo/" title="Membuat repo dari folder kosong dengan git init, membuat commit pertama, membaca git status dan git log, lalu mengenal isi folder .git.">Repo Pertama</a><small>3 mnt</small></li>
 </ol>
 
-</details>
+</dialog>
 
 </section>
 
@@ -57,8 +59,10 @@ import { LinkCard, Steps } from '@astrojs/starlight/components';
 <p class="chap__desc">Siklus kerja sehari-hari: staging, commit, membaca riwayat, mengabaikan file lewat .gitignore, dan membatalkan perubahan dengan aman.</p>
 <p class="chap__meta">4 bab · sekitar 15 menit<em data-progress></em></p>
 
-<details class="chap__more">
-<summary>Lihat 4 bab</summary>
+<button type="button" class="chap__open" data-chap-open>Lihat 4 bab</button>
+
+<dialog class="chap__dialog" aria-label="Daftar bab Dasar">
+<form method="dialog" class="chap__dialog-head"><strong>Dasar</strong><button type="submit" aria-label="Tutup">&times;</button></form>
 
 <ol class="chap__list">
 <li><a href="basics/staging-commit/" title="Memilih perubahan yang masuk ke commit lewat staging area, membandingkan git diff dengan git diff --staged, dan menulis pesan commit yang enak dibaca.">Staging dan Commit</a><small>3 mnt</small></li>
@@ -67,7 +71,7 @@ import { LinkCard, Steps } from '@astrojs/starlight/components';
 <li><a href="basics/undoing/" title="Membuang perubahan dengan git restore, memperbaiki commit terakhir dengan --amend, membatalkan commit lewat git revert, dan memahami tiga mode git reset.">Membatalkan Perubahan</a><small>4 mnt</small></li>
 </ol>
 
-</details>
+</dialog>
 
 </section>
 
@@ -79,8 +83,10 @@ import { LinkCard, Steps } from '@astrojs/starlight/components';
 <p class="chap__desc">Bekerja di beberapa jalur sekaligus: membuat branch, menggabungkannya lewat merge atau rebase, dan menyelesaikan konflik.</p>
 <p class="chap__meta">4 bab · sekitar 10 menit<em data-progress></em></p>
 
-<details class="chap__more">
-<summary>Lihat 4 bab</summary>
+<button type="button" class="chap__open" data-chap-open>Lihat 4 bab</button>
+
+<dialog class="chap__dialog" aria-label="Daftar bab Branch">
+<form method="dialog" class="chap__dialog-head"><strong>Branch</strong><button type="submit" aria-label="Tutup">&times;</button></form>
 
 <ol class="chap__list">
 <li><a href="branch/branch-basics/" title="Memahami branch sebagai penunjuk ke commit, membuat dan berpindah branch dengan git switch, dan menghapus branch yang udah nggak dipakai.">Branch</a><small>3 mnt</small></li>
@@ -89,7 +95,7 @@ import { LinkCard, Steps } from '@astrojs/starlight/components';
 <li><a href="branch/rebase/" title="Memindahkan commit branch fitur ke atas main terbaru dengan git rebase, menyelesaikan konflik di tengah rebase, aturan emasnya, dan sekilas rebase interaktif.">Rebase</a><small>3 mnt</small></li>
 </ol>
 
-</details>
+</dialog>
 
 </section>
 
@@ -101,8 +107,10 @@ import { LinkCard, Steps } from '@astrojs/starlight/components';
 <p class="chap__desc">Menyambungkan repo ke server, mengirim dan mengambil perubahan, lalu alur pull request saat bekerja bareng orang lain.</p>
 <p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
 
-<details class="chap__more">
-<summary>Lihat 3 bab</summary>
+<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
+
+<dialog class="chap__dialog" aria-label="Daftar bab Remote">
+<form method="dialog" class="chap__dialog-head"><strong>Remote</strong><button type="submit" aria-label="Tutup">&times;</button></form>
 
 <ol class="chap__list">
 <li><a href="remote/remote-basics/" title="Menyambungkan repo lokal ke server lewat remote, mengirim commit dengan git push, dan menyalin repo ke folder lain dengan git clone.">Remote</a><small>4 mnt</small></li>
@@ -110,7 +118,7 @@ import { LinkCard, Steps } from '@astrojs/starlight/components';
 <li><a href="remote/collaboration/" title="Alur kerja dengan branch fitur, pull request dan review, pilihan merge di GitHub, sampai membersihkan branch yang sudah selesai.">Kolaborasi dan Pull Request</a><small>3 mnt</small></li>
 </ol>
 
-</details>
+</dialog>
 
 </section>
 
@@ -122,8 +130,10 @@ import { LinkCard, Steps } from '@astrojs/starlight/components';
 <p class="chap__desc">Stash, reflog buat menyelamatkan commit yang hilang, bisect buat melacak bug, worktree, dan tag rilis.</p>
 <p class="chap__meta">5 bab · sekitar 15 menit<em data-progress></em></p>
 
-<details class="chap__more">
-<summary>Lihat 5 bab</summary>
+<button type="button" class="chap__open" data-chap-open>Lihat 5 bab</button>
+
+<dialog class="chap__dialog" aria-label="Daftar bab Lanjutan">
+<form method="dialog" class="chap__dialog-head"><strong>Lanjutan</strong><button type="submit" aria-label="Tutup">&times;</button></form>
 
 <ol class="chap__list">
 <li><a href="advanced/stash/" title="Menyimpan perubahan setengah jadi dengan git stash, menyelesaikan urusan lain, lalu mengembalikannya lewat pop atau apply.">Stash</a><small>3 mnt</small></li>
@@ -133,7 +143,7 @@ import { LinkCard, Steps } from '@astrojs/starlight/components';
 <li><a href="advanced/release-tags/" title="Menandai versi dengan lightweight dan annotated tag, mengirim tag ke server, lalu mengenal semantic versioning dan GitHub Releases.">Tag dan Rilis</a><small>3 mnt</small></li>
 </ol>
 
-</details>
+</dialog>
 
 </section>
 
