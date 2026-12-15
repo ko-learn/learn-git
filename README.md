@@ -22,11 +22,11 @@ The lessons are located in `src/content/docs/`, with one folder per section:
 
 | Folder | Topics |
 |---|---|
-| `mulai/` | Introduction, installation and configuration, first repository |
-| `dasar/` | Staging and committing, history, `.gitignore`, undoing changes |
+| `getting-started/` | Introduction, installation and configuration, first repository |
+| `basics/` | Staging and committing, history, `.gitignore`, undoing changes |
 | `branch/` | Branches, merging, conflicts, rebasing |
 | `remote/` | Remotes, fetch and pull, collaboration through pull requests |
-| `lanjutan/` | Stash, reflog, bisect, worktrees, tags and releases |
+| `advanced/` | Stash, reflog, bisect, worktrees, tags and releases |
 
 The order of chapters in the sidebar is controlled by `sidebar.order` in each file's frontmatter.
 
