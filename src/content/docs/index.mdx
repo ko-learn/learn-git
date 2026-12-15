@@ -13,7 +13,7 @@ hero:
       variant: minimal
 ---
 
-import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { Card, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 
 ## Isi materi
 
@@ -38,8 +38,88 @@ import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
 	</Card>
 </CardGrid>
 
+## Setelah belajar di sini
+
+- Menyimpan dan menelusuri riwayat proyek dengan commit yang rapi.
+- Bekerja di branch terpisah, lalu menggabungkannya dengan merge atau rebase.
+- Menyelesaikan konflik dan membatalkan kesalahan tanpa kehilangan pekerjaan.
+- Berkolaborasi lewat remote, fetch, pull, dan push.
+
+## Jalur belajar
+
+Kalau bingung mau mulai dari mana, ikuti urutan ini. Setiap langkah cuma beberapa bab, jadi bisa dicicil.
+
+<Steps>
+
+1. Pasang Git di [Instalasi dan Konfigurasi](getting-started/installation-configuration/), lalu bikin [Repo Pertama](getting-started/first-repo/).
+2. Pahami alur kerja harian di [Staging dan Commit](basics/staging-commit/) dan [Riwayat](basics/history/).
+3. Belajar bercabang lewat [Branch Dasar](branch/branch-basics/), [Merge](branch/merge/), dan [Konflik](branch/conflicts/).
+4. Sambungkan ke server di [Remote Dasar](remote/remote-basics/) dan [Fetch dan Pull](remote/fetch-pull/).
+5. Simpan jurus penyelamat: [Reflog](advanced/reflog/), [Stash](advanced/stash/), dan [Bisect](advanced/bisect/).
+
+</Steps>
+
+## Semua bab
+
+### Mulai
+
+- [Pengenalan Git](getting-started/introduction/): Masalah yang diselesaikan Git, cara Git menyimpan riwayat proyek, bedanya dengan GitHub, dan istilah yang bakal sering kamu temui.
+- [Instalasi dan Konfigurasi](getting-started/installation-configuration/): Memasang Git di Windows, macOS, atau Linux, lalu mengatur nama, email, nama branch default, dan editor yang dipakai Git.
+- [Repo Pertama](getting-started/first-repo/): Membuat repo dari folder kosong dengan git init, membuat commit pertama, membaca git status dan git log, lalu mengenal isi folder .git.
+
+### Dasar
+
+- [Staging dan Commit](basics/staging-commit/): Memilih perubahan yang masuk ke commit lewat staging area, membandingkan git diff dengan git diff --staged, dan menulis pesan commit yang enak dibaca.
+- [Membaca Riwayat](basics/history/): Menelusuri riwayat repo dengan git log dan opsinya, membuka isi commit dengan git show, mencari commit tertentu, dan melacak asal sebuah baris dengan git blame.
+- [.gitignore](basics/gitignore/): Menjauhkan dependency, hasil build, log, dan file rahasia dari repo dengan .gitignore, mengecek pola yang berlaku, dan berhenti melacak file yang terlanjur di-commit.
+- [Membatalkan Perubahan](basics/undoing/): Membuang perubahan dengan git restore, memperbaiki commit terakhir dengan --amend, membatalkan commit lewat git revert, dan memahami tiga mode git reset.
+
+### Branch
+
+- [Branch](branch/branch-basics/): Memahami branch sebagai penunjuk ke commit, membuat dan berpindah branch dengan git switch, dan menghapus branch yang udah nggak dipakai.
+- [Merge](branch/merge/): Menggabungkan branch dengan git merge, membedakan fast-forward dan merge commit, membaca grafiknya, dan merapikan branch yang udah digabungkan.
+- [Menyelesaikan Konflik](branch/conflicts/): Memahami kenapa merge bisa berhenti karena konflik, membaca penanda konflik, menyelesaikannya, atau membatalkan merge dengan git merge --abort.
+- [Rebase](branch/rebase/): Memindahkan commit branch fitur ke atas main terbaru dengan git rebase, menyelesaikan konflik di tengah rebase, aturan emasnya, dan sekilas rebase interaktif.
+
+### Remote
+
+- [Remote](remote/remote-basics/): Menyambungkan repo lokal ke server lewat remote, mengirim commit dengan git push, dan menyalin repo ke folder lain dengan git clone.
+- [Fetch dan Pull](remote/fetch-pull/): Mengambil commit teman setim dengan git fetch, menggabungkannya lewat git pull, dan memilih rebase atau merge saat riwayat bercabang.
+- [Kolaborasi dan Pull Request](remote/collaboration/): Alur kerja dengan branch fitur, pull request dan review, pilihan merge di GitHub, sampai membersihkan branch yang sudah selesai.
+
+### Lanjutan
+
+- [Stash](advanced/stash/): Menyimpan perubahan setengah jadi dengan git stash, menyelesaikan urusan lain, lalu mengembalikannya lewat pop atau apply.
+- [Reflog](advanced/reflog/): Menemukan lagi commit yang hilang setelah reset atau branch yang terhapus, lewat catatan perpindahan HEAD di git reflog.
+- [Bisect](advanced/bisect/): Melacak commit pertama yang memunculkan bug dengan git bisect, secara manual maupun otomatis lewat skrip pengecek.
+- [Worktree](advanced/worktree/): Membuka beberapa folder kerja dari satu repo dengan git worktree, untuk hotfix mendadak atau beberapa AI agent yang bekerja bersamaan.
+- [Tag dan Rilis](advanced/release-tags/): Menandai versi dengan lightweight dan annotated tag, mengirim tag ke server, lalu mengenal semantic versioning dan GitHub Releases.
+
 ## Cara pakai situs ini
 
 Tiap bab berisi perintah yang bisa kamu ketik di terminal, lengkap dengan output yang seharusnya muncul. Hash commit dan tanggal di komputermu pasti beda, tapi bentuk outputnya sama. Kerjakan contohnya di folder latihan, jangan di proyek sungguhan. Kalau sebuah bab dibuka dengan blok untuk menyiapkan repo latihan, jalankan blok itu dulu biar kondisi repomu sama dengan contoh.
+
+## Pertanyaan umum
+
+<details>
+<summary>Git dan GitHub itu sama?</summary>
+
+Beda. Git itu alat version control di komputermu, dan GitHub layanan yang menyimpan repositori Git di internet. Materi ini fokus ke Git, dan bagian Remote membahas cara menyambungkannya.
+
+</details>
+
+<details>
+<summary>Apa aku bisa merusak repositori saat latihan?</summary>
+
+Contohnya dijalankan di folder baru, jadi repositori sungguhanmu aman. Bab Lanjutan juga mengajarkan cara memulihkan commit yang kelihatannya hilang.
+
+</details>
+
+<details>
+<summary>Perlu terminal?</summary>
+
+Ya, semua contoh memakai perintah `git` di terminal. Editor dengan antarmuka Git tetap bisa dipakai setelah kamu paham perintah dasarnya.
+
+</details>
 
 <LinkCard title="Bab 1: Pengenalan Git" href="getting-started/introduction/" description="Masalah yang diselesaikan Git, bedanya dengan sekadar menyalin folder, dan istilah yang bakal sering kamu temui." />
