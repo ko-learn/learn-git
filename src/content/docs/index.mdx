@@ -16,7 +16,7 @@ hero:
       variant: minimal
 ---
 
-import { LinkCard, Steps } from '@astrojs/starlight/components';
+import { Icon } from '@astrojs/starlight/components';
 
 <div class="home-stats">
 	<div><strong>19</strong><span>bab pendek</span></div>
@@ -166,96 +166,51 @@ Tiap bab pendek dan berisi contoh yang bisa kamu jalankan sendiri, lengkap denga
 
 </div>
 
-<div class="home-split">
-
-<section>
-
 ## Cocok untuk siapa
 
-- Pemula yang masih menyalin folder dengan nama proyek-final-v2.
-- Developer yang memakai Git tiap hari tapi masih ragu saat ketemu conflict atau rebase.
-- Kamu yang mulai bekerja bareng AI agent dan ingin memeriksa hasil kerjanya dengan benar.
-
-</section>
-
-<section>
-
-## Sebelum mulai
-
-- Bisa memakai terminal.
-- Git terpasang di komputermu. Cek dengan `git --version`.
-- Akun GitHub baru dibutuhkan di bagian Remote.
-
-</section>
-
+<div class="fit">
+<div><Icon name="open-book" /><strong>Cocok untuk</strong><ul><li>Pemula yang menyalin folder proyek-final-v2</li><li>Yang ragu saat conflict atau rebase</li><li>Yang bekerja bareng AI agent</li></ul></div>
+<div><Icon name="setting" /><strong>Perlu disiapkan</strong><ul><li>Bisa memakai terminal</li><li>Git terpasang (git --version)</li><li>Akun GitHub untuk bagian Remote</li></ul></div>
+<div><Icon name="approve-check" /><strong>Setelah selesai</strong><ul><li>Commit dan riwayat yang rapi</li><li>Branch, merge, dan rebase</li><li>Memulihkan pekerjaan yang hilang</li></ul></div>
 </div>
-
-<div class="home-path">
 
 ## Jalur belajar
 
-Kalau bingung mau mulai dari mana, ikuti urutan ini. Setiap langkah cuma beberapa bab, jadi bisa dicicil.
+<ol class="path">
+<li><strong>Mulai</strong><span><a href="getting-started/installation-configuration/">Instalasi dan Konfigurasi</a><a href="getting-started/first-repo/">Repo Pertama</a></span></li>
+<li><strong>Dasar</strong><span><a href="basics/staging-commit/">Staging dan Commit</a><a href="basics/history/">Riwayat</a></span></li>
+<li><strong>Branch</strong><span><a href="branch/branch-basics/">Branch Dasar</a><a href="branch/merge/">Merge</a><a href="branch/conflicts/">Konflik</a></span></li>
+<li><strong>Remote</strong><span><a href="remote/remote-basics/">Remote Dasar</a><a href="remote/fetch-pull/">Fetch dan Pull</a></span></li>
+<li><strong>Lanjutan</strong><span><a href="advanced/reflog/">Reflog</a><a href="advanced/stash/">Stash</a><a href="advanced/bisect/">Bisect</a></span></li>
+</ol>
 
-<Steps>
+## Cara belajar di sini
 
-1. Pasang Git di [Instalasi dan Konfigurasi](getting-started/installation-configuration/), lalu bikin [Repo Pertama](getting-started/first-repo/).
-2. Pahami alur kerja harian di [Staging dan Commit](basics/staging-commit/) dan [Riwayat](basics/history/).
-3. Belajar bercabang lewat [Branch Dasar](branch/branch-basics/), [Merge](branch/merge/), dan [Konflik](branch/conflicts/).
-4. Sambungkan ke server di [Remote Dasar](remote/remote-basics/) dan [Fetch dan Pull](remote/fetch-pull/).
-5. Simpan jurus penyelamat: [Reflog](advanced/reflog/), [Stash](advanced/stash/), dan [Bisect](advanced/bisect/).
-
-</Steps>
-
-</div>
-
-<div class="home-split">
-
-<section>
-
-## Setelah belajar di sini
-
-- Menyimpan dan menelusuri riwayat proyek dengan commit yang rapi.
-- Bekerja di branch terpisah, lalu menggabungkannya dengan merge atau rebase.
-- Menyelesaikan konflik dan membatalkan kesalahan tanpa kehilangan pekerjaan.
-- Berkolaborasi lewat remote, fetch, pull, dan push.
-
-</section>
-
-<section>
-
-## Cara pakai situs ini
-
-Tiap bab berisi perintah yang bisa kamu ketik di terminal, lengkap dengan output yang seharusnya muncul. Hash commit dan tanggal di komputermu pasti beda, tapi bentuk outputnya sama. Kerjakan contohnya di folder latihan, jangan di proyek sungguhan. Kalau sebuah bab dibuka dengan blok untuk menyiapkan repo latihan, jalankan blok itu dulu biar kondisi repomu sama dengan contoh.
-
-</section>
-
+<div class="how">
+<div><Icon name="document" /><strong>Bab pendek</strong><span>Rata-rata 3 menit per bab</span></div>
+<div><Icon name="laptop" /><strong>Bisa dicoba</strong><span>Contoh jalan di komputermu</span></div>
+<div><Icon name="approve-check" /><strong>Output dicek</strong><span>Cocokkan hasil baris demi baris</span></div>
+<div><Icon name="star" /><strong>Progres tersimpan</strong><span>Centang bab di browsermu</span></div>
 </div>
 
 ## Pertanyaan umum
 
-<div class="home-faq">
-
+<div class="faq">
 <details>
 <summary>Git dan GitHub itu sama?</summary>
-
-Beda. Git itu alat version control di komputermu, dan GitHub layanan yang menyimpan repositori Git di internet. Materi ini fokus ke Git, dan bagian Remote membahas cara menyambungkannya.
-
+<p>Beda. Git alat di komputermu, GitHub layanan penyimpan repositori.</p>
 </details>
-
 <details>
-<summary>Apa aku bisa merusak repositori saat latihan?</summary>
-
-Contohnya dijalankan di folder baru, jadi repositori sungguhanmu aman. Bab Lanjutan juga mengajarkan cara memulihkan commit yang kelihatannya hilang.
-
+<summary>Bisa merusak repositori?</summary>
+<p>Contoh jalan di folder baru, jadi repositori aslimu aman.</p>
 </details>
-
 <details>
 <summary>Perlu terminal?</summary>
-
-Ya, semua contoh memakai perintah `git` di terminal. Editor dengan antarmuka Git tetap bisa dipakai setelah kamu paham perintah dasarnya.
-
+<p>Ya, semua contoh memakai perintah git.</p>
 </details>
-
 </div>
 
-<LinkCard title="Bab 1: Pengenalan Git" href="getting-started/introduction/" description="Masalah yang diselesaikan Git, bedanya dengan sekadar menyalin folder, dan istilah yang bakal sering kamu temui." />
+<div class="cta">
+<div><strong>Mulai dari bab 1</strong><span>Pengenalan Git</span></div>
+<a href="getting-started/introduction/">Buka bab</a>
+</div>
