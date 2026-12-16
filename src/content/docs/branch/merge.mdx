@@ -24,10 +24,6 @@ git add . && git commit -q -m "Start the coffee shop project"
 
 </details>
 
-![Dua branch digabung dengan merge](../../../assets/diagrams/git-merge.svg)
-
-Gambar: [Bunyk](https://commons.wikimedia.org/wiki/File:Git_branches_merge.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-
 ## Fast-forward
 
 Buat branch `add-cake`, isi dengan satu commit, lalu gabungkan ke `main`:
@@ -61,6 +57,12 @@ git log --oneline --graph --all
 ```
 
 ## Merge commit
+
+Saat kedua branch sama-sama maju, Git membuat satu commit baru yang punya dua induk, seperti pada gambar berikut.
+
+![Dua branch digabung dengan merge](../../../assets/diagrams/git-merge.svg)
+
+Gambar: [Bunyk](https://commons.wikimedia.org/wiki/File:Git_branches_merge.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Ceritanya berbeda kalau `main` juga maju. Tulis jam buka di branch `opening-hours`, lalu tambahkan menu baru langsung di `main`:
 

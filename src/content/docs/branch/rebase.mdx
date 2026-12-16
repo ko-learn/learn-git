@@ -32,11 +32,6 @@ git commit -q -am "Document opening hours in the README"
 
 </details>
 
-
-![Branch dipindahkan dengan rebase](../../../assets/diagrams/git-rebase.svg)
-
-Gambar: [Bunyk](https://commons.wikimedia.org/wiki/File:Git_branches_rebase.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-
 ## Riwayat yang bercabang
 
 Lihat dulu kondisi awalnya:
@@ -56,6 +51,12 @@ git log --oneline --graph --all
 `promo-feature` berangkat dari commit pertama, lalu `main` maju dengan commit jam buka.
 
 ## git rebase main
+
+Rebase menyalin commit branch fitur lalu menaruhnya di ujung `main`, seperti pada gambar berikut.
+
+![Branch dipindahkan dengan rebase](../../../assets/diagrams/git-rebase.svg)
+
+Gambar: [Bunyk](https://commons.wikimedia.org/wiki/File:Git_branches_rebase.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Pindah ke branch fitur, lalu rebase ke `main`:
 

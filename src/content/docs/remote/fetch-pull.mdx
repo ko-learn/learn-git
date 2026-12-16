@@ -30,11 +30,6 @@ git -C ~/budi/coffee-shop config user.email budi@example.com
 
 </details>
 
-
-![Operasi Git antara remote dan lokal](../../../assets/diagrams/fetch-pull.svg)
-
-Gambar: [Daniel Kinzler](https://commons.wikimedia.org/wiki/File:Git_operations.svg), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
-
 ## Budi mengirim commit
 
 Di folder Budi, tambahkan satu menu lalu push:
@@ -108,6 +103,12 @@ index 8dfe230..447495f 100644
 ```
 
 ## pull: fetch lalu gabung
+
+Gambar berikut memperlihatkan arah perpindahan data untuk `fetch` dan `pull` antara remote dan repository lokal.
+
+![Operasi Git antara remote dan lokal](../../../assets/diagrams/fetch-pull.svg)
+
+Gambar: [Daniel Kinzler](https://commons.wikimedia.org/wiki/File:Git_operations.svg), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
 `git pull` menjalankan fetch, lalu menggabungkan upstream ke branch yang sedang aktif:
 
