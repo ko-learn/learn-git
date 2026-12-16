@@ -1,16 +1,16 @@
 ---
-title: Tag dan Rilis
-description: Menandai versi dengan lightweight dan annotated tag, mengirim tag ke server, lalu mengenal semantic versioning dan GitHub Releases.
+title: "Tags and Releases"
+description: "Mark versions with lightweight and annotated tags, push tags to the server, then get to know semantic versioning and GitHub Releases."
 sidebar:
   order: 5
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Website kedai sudah dipakai pelanggan, dan Rani ingin bisa menunjuk persis commit mana yang sedang tayang tanpa menggali `git log`. Caranya, beri nama tetap ke commit itu lewat tag.
+The cafe's website is now used by customers, and Rani wants to point at exactly which commit is live without digging through `git log`. The way to do it is to give that commit a fixed name with a tag.
 
 <details>
-<summary>Siapkan repo latihan</summary>
+<summary>Set up the practice repo</summary>
 
 ```bash
 git init -q --bare ~/server/coffee-shop.git
@@ -29,9 +29,9 @@ git push -q -u origin main
 
 </details>
 
-## Lightweight dan annotated
+## Lightweight and annotated
 
-Rilis pertama website ada di commit `Add toast`, satu sebelum `HEAD`. Rilis kedua, menu musim hujan, ada di commit terbaru:
+The first release of the website is at the commit `Add toast`, one before `HEAD`. The second release, the rainy season menu, is at the newest commit:
 
 ```bash
 git tag v1.0.0 HEAD~1
@@ -44,9 +44,9 @@ v1.0.0
 v1.1.0
 ```
 
-`v1.0.0` termasuk lightweight tag, cuma nama yang menunjuk ke commit. `v1.1.0` dibuat dengan `-a`, jadi annotated tag: objek tersendiri yang menyimpan pembuat, tanggal, dan pesan. Untuk rilis, pakai annotated tag. Kalau tag-nya sudah banyak, `git tag -l "v1.*"` menyaring daftar dengan pola.
+`v1.0.0` is a lightweight tag, just a name pointing at a commit. `v1.1.0` was made with `-a`, so it is an annotated tag: a separate object that stores the author, date, and a message. For releases, use annotated tags. When there are many tags, `git tag -l "v1.*"` filters the list by a pattern.
 
-## Melihat isi tag
+## Looking inside a tag
 
 ```bash
 git show v1.1.0
@@ -75,11 +75,11 @@ index ed87335..d93d808 100644
 +Ginger drink 12000
 ```
 
-Bagian atas sampai pesan `Rainy season menu` cuma dimiliki annotated tag. `git show v1.0.0` langsung menampilkan commit-nya tanpa bagian itu.
+The top part up to the message `Rainy season menu` belongs only to the annotated tag. `git show v1.0.0` shows the commit right away without that part.
 
 ## git describe
 
-Setelah rilis, pekerjaan jalan terus. `git describe` menamai posisi sekarang berdasarkan tag terdekat:
+After a release, work goes on. `git describe` names the current position based on the nearest tag:
 
 ```bash
 echo "Iced milk coffee 20000" >> menu.txt
@@ -91,11 +91,11 @@ git describe
 v1.1.0-1-ga0192b0
 ```
 
-Artinya satu commit setelah `v1.1.0`, tepatnya commit `a0192b0` (huruf `g` di depannya penanda Git). Nama seperti ini praktis untuk menandai build percobaan. Secara default, `describe` cuma melihat annotated tag, dan lightweight tag baru ikut dipakai kalau kamu menambahkan `--tags`.
+It means one commit after `v1.1.0`, specifically the commit `a0192b0` (the letter `g` in front of it is a Git marker). A name like this is handy for labeling trial builds. By default, `describe` only looks at annotated tags, and lightweight tags are only used if you add `--tags`.
 
-## Mengirim tag ke server
+## Pushing tags to the server
 
-`git push` biasa nggak membawa tag. Kirim tag rilis dengan menyebut namanya:
+A plain `git push` doesn't carry tags. Push a release tag by naming it:
 
 ```bash
 git push
@@ -103,35 +103,35 @@ git push origin v1.1.0
 ```
 
 ```text
-To /home/kamu/server/coffee-shop.git
+To /home/you/server/coffee-shop.git
    1c918a7..a0192b0  main -> main
-To /home/kamu/server/coffee-shop.git
+To /home/you/server/coffee-shop.git
  * [new tag]         v1.1.0 -> v1.1.0
 ```
 
-Push pertama cuma memindahkan `main`, dan `v1.1.0` baru sampai di server lewat push kedua. `git push origin --tags` mengirim semua tag sekaligus, termasuk lightweight tag yang mungkin cuma kamu pakai sendiri.
+The first push only moves `main`, and `v1.1.0` only reaches the server with the second push. `git push origin --tags` pushes every tag at once, including lightweight tags you may have been using just for yourself.
 
 <Aside type="caution">
-Jangan pindahkan tag yang sudah di-push ke commit lain. Clone yang sudah mengambil tag itu nggak ikut berubah, jadi `v1.1.0` di laptop Budi bisa berbeda dengan punyamu. Kalau rilisnya ternyata salah, buat versi baru seperti `v1.1.1`.
+Don't move a tag that has been pushed to a different commit. Clones that already fetched the tag don't change along with it, so `v1.1.0` on Budi's laptop can differ from yours. If the release turns out to be wrong, make a new version like `v1.1.1`.
 </Aside>
 
-## Nomor versi dan GitHub Releases
+## Version numbers and GitHub Releases
 
-Pola `v1.1.0` mengikuti semantic versioning, MAJOR.MINOR.PATCH. Angka terakhir naik untuk perbaikan kecil, angka tengah untuk fitur baru yang nggak merusak yang lama, dan angka pertama untuk perubahan yang memaksa pemakai lama menyesuaikan diri. Perbaikan salah ketik harga, misalnya, cukup jadi `v1.1.1`.
+The pattern `v1.1.0` follows semantic versioning, MAJOR.MINOR.PATCH. The last number goes up for small fixes, the middle number for new features that don't break old ones, and the first number for changes that force existing users to adjust. A fix for a price typo, for example, is just `v1.1.1`.
 
-Di GitHub, tag bisa dijadikan Release: halaman berisi catatan rilis dan file yang bisa diunduh. Buat lewat menu Releases di halaman repo, atau lewat GitHub CLI:
+On GitHub, a tag can be turned into a Release: a page with release notes and files to download. Create one from the Releases menu on the repo page, or with the GitHub CLI:
 
 ```bash title="GitHub CLI"
 gh release create v1.1.0 --notes "Add ginger drink for the rainy season menu"
 ```
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Kalau agent menyiapkan rilis, cek commit yang ditunjuk tag-nya dengan `git rev-list -n 1 v1.1.0`, lalu cocokkan dengan commit yang memang mau dirilis di `git log --oneline -n 3 main`. Bandingkan changelog yang ditulisnya dengan `git log --oneline v1.0.0..v1.1.0`: setiap poin harus punya commit, dan commit penting nggak boleh terlewat. Tag yang salah dan belum di-push masih bisa dihapus dengan `git tag -d v1.1.0`.
+<Aside type="tip" title="If an AI agent does the work">
+If an agent prepares a release, check the commit its tag points at with `git rev-list -n 1 v1.1.0`, then match it against the commit you actually want to release in `git log --oneline -n 3 main`. Compare the changelog it wrote with `git log --oneline v1.0.0..v1.1.0`: every point must have a commit, and no important commit may be missing. A wrong tag that hasn't been pushed can still be deleted with `git tag -d v1.1.0`.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Lightweight tag cuma nama untuk sebuah commit, sementara annotated tag (`git tag -a`) juga menyimpan pembuat, tanggal, dan pesan. Untuk rilis, pakai annotated.
-- `git tag -l` mendaftar tag, `git show <tag>` menampilkan isinya, dan `git describe` menamai posisi sekarang relatif terhadap tag terdekat.
-- Tag nggak ikut `git push` biasa. Kirim dengan `git push origin <tag>` atau `--tags`, dan jangan pindahkan tag yang sudah dipublikasikan.
-- Nomor versi mengikuti pola MAJOR.MINOR.PATCH, dan GitHub Releases membangun halaman rilis di atas tag.
+- A lightweight tag is just a name for a commit, while an annotated tag (`git tag -a`) also stores the author, date, and a message. For releases, use annotated tags.
+- `git tag -l` lists tags, `git show <tag>` shows what is inside, and `git describe` names the current position relative to the nearest tag.
+- Tags don't go with a plain `git push`. Push them with `git push origin <tag>` or `--tags`, and don't move a tag that has been published.
+- Version numbers follow the MAJOR.MINOR.PATCH pattern, and GitHub Releases builds a release page on top of a tag.

@@ -1,16 +1,16 @@
 ---
-title: Cherry-pick
-description: Menyalin satu commit tertentu dari cabang lain tanpa menggabungkan seluruh cabang, lengkap dengan kapan ini berguna dan jebakan duplikasi saat cabang digabung belakangan.
+title: "Cherry-pick"
+description: "Copy one specific commit from another branch without merging the whole branch, including when this is useful and the duplication trap when the branches are merged later."
 sidebar:
   order: 5
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Rani memperbaiki salah ketik di cabang fitur, dan perbaikan itu dibutuhkan juga di `main` sekarang. Menggabungkan seluruh cabang fitur belum layak karena fiturnya belum selesai. `git cherry-pick` menyalin satu commit itu saja.
+Rani fixed a typo on the feature branch, and that fix is needed on `main` now as well. Merging the whole feature branch isn't an option because the feature isn't finished. `git cherry-pick` copies just that one commit.
 
 <details>
-<summary>Siapkan repo latihan</summary>
+<summary>Set up the practice repo</summary>
 
 ```bash
 mkdir coffee-shop && cd coffee-shop
@@ -28,11 +28,11 @@ git switch -q main
 
 </details>
 
-## Menyalin satu commit
+## Copying one commit
 
-Cabang `rainy-menu` punya dua commit. Perbaikan salah ketik ada di commit pertamanya. Cari hash-nya, lalu salin ke `main`.
+The branch `rainy-menu` has two commits. The typo fix is in its first commit. Find its hash, then copy it to `main`.
 
-![Alur cherry-pick](../../../assets/diagrams/pick-flow.svg)
+![The cherry-pick flow](../../../assets/diagrams/pick-flow.svg)
 
 ```bash
 git log rainy-menu --oneline
@@ -44,7 +44,7 @@ e5a3787 Fix typo in milk coffee
 eac4e4f (HEAD -> main) Add initial menu
 ```
 
-Commit "Fix typo" ialah yang lebih lama, di baris kedua. Salin dengan `cherry-pick` memakai hash-nya. Karena hash berbeda di setiap repo, kita ambil lewat `rainy-menu~1`, yang berarti satu commit sebelum ujung cabang.
+The commit "Fix typo" is the older one, on the second line. Copy it with `cherry-pick` using its hash. Because the hash is different in every repo, we get it through `rainy-menu~1`, which means one commit before the tip of the branch.
 
 ```bash
 git cherry-pick rainy-menu~1
@@ -62,31 +62,31 @@ Iced tea 5000
 eac4e4f Add initial menu
 ```
 
-Menu di `main` sekarang punya ejaan yang benar, tapi minuman jahe belum ada, karena commit kedua nggak ikut. Riwayat `main` mendapat commit baru dengan pesan yang sama.
+The menu on `main` now has the right spelling, but the ginger drink isn't there, because the second commit didn't come along. The history of `main` gets a new commit with the same message.
 
-## Hash yang berbeda
+## A different hash
 
-Commit hasil cherry-pick bukan commit yang sama, melainkan salinan dengan hash baru, karena induknya berbeda. Isi perubahannya sama, tapi Git melihatnya sebagai dua commit terpisah.
+The commit that comes out of a cherry-pick isn't the same commit, but a copy with a new hash, because its parent is different. The contents of the change are the same, but Git sees them as two separate commits.
 
-## Jebakan saat digabung nanti
+## The trap when merging later
 
-Kalau suatu hari `rainy-menu` digabung ke `main`, perubahan yang sama sudah ada di `main` lewat cherry-pick. Biasanya Git menanganinya tanpa masalah karena isi perubahannya identik. Tapi kalau perbaikan itu juga diubah lagi di salah satu sisi, bisa muncul konflik yang membingungkan. Karena itu cherry-pick sebaiknya dipakai hemat, untuk perbaikan yang memang harus terpisah.
+If `rainy-menu` is merged into `main` one day, the same change is already on `main` through the cherry-pick. Usually Git handles it without trouble because the contents of the change are identical. But if that fix was also changed again on one side, a confusing conflict can appear. That is why cherry-pick should be used sparingly, for fixes that really have to be kept separate.
 
-## Kapan berguna
+## When it's useful
 
-Pemakaian yang wajar: membawa perbaikan bug mendesak ke cabang rilis tanpa membawa fitur setengah jadi, atau menyelamatkan satu commit dari cabang yang akan dibuang. Kalau kamu menyalin banyak commit berturut-turut, pertimbangkan merge atau rebase, yang menjaga hubungan riwayat lebih jelas.
+Reasonable uses: bringing an urgent bug fix to a release branch without bringing along a half-finished feature, or rescuing one commit from a branch that is going to be thrown away. If you find yourself copying many commits in a row, consider a merge or a rebase, which keep the relationship in the history clearer.
 
-## Kalau terjadi konflik
+## When there is a conflict
 
-Cherry-pick bisa konflik seperti merge. Selesaikan seperti biasa, lalu `git cherry-pick --continue`, atau batalkan dengan `git cherry-pick --abort`.
+A cherry-pick can conflict just like a merge. Resolve it as usual, then run `git cherry-pick --continue`, or cancel with `git cherry-pick --abort`.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Kalau agent menyarankan cherry-pick untuk banyak commit, tanyakan kenapa bukan merge atau rebase. Setelah cherry-pick, jalankan `git log --oneline` dan `git diff` untuk memastikan hanya commit yang dimaksud yang masuk.
+<Aside type="tip" title="If an AI agent does the work">
+If an agent suggests a cherry-pick for many commits, ask why it isn't a merge or a rebase. After a cherry-pick, run `git log --oneline` and `git diff` to make sure only the intended commit came in.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- `git cherry-pick` menyalin satu commit ke cabang saat ini.
-- Hasilnya commit baru dengan hash berbeda tapi isi perubahan yang sama.
-- Cocok untuk membawa perbaikan mendesak tanpa fitur yang belum selesai.
-- Pakai hemat, karena menyalin banyak commit bisa mempersulit riwayat dan merge berikutnya.
+- `git cherry-pick` copies one commit onto the current branch.
+- The result is a new commit with a different hash but the same contents of change.
+- It fits for bringing an urgent fix over without an unfinished feature.
+- Use it sparingly, because copying many commits can complicate the history and later merges.

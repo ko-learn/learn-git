@@ -1,18 +1,18 @@
 ---
-title: .gitignore
-description: Menjauhkan dependency, hasil build, log, dan file rahasia dari repo dengan .gitignore, mengecek pola yang berlaku, dan berhenti melacak file yang terlanjur di-commit.
+title: ".gitignore"
+description: "Keep dependencies, build output, logs, and secret files out of the repo with .gitignore, check which patterns apply, and stop tracking files that were already committed."
 sidebar:
   order: 3
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Website kedai Rani sekarang punya form pesanan berbasis Node.js. Begitu proyeknya jalan, folder repo mulai dipenuhi file yang nggak boleh masuk commit: dependency, hasil build, log, dan file berisi kunci API.
+Rani's cafe website now has an order form built on Node.js. Once the project is running, the repo folder starts filling up with files that must not go into commits: dependencies, build output, logs, and a file holding an API key.
 
-Jalankan blok berikut dari folder yang belum berisi `coffee-shop`. Commit awalnya sengaja ikut memuat `debug.log`:
+Run the block below from a folder that doesn't contain `coffee-shop` yet. The first commit deliberately includes `debug.log`:
 
 <details>
-<summary>Siapkan repo latihan</summary>
+<summary>Set up the practice repo</summary>
 
 ```bash
 mkdir coffee-shop && cd coffee-shop
@@ -25,9 +25,9 @@ git add . && git commit -q -m "Start the coffee shop project"
 
 </details>
 
-## File yang nggak perlu ikut
+## Files that shouldn't come along
 
-Buat beberapa file tiruan biar kondisinya mirip proyek sungguhan:
+Create a few fake files so the situation looks like a real project:
 
 ```bash
 mkdir -p node_modules/express build docs/build src/tmp
@@ -57,11 +57,11 @@ Untracked files:
 nothing added to commit but untracked files present (use "git add" to track)
 ```
 
-Folder `node_modules/` bisa dibuat ulang dengan `npm install`, `build/` dihasilkan ulang setiap build, dan log terus berubah. Semuanya cuma bikin riwayat bengkak. File `.env` lebih gawat lagi, karena isinya rahasia.
+The `node_modules/` folder can be rebuilt with `npm install`, `build/` is regenerated on every build, and logs keep changing. All they do is bloat the history. A `.env` file is even worse, because it holds secrets.
 
-## Menulis .gitignore
+## Writing .gitignore
 
-Buat file `.gitignore` di folder paling atas repo:
+Create a `.gitignore` file in the top folder of the repo:
 
 ```txt title=".gitignore"
 # dependencies and build output
@@ -95,11 +95,11 @@ Untracked files:
 nothing added to commit but untracked files present (use "git add" to track)
 ```
 
-Daftarnya langsung menyusut. Pola `*.log` cocok dengan file berakhiran `.log` di folder mana pun, dan `!important.log` membuat pengecualian buat satu file. Garis miring di akhir `node_modules/` berarti pola itu cuma berlaku buat folder. Garis miring di depan `/build` mengikatnya ke folder paling atas, makanya `docs/` masih muncul: `docs/build` nggak ikut diabaikan. Pola `**/tmp` cocok dengan folder `tmp` di kedalaman berapa pun.
+The list shrinks right away. The pattern `*.log` matches files ending in `.log` in any folder, and `!important.log` makes an exception for one file. The slash at the end of `node_modules/` means the pattern only applies to folders. The slash at the front of `/build` ties it to the top folder, which is why `docs/` still shows up: `docs/build` isn't ignored. The pattern `**/tmp` matches a `tmp` folder at any depth.
 
-## Mengecek pola yang berlaku
+## Checking which patterns apply
 
-`git status --ignored` ikut menampilkan file yang diabaikan. Di format pendek, tandanya `!!`:
+`git status --ignored` also shows ignored files. In the short format, the marker is `!!`:
 
 ```bash
 git status --short --ignored
@@ -117,7 +117,7 @@ git status --short --ignored
 !! src/tmp/
 ```
 
-Kalau ada file yang diabaikan padahal nggak seharusnya, tanya Git aturan mana yang cocok:
+If a file is ignored when it shouldn't be, ask Git which rule matched:
 
 ```bash
 git check-ignore -v server.log src/tmp/cache.txt important.log
@@ -129,11 +129,11 @@ git check-ignore -v server.log src/tmp/cache.txt important.log
 .gitignore:7:!important.log     important.log
 ```
 
-Tiap baris berisi file aturannya, nomor baris, pola, dan path yang dicek. Baris terakhir menunjukkan `important.log` cocok dengan pola pengecualian, jadi file itu tetap dilacak.
+Each line holds the rule file, the line number, the pattern, and the path that was checked. The last line shows that `important.log` matches the exception pattern, so that file is still tracked.
 
-## File yang terlanjur dilacak
+## Files that are already tracked
 
-`.gitignore` cuma berlaku buat file yang belum dilacak. `debug.log` udah masuk commit awal, jadi perubahannya tetap muncul walaupun cocok dengan `*.log`:
+`.gitignore` only applies to files that aren't tracked yet. `debug.log` is already in the first commit, so its changes still show up even though it matches `*.log`:
 
 ```bash
 echo "order 2 failed to print" >> debug.log
@@ -148,7 +148,7 @@ git status --short
 ?? src/
 ```
 
-`git rm --cached` mengeluarkan file dari repo tanpa menghapusnya dari folder. Commit hasilnya bersama `.gitignore`:
+`git rm --cached` takes a file out of the repo without deleting it from the folder. Commit the result together with `.gitignore`:
 
 ```bash
 git rm --cached debug.log
@@ -166,11 +166,11 @@ rm 'debug.log'
 debug.log
 ```
 
-Commit itu mencatat `delete mode` buat `debug.log`, tapi file-nya masih ada di folder dan mulai sekarang diabaikan.
+That commit records a `delete mode` for `debug.log`, but the file is still in the folder and is ignored from now on.
 
-## Pola milik sendiri
+## Your own patterns
 
-File kayak `.DS_Store` dari macOS atau `Thumbs.db` dari Windows muncul di semua proyek, dan nggak ada hubungannya dengan proyek itu. Simpan polanya di satu file global:
+Files like `.DS_Store` from macOS or `Thumbs.db` from Windows show up in every project and have nothing to do with the project. Keep their patterns in one global file:
 
 ```txt title="~/.gitignore_global"
 .DS_Store
@@ -184,21 +184,21 @@ git check-ignore -v .DS_Store
 ```
 
 ```text
-/home/kamu/.gitignore_global:1:.DS_Store        .DS_Store
+/home/you/.gitignore_global:1:.DS_Store .DS_Store
 ```
 
-<Aside type="danger" title="Rahasia yang terlanjur di-commit">
-Menambahkan `.env` ke `.gitignore` atau menghapusnya di commit berikutnya nggak menghapus isinya dari commit lama. Siapa pun yang punya salinan repo masih bisa membacanya lewat `git log -p`. Anggap key itu bocor: cabut di dashboard penyedianya, lalu buat key baru.
+<Aside type="danger" title="Secrets that were already committed">
+Adding `.env` to `.gitignore` or deleting it in a later commit doesn't remove its contents from old commits. Anyone with a copy of the repo can still read it through `git log -p`. Treat that key as leaked: revoke it in the provider's dashboard, then create a new one.
 </Aside>
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Agent sering menjalankan `git add .` atau `git add -A`. Sebelum itu, cek `git status --short` dan cari `.env`, `node_modules/`, `dist/`, atau file besar hasil build. Setelah staging, `git diff --staged --stat` memperlihatkan semua file yang bakal ikut, dan `git restore --staged <file>` mengeluarkan yang salah masuk.
+<Aside type="tip" title="If an AI agent does the work">
+Agents often run `git add .` or `git add -A`. Before that, check `git status --short` and look for `.env`, `node_modules/`, `dist/`, or large build files. After staging, `git diff --staged --stat` shows every file that will go in, and `git restore --staged <file>` takes out the ones that got in by mistake.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- `.gitignore` menjauhkan dependency, hasil build, log, dan file rahasia dari daftar untracked.
-- `*.log` cocok di folder mana pun, `!` membuat pengecualian, `/` di depan mengikat pola ke folder paling atas, dan `**/` cocok di kedalaman berapa pun.
-- `git status --ignored` dan `git check-ignore -v` membantu melacak aturan mana yang berlaku.
-- File yang udah dilacak perlu `git rm --cached` dulu. Rahasia yang terlanjur di-commit harus diganti, bukan cuma dihapus.
-- Pola pribadi kayak `.DS_Store` cukup ditulis sekali di file global lewat `core.excludesFile`.
+- `.gitignore` keeps dependencies, build output, logs, and secret files out of the untracked list.
+- `*.log` matches in any folder, `!` makes an exception, a leading `/` ties a pattern to the top folder, and `**/` matches at any depth.
+- `git status --ignored` and `git check-ignore -v` help track down which rule applies.
+- A file that is already tracked needs `git rm --cached` first. A secret that was already committed must be replaced, not just deleted.
+- Personal patterns like `.DS_Store` only need to be written once in a global file through `core.excludesFile`.

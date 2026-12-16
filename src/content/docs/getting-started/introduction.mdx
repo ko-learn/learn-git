@@ -1,57 +1,57 @@
 ---
-title: Pengenalan Git
-description: Masalah yang diselesaikan Git, cara Git menyimpan riwayat proyek, bedanya dengan GitHub, dan istilah yang bakal sering kamu temui.
+title: "Introduction to Git"
+description: "The problem Git solves, how Git stores a project's history, how it differs from GitHub, and the terms you will meet often."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Kalau kamu pernah menyimpan `laporan-final.docx`, lalu `laporan-final-revisi.docx`, lalu `laporan-final-revisi2.docx`, kamu udah pernah mengelola versi secara manual. Cara ini masih jalan buat satu file, tapi cepat berantakan kalau yang berubah satu folder proyek yang dikerjakan beberapa orang.
+If you have ever saved `report-final.docx`, then `report-final-revised.docx`, then `report-final-revised2.docx`, you have already managed versions by hand. That still works for one file, but it quickly turns into a mess when what changes is a whole project folder that several people work on.
 
-## Masalah folder salinan
+## The problem of copied folders
 
-Rani sedang membuat website sederhana buat kedai kopinya. Sebelum mengubah daftar harga, dia menyalin seluruh folder jadi `coffee-shop-backup`. Seminggu kemudian muncul `coffee-shop-backup-2` dan `coffee-shop-try-theme`, dan Rani udah lupa apa beda ketiganya. Waktu Budi ikut membantu, mereka bertukar file lewat chat, dan pekerjaan salah satunya beberapa kali tertimpa.
+Rani is building a simple website for her coffee shop. Before changing the price list, she copies the whole folder to `coffee-shop-backup`. A week later `coffee-shop-backup-2` and `coffee-shop-try-theme` show up, and Rani has already forgotten how the three differ. When Budi joins in to help, they swap files over chat, and one person's work gets overwritten several times.
 
-Version control menggantikan kebiasaan itu. Tiap perubahan tercatat bersama nama pembuatnya, waktunya, dan pesan singkat soal alasannya, jadi pertanyaan "sejak kapan harga roti bakar jadi 16000?" bisa dijawab dalam hitungan detik. Ide baru bisa dicoba di jalur terpisah dan dibuang kalau gagal, tanpa menyentuh versi yang sedang dipakai. Perubahan Rani dan Budi digabungkan oleh Git, dan kalau keduanya mengubah baris yang sama, Git berhenti dan meminta mereka memilih.
+Version control replaces that habit. Every change is recorded with its author, its time, and a short message about why, so a question like "since when has the toast been 16000?" can be answered in seconds. A new idea can be tried on a separate line and thrown away if it fails, without touching the version in use. Git combines the changes of Rani and Budi, and if both change the same line, Git stops and asks them to choose.
 
-## Cara Git menyimpan riwayat
+## How Git stores history
 
-Setiap kali kamu membuat commit, Git memotret isi semua file yang dilacaknya saat itu. Riwayat proyekmu jadi deretan **snapshot**, dan kamu bisa kembali ke snapshot mana pun. File yang isinya nggak berubah juga nggak disimpan dua kali, karena commit baru cukup menunjuk ke isi lama yang sama.
+Every time you make a commit, Git takes a photo of the contents of all the files it tracks at that moment. The history of your project becomes a series of **snapshots**, and you can go back to any of them. A file whose contents didn't change isn't stored twice either, because a new commit just points at the same old contents.
 
-Git juga termasuk sistem terdistribusi. Pada sistem yang lebih tua kayak Subversion, riwayat tinggal di satu server pusat, dan membuat commit atau melihat log harus lewat server itu. Di Git, setiap salinan repo membawa seluruh riwayatnya. Kamu tetap bisa bekerja di kereta tanpa sinyal, dan kalau server rusak, salinan di laptop siapa pun bisa dipakai buat memulihkannya.
+Git is also a distributed system. In older systems like Subversion, the history lives on one central server, and making a commit or viewing the log has to go through that server. In Git, every copy of the repo carries its whole history. You can still work on a train with no signal, and if the server breaks, the copy on anyone's laptop can be used to restore it.
 
-## Git, GitHub, dan GitLab
+## Git, GitHub, and GitLab
 
-Dua nama ini sering tertukar. Git berjalan di komputermu: dia yang membuat commit, menyimpan riwayat di folder `.git`, dan menggabungkan branch. GitHub, GitLab, dan Bitbucket menyimpan salinan repo di server mereka, lalu menambahkan fitur kayak pull request, issue tracker, dan CI. Git tetap bisa dipakai tanpa akun di layanan mana pun, dan hampir semua bab di situs ini cukup dikerjakan di komputermu.
+These names are often mixed up. Git runs on your computer: it makes commits, keeps the history in the `.git` folder, and merges branches. GitHub, GitLab, and Bitbucket keep a copy of a repo on their servers, then add features like pull requests, issue trackers, and CI. Git can still be used without an account on any service, and almost every chapter on this site can be done on your own computer.
 
-## Istilah yang bakal sering muncul
+## Terms you will meet often
 
-- Repository, atau repo, yaitu folder proyek yang riwayatnya dilacak Git.
-- Commit berisi satu snapshot plus pesan, nama pembuat, dan waktu. ID-nya berupa hash yang biasanya cukup ditulis tujuh karakter pertamanya, misalnya `9e8ec92`.
-- Branch memberi nama pada satu jalur kerja, misalnya `main` atau `menu-feature`. Commit baru selalu masuk ke branch yang sedang aktif.
-- Remote menunjuk ke salinan repo di tempat lain, biasanya GitHub atau server kantor, tempat kamu mengirim dan mengambil commit.
+- A repository, or repo, is a project folder whose history is tracked by Git.
+- A commit holds one snapshot plus a message, an author name, and a time. Its ID is a hash that is usually written with just its first seven characters, for example `9e8ec92`.
+- A branch gives a name to one line of work, for example `main` or `menu-feature`. New commits always go onto the active branch.
+- A remote points at a copy of the repo somewhere else, usually GitHub or an office server, where you send and fetch commits.
 
-## Cek apakah Git udah terpasang
+## Check whether Git is installed
 
-Bisa jadi Git udah ada di komputermu. Coba ketik perintah ini di terminal:
+Git may already be on your computer. Try typing this command in a terminal:
 
 ```bash
 git --version
 ```
 
-Hasilnya kira-kira seperti di bawah, dengan nomor versi yang hampir pasti beda. Git for Windows menambahkan akhiran seperti `.windows.1`, dan Git bawaan macOS menambahkan keterangan `(Apple Git-...)`. Kalau yang keluar malah `command not found`, [bab berikutnya](../installation-configuration/) membahas cara memasangnya.
+The result looks roughly like the one below, with a version number that almost certainly differs. Git for Windows adds a suffix like `.windows.1`, and the Git that comes with macOS adds a note `(Apple Git-...)`. If what comes out is `command not found` instead, [the next chapter](../installation-configuration/) covers how to install it.
 
 ```text
 git version 2.45.1
 ```
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-AI coding agent bisa mengubah belasan file sekaligus, dan Git yang membuat semua perubahan itu tetap bisa kamu periksa. Sebelum menyerahkan tugas, commit atau stash pekerjaanmu sampai `git status` menampilkan `nothing to commit, working tree clean`. Setelah agent selesai, `git diff` menunjukkan setiap baris yang diubahnya, dan file yang baru dibuatnya muncul di `git status` sebagai untracked.
+<Aside type="tip" title="If an AI agent does the work">
+An AI coding agent can change a dozen files at once, and Git is what keeps all those changes checkable. Before handing over a task, commit or stash your work until `git status` shows `nothing to commit, working tree clean`. After the agent is done, `git diff` shows every line it changed, and files it just created show up in `git status` as untracked.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Git mencatat riwayat sebagai deretan snapshot. Tiap commit menyimpan pembuat, waktu, pesan, dan ID berupa hash.
-- Setiap clone membawa seluruh riwayat, jadi commit dan membaca log tetap bisa dilakukan tanpa internet.
-- Git berjalan di komputermu. GitHub dan GitLab menyimpan salinan repo di server dan menambahkan fitur kayak pull request.
+- Git records history as a series of snapshots. Every commit stores its author, time, message, and an ID in the form of a hash.
+- Every clone carries the whole history, so committing and reading the log can be done without internet.
+- Git runs on your computer. GitHub and GitLab keep a copy of the repo on a server and add features like pull requests.

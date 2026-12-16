@@ -1,18 +1,18 @@
 ---
-title: Fetch dan Pull
-description: Mengambil commit teman setim dengan git fetch, menggabungkannya lewat git pull, dan memilih rebase atau merge saat riwayat bercabang.
+title: "Fetch and Pull"
+description: "Fetch a teammate's commits with git fetch, combine them with git pull, and choose rebase or merge when the history forks."
 sidebar:
   order: 2
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Budi baru saja push commit ke server. Commit itu nggak bakal muncul sendiri di laptop Rani, karena Git cuma berkomunikasi dengan server saat kamu memintanya.
+Budi just pushed a commit to the server. That commit won't show up on Rani's laptop by itself, because Git only talks to the server when you ask it to.
 
 <details>
-<summary>Siapkan repo latihan</summary>
+<summary>Set up the practice repo</summary>
 
-Blok ini membuat server latihan, repo Rani yang sudah di-push, dan clone milik Budi di `~/budi/coffee-shop`. Opsi `-C` menjalankan `git config` di folder Budi, jadi commit dari sana tercatat atas nama Budi.
+This block creates a practice server, Rani's repo that has been pushed, and Budi's clone at `~/budi/coffee-shop`. The `-C` option runs `git config` in Budi's folder, so commits from there are recorded under Budi's name.
 
 ```bash
 git init -q --bare ~/server/coffee-shop.git
@@ -30,9 +30,9 @@ git -C ~/budi/coffee-shop config user.email budi@example.com
 
 </details>
 
-## Budi mengirim commit
+## Budi sends a commit
 
-Di folder Budi, tambahkan satu menu lalu push:
+In Budi's folder, add one menu item then push:
 
 ```bash
 cd ~/budi/coffee-shop
@@ -44,15 +44,15 @@ git push
 ```text
 [main b8fc278] Add toast
  1 file changed, 1 insertion(+)
-To /home/kamu/server/coffee-shop.git
+To /home/you/server/coffee-shop.git
    c248ec0..b8fc278  main -> main
 ```
 
-Baris terakhir menunjukkan `main` di server bergeser dari `c248ec0` ke commit Budi, `b8fc278`.
+The last line shows `main` on the server moving from `c248ec0` to Budi's commit, `b8fc278`.
 
-## Status yang ketinggalan
+## A stale status
 
-Sekarang kembali ke folder Rani dan cek statusnya:
+Now go back to Rani's folder and check the status:
 
 ```bash
 cd ~/coffee-shop
@@ -66,7 +66,7 @@ Your branch is up to date with 'origin/main'.
 nothing to commit, working tree clean
 ```
 
-Masih up to date, padahal server sudah maju satu commit. `git status` cuma membandingkan `main` dengan `origin/main`, dan catatan itu terakhir diperbarui saat Rani push. `git fetch` mengambil commit baru dari server lalu memperbarui `origin/main`, tanpa menyentuh branch maupun file Rani:
+It still says up to date, even though the server has moved one commit ahead. `git status` only compares `main` with `origin/main`, and that record was last updated when Rani pushed. `git fetch` takes the new commits from the server and updates `origin/main`, without touching Rani's branch or files:
 
 ```bash
 git fetch
@@ -74,7 +74,7 @@ git status
 ```
 
 ```text
-From /home/kamu/server/coffee-shop
+From /home/you/server/coffee-shop
    c248ec0..b8fc278  main       -> origin/main
 On branch main
 Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.
@@ -83,7 +83,7 @@ Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.
 nothing to commit, working tree clean
 ```
 
-Sebelum menggabungkan, intip dulu apa yang datang. `main..origin/main` berarti commit yang ada di `origin/main` tapi belum ada di `main`:
+Before combining, take a peek at what came in. `main..origin/main` means the commits that are on `origin/main` but not yet on `main`:
 
 ```bash
 git log --oneline main..origin/main
@@ -102,15 +102,15 @@ index 8dfe230..447495f 100644
 +Toast 15000
 ```
 
-## pull: fetch lalu gabung
+## pull: fetch then merge
 
-Gambar berikut memperlihatkan arah perpindahan data untuk `fetch` dan `pull` antara remote dan repository lokal.
+The picture below shows the direction data moves for `fetch` and `pull` between the remote and the local repository.
 
-![Operasi Git antara remote dan lokal](../../../assets/diagrams/fetch-pull.svg)
+![Git operations between remote and local](../../../assets/diagrams/fetch-pull.svg)
 
-Gambar: [Daniel Kinzler](https://commons.wikimedia.org/wiki/File:Git_operations.svg), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+Image: [Daniel Kinzler](https://commons.wikimedia.org/wiki/File:Git_operations.svg), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
-`git pull` menjalankan fetch, lalu menggabungkan upstream ke branch yang sedang aktif:
+`git pull` runs a fetch, then merges the upstream into the active branch:
 
 ```bash
 git pull
@@ -123,11 +123,11 @@ Fast-forward
  1 file changed, 1 insertion(+)
 ```
 
-Fetch-nya kali ini nggak menemukan commit baru, jadi baris `From` nggak muncul. Karena `main` milik Rani belum punya commit sendiri, Git cukup menggeser `main` maju ke commit Budi tanpa membuat commit baru, persis fast-forward di bab [Merge](../../branch/merge/).
+The fetch found no new commits this time, so the `From` line doesn't show up. Because Rani's `main` has no commits of its own, Git only moves `main` forward to Budi's commit without making a new commit, exactly the fast-forward from the chapter [Merge](../../branch/merge/).
 
-## Saat riwayat bercabang
+## When the history forks
 
-Kali ini Rani dan Budi sama-sama commit sebelum saling mengambil perubahan. Budi menambah `opening-hours.txt` dan push, sementara Rani menambah menu di laptopnya, lalu pull:
+This time Rani and Budi both commit before fetching each other's changes. Budi adds `opening-hours.txt` and pushes, while Rani adds a menu item on her laptop, then pulls:
 
 ```bash
 cd ~/budi/coffee-shop
@@ -142,7 +142,7 @@ git pull
 ```
 
 ```text
-From /home/kamu/server/coffee-shop
+From /home/you/server/coffee-shop
    b8fc278..873b284  main       -> origin/main
 hint: You have divergent branches and need to specify how to reconcile them.
 hint: You can do so by running one of the following commands sometime before
@@ -159,11 +159,11 @@ hint: invocation.
 fatal: Need to specify how to reconcile divergent branches.
 ```
 
-Fetch-nya tetap jalan, terlihat dari baris `From`, tapi penggabungannya dibatalkan. `main` Rani punya satu commit yang belum ada di server, dan server punya satu commit yang belum dimiliki Rani. Ada dua cara menyatukannya, dan Git minta kamu yang memilih.
+The fetch still runs, as the `From` line shows, but the combining is cancelled. Rani's `main` has one commit the server doesn't have, and the server has one commit Rani doesn't have. There are two ways to put them together, and Git wants you to choose.
 
-## Rebase atau merge
+## Rebase or merge
 
-`git pull --rebase` menaruh commit Rani di atas commit Budi:
+`git pull --rebase` puts Rani's commit on top of Budi's commit:
 
 ```bash
 git pull --rebase
@@ -173,7 +173,7 @@ git pull --rebase
 Successfully rebased and updated refs/heads/main.
 ```
 
-Baris `Rebasing (1/1)` sempat muncul sekilas sebelum tertimpa pesan itu. Fetch-nya juga diam, karena commit Budi sudah terambil di percobaan sebelumnya. Riwayatnya sekarang lurus:
+The line `Rebasing (1/1)` flashes by for a moment before it gets overwritten by that message. The fetch is quiet too, because Budi's commit was already fetched in the earlier attempt. The history is straight now:
 
 ```bash
 git log --oneline --graph
@@ -186,21 +186,21 @@ git log --oneline --graph
 * c248ec0 Add initial menu
 ```
 
-Commit `Add boiled coffee` sekarang punya hash baru karena ditulis ulang di atas commit Budi. `git pull --no-rebase` memilih jalan lain: kedua riwayat dibiarkan apa adanya, lalu disatukan dengan merge commit.
+The commit `Add boiled coffee` now has a new hash because it was rewritten on top of Budi's commit. `git pull --no-rebase` chooses the other road: both histories are left as they are, then joined with a merge commit.
 
-Biar nggak ditanya terus, simpan pilihanmu untuk semua repo: `git config --global pull.rebase true` untuk selalu rebase, atau `false` untuk selalu merge. Pilihan ketiga, `git config --global pull.ff only`, membuat pull cuma jalan kalau bisa fast-forward. Riwayat yang bercabang dihentikan dengan pesan `Not possible to fast-forward, aborting.`, lalu kamu yang memutuskan langkah berikutnya.
+So you aren't asked every time, save your choice for all repos: `git config --global pull.rebase true` to always rebase, or `false` to always merge. A third choice, `git config --global pull.ff only`, makes a pull run only if it can fast-forward. A forked history is stopped with the message `Not possible to fast-forward, aborting.`, then you decide the next step.
 
 <Aside type="caution">
-Rebase menulis ulang commit. `git pull --rebase` cuma menyentuh commit lokal yang belum ada di upstream, jadi aman untuk kasus ini, tapi jangan rebase commit yang sudah dipakai orang lain. Aturannya dibahas di bab [Rebase](../../branch/rebase/).
+Rebase rewrites commits. `git pull --rebase` only touches local commits that aren't upstream yet, so it is safe for this case, but don't rebase commits other people already use. The rule is covered in the chapter [Rebase](../../branch/rebase/).
 </Aside>
 
 <Aside>
-Dengan `--no-rebase`, Git membuka editor untuk pesan merge commit. Pesan bawaannya, `Merge branch 'main' of ...`, boleh langsung disimpan.
+With `--no-rebase`, Git opens an editor for the merge commit message. The default message, `Merge branch 'main' of ...`, can be saved as it is.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- `git fetch` memperbarui `origin/main` tanpa mengubah branch atau file-mu, jadi aman dijalankan kapan saja.
-- Pesan up to date dari `git status` cuma sebaru fetch terakhir. Cek isi yang datang dengan `git log main..origin/main` sebelum menggabungkan.
-- `git pull` sama dengan fetch lalu gabung. Kalau `main` belum punya commit sendiri, hasilnya fast-forward.
-- Saat riwayat bercabang, pull tanpa setelan berhenti dan minta kamu memilih `--rebase` atau `--no-rebase`. Setelan `pull.rebase` atau `pull.ff only` menyimpan pilihan itu.
+- `git fetch` updates `origin/main` without changing your branch or files, so it is safe to run any time.
+- The up to date message from `git status` is only as fresh as the last fetch. Check what came in with `git log main..origin/main` before combining.
+- `git pull` is a fetch followed by a merge. If `main` has no commits of its own, the result is a fast-forward.
+- When the history forks, a pull with no setting stops and asks you to choose `--rebase` or `--no-rebase`. The settings `pull.rebase` or `pull.ff only` keep that choice.

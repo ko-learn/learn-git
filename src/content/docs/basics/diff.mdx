@@ -1,16 +1,16 @@
 ---
-title: Membaca Diff
-description: Melihat perubahan baris per baris dengan git diff, membedakan perubahan yang belum di-stage dan yang sudah, dan membaca hunk supaya kamu tahu persis apa yang akan masuk ke commit.
+title: "Reading Diffs"
+description: "See changes line by line with git diff, tell unstaged changes from staged ones, and read hunks so you know exactly what will go into the commit."
 sidebar:
   order: 5
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Sebelum commit, kebiasaan terbaik ialah melihat apa yang sebenarnya berubah. Banyak commit yang memuat perubahan tak sengaja karena pemiliknya nggak pernah melihat diff. `git diff` menjawabnya.
+Before committing, the best habit is to look at what has actually changed. Many commits carry accidental changes because their author never looked at the diff. `git diff` answers that.
 
 <details>
-<summary>Siapkan repo latihan</summary>
+<summary>Set up the practice repo</summary>
 
 ```bash
 mkdir coffee-shop && cd coffee-shop
@@ -22,9 +22,9 @@ git commit -q -m "Add initial menu"
 
 </details>
 
-## Diff yang belum di-stage
+## Unstaged diffs
 
-Rani menaikkan harga teh dan menambah satu menu. Tanpa argumen, `git diff` menunjukkan perbedaan antara working tree dan area staging.
+Rani raised the price of tea and added one menu item. With no arguments, `git diff` shows the difference between the working tree and the staging area.
 
 ```bash
 printf 'Milk coffee 18000\nIced tea 6000\nBlack coffee 12000\nGinger drink 12000\n' > menu.txt
@@ -44,11 +44,11 @@ index 2c7f871..e4e0fb4 100644
 +Ginger drink 12000
 ```
 
-Baris yang diawali `-` dihapus, dan yang diawali `+` ditambahkan. Harga teh yang berubah muncul sebagai satu baris dihapus dan satu baris ditambah, karena Git menganggap perubahan isi baris sebagai ganti baris. Bagian `@@ -1,3 +1,4 @@` menunjukkan posisi: tiga baris dari baris 1 di versi lama, jadi empat baris dari baris 1 di versi baru.
+Lines that start with `-` were removed, and lines that start with `+` were added. The changed tea price shows up as one line removed and one line added, because Git treats a change inside a line as a line replacement. The part `@@ -1,3 +1,4 @@` shows the position: three lines starting at line 1 in the old version, which become four lines starting at line 1 in the new version.
 
-## Diff yang sudah di-stage
+## Staged diffs
 
-Setelah `git add`, perubahan pindah ke area staging dan `git diff` biasa menjadi kosong. Untuk melihat apa yang akan masuk ke commit, tambahkan `--staged`.
+After `git add`, the changes move to the staging area and a plain `git diff` becomes empty. To see what will go into the commit, add `--staged`.
 
 ```bash
 git add menu.txt
@@ -71,11 +71,11 @@ index 2c7f871..e4e0fb4 100644
 +Ginger drink 12000
 ```
 
-Perintah pertama nggak mencetak apa-apa, lalu `--staged` menampilkan perubahan yang sama. Kebiasaan yang bagus: jalankan `git diff --staged` sebelum setiap commit, untuk memastikan hanya hal yang kamu maksud yang ikut.
+The first command prints nothing, then `--staged` shows the same changes. A good habit: run `git diff --staged` before every commit, to make sure only what you meant goes in.
 
-## Ringkasan perubahan
+## A summary of changes
 
-Untuk gambaran cepat tanpa isi, pakai `--stat` atau `--name-only`.
+For a quick picture without the contents, use `--stat` or `--name-only`.
 
 ```bash
 git diff --staged --stat
@@ -86,11 +86,11 @@ git diff --staged --stat
  1 file changed, 2 insertions(+), 1 deletion(-)
 ```
 
-Hasilnya satu baris per berkas beserta jumlah baris yang berubah. Itu cara cepat memeriksa bahwa nggak ada berkas yang nggak seharusnya ikut.
+The result is one line per file with the number of lines changed. It's a fast way to check that no file came along that shouldn't have.
 
-## Membandingkan dua commit
+## Comparing two commits
 
-Kamu juga bisa membandingkan dua titik di riwayat. Setelah commit, bandingkan commit sebelumnya dengan yang terbaru.
+You can also compare two points in history. After a commit, compare the previous commit with the newest one.
 
 ```bash
 git commit -q -m "Raise tea price, add ginger drink"
@@ -102,15 +102,15 @@ git diff HEAD~1 HEAD --stat
  1 file changed, 2 insertions(+), 1 deletion(-)
 ```
 
-`HEAD~1` berarti satu commit sebelum `HEAD`. Pola ini berguna untuk melihat apa saja yang berubah antar-rilis atau antar-cabang.
+`HEAD~1` means one commit before `HEAD`. This pattern is useful to see what changed between releases or between branches.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Sebelum menerima commit dari agent, jalankan `git diff --staged --stat` dan baca diff-nya. Cari berkas yang nggak berhubungan, perubahan spasi besar-besaran, dan berkas rahasia yang ikut ter-stage.
+<Aside type="tip" title="If an AI agent does the work">
+Before accepting a commit from an agent, run `git diff --staged --stat` and read the diff. Look for unrelated files, large whitespace changes, and secret files that got staged.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- `git diff` menunjukkan perubahan yang belum di-stage, dan `git diff --staged` yang akan masuk commit.
-- Baris `-` dihapus, baris `+` ditambah, dan `@@` menunjukkan posisi perubahan.
-- `--stat` memberi ringkasan per berkas untuk pemeriksaan cepat.
-- `git diff HEAD~1 HEAD` membandingkan dua commit.
+- `git diff` shows unstaged changes, and `git diff --staged` shows what will go into the commit.
+- A `-` line is removed, a `+` line is added, and `@@` shows where the change is.
+- `--stat` gives a per-file summary for a quick check.
+- `git diff HEAD~1 HEAD` compares two commits.

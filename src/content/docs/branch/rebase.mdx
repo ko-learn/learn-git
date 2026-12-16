@@ -1,18 +1,18 @@
 ---
-title: Rebase
-description: Memindahkan commit branch fitur ke atas main terbaru dengan git rebase, menyelesaikan konflik di tengah rebase, aturan emasnya, dan sekilas rebase interaktif.
+title: "Rebase"
+description: "Move the commits of a feature branch on top of the latest main with git rebase, resolve conflicts in the middle of a rebase, the golden rule, and a glimpse of interactive rebase."
 sidebar:
   order: 4
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Merge menyatukan dua branch dengan merge commit, dan riwayatnya bercabang. Rebase mengambil jalan lain: commit di branch fitur ditempel ulang di atas `main` terbaru, seolah fitur itu baru dimulai setelah commit terakhir di `main`.
+Merge joins two branches with a merge commit, and the history forks. Rebase takes another road: the commits on the feature branch are pasted again on top of the latest `main`, as if the feature had only been started after the last commit on `main`.
 
-Blok berikut membuat repo dengan branch `promo-feature` yang tertinggal satu commit dari `main`. Jalankan dari folder yang belum berisi `coffee-shop`:
+The block below creates a repo with a branch `promo-feature` that is one commit behind `main`. Run it from a folder that doesn't contain `coffee-shop` yet:
 
 <details>
-<summary>Siapkan repo latihan</summary>
+<summary>Set up the practice repo</summary>
 
 ```bash
 mkdir coffee-shop && cd coffee-shop
@@ -32,9 +32,9 @@ git commit -q -am "Document opening hours in the README"
 
 </details>
 
-## Riwayat yang bercabang
+## A history that forks
 
-Lihat dulu kondisi awalnya:
+First look at the starting state:
 
 ```bash
 git log --oneline --graph --all
@@ -48,17 +48,17 @@ git log --oneline --graph --all
 * 45457dd Start the coffee shop project
 ```
 
-`promo-feature` berangkat dari commit pertama, lalu `main` maju dengan commit jam buka.
+`promo-feature` started from the first commit, then `main` moved on with the opening hours commit.
 
 ## git rebase main
 
-Rebase menyalin commit branch fitur lalu menaruhnya di ujung `main`, seperti pada gambar berikut.
+Rebase copies the commits of the feature branch and puts them at the tip of `main`, as in the picture below.
 
-![Branch dipindahkan dengan rebase](../../../assets/diagrams/git-rebase.svg)
+![A branch moved with rebase](../../../assets/diagrams/git-rebase.svg)
 
-Gambar: [Bunyk](https://commons.wikimedia.org/wiki/File:Git_branches_rebase.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Image: [Bunyk](https://commons.wikimedia.org/wiki/File:Git_branches_rebase.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-Pindah ke branch fitur, lalu rebase ke `main`:
+Switch to the feature branch, then rebase onto `main`:
 
 ```bash
 git switch promo-feature
@@ -70,7 +70,7 @@ Switched to branch 'promo-feature'
 Successfully rebased and updated refs/heads/promo-feature.
 ```
 
-Git menempelkan ulang kedua commit satu per satu. Baris `Rebasing (1/2)` dan `Rebasing (2/2)` sempat muncul sekilas di terminal, lalu tertimpa pesan `Successfully rebased`. Sekarang lihat grafiknya:
+Git pastes the two commits again one by one. The lines `Rebasing (1/2)` and `Rebasing (2/2)` flash by in the terminal for a moment, then get overwritten by the message `Successfully rebased`. Now look at the graph:
 
 ```bash
 git log --oneline --graph --all
@@ -83,7 +83,7 @@ git log --oneline --graph --all
 * 45457dd Start the coffee shop project
 ```
 
-Riwayatnya sekarang lurus. Hash kedua commit promo juga berubah (`0ccf31c` jadi `5e64017`, `f4dd8bf` jadi `d24cdff`), karena commit lama nggak dipindahkan, tapi dibuat ulang dengan induk yang baru. Menggabungkannya ke `main` cukup lewat fast-forward:
+The history is straight now. The hashes of both promo commits also changed (`0ccf31c` became `5e64017`, `f4dd8bf` became `d24cdff`), because the old commits weren't moved, but made again with a new parent. Merging it into `main` is just a fast-forward:
 
 ```bash
 git switch main
@@ -99,9 +99,9 @@ Fast-forward
  create mode 100644 promo.txt
 ```
 
-## Konflik di tengah rebase
+## A conflict in the middle of a rebase
 
-Rebase bisa berhenti karena konflik, sama seperti merge. Siapkan dua commit yang mengubah harga roti bakar, satu di branch baru dan satu di `main`:
+A rebase can stop on a conflict, just like a merge. Set up two commits that change the price of the toast, one on a new branch and one on `main`:
 
 ```bash
 git switch -c toast-discount
@@ -119,7 +119,7 @@ Switched to branch 'main'
 Switched to branch 'toast-discount'
 ```
 
-Kali ini rebase-nya berhenti di tengah jalan:
+This time the rebase stops halfway:
 
 ```bash
 git rebase main
@@ -151,7 +151,7 @@ Toast 14000
 >>>>>>> ca9043b (Discount on toast)
 ```
 
-Saat rebase, `HEAD` berisi versi `main`, karena commit-mu sedang ditempel di atasnya. Versi dari commit yang sedang diterapkan ada di bawah `=======`. Pilih isinya:
+During a rebase, `HEAD` holds the version from `main`, because your commit is being pasted on top of it. The version from the commit being applied is under `=======`. Choose the content:
 
 ```txt title="menu.txt"
 Milk coffee 18000
@@ -159,7 +159,7 @@ Iced tea 8000
 Toast 14000
 ```
 
-Tandai konfliknya selesai dengan `git add`, lalu lanjutkan. `git rebase --continue` membuka editor berisi pesan commit tadi. Simpan dan tutup editornya, dan rebase pun selesai:
+Mark the conflict as settled with `git add`, then continue. `git rebase --continue` opens an editor with the commit message from earlier. Save and close the editor, and the rebase is done:
 
 ```bash
 git add menu.txt
@@ -172,17 +172,17 @@ git rebase --continue
 Successfully rebased and updated refs/heads/toast-discount.
 ```
 
-Kalau di tengah jalan kamu berubah pikiran, `git rebase --abort` mengembalikan branch ke kondisi sebelum rebase dimulai.
+If you change your mind halfway, `git rebase --abort` puts the branch back as it was before the rebase started.
 
-## Aturan emas
+## The golden rule
 
-Jangan me-rebase commit yang udah dimiliki orang lain. Rebase membuat commit baru dengan hash baru, sementara salinan repo milik Budi masih memegang commit yang lama. Kalau branch yang udah di-push di-rebase, push berikutnya ditolak kecuali dipaksa, dan Budi bakal menerima commit ganda atau konflik yang membingungkan saat menarik perubahan.
+Don't rebase commits that other people already have. Rebase makes new commits with new hashes, while Budi's copy of the repo still holds the old commits. If a branch that has been pushed gets rebased, the next push is refused unless it is forced, and Budi will get duplicate commits or confusing conflicts when he pulls.
 
-Rebase aman buat commit yang masih ada di komputermu sendiri. Itulah yang dilakukan `git pull --rebase`, yang dibahas di bab [Fetch dan Pull](../../remote/fetch-pull/): commit lokal yang belum di-push ditempel ulang di atas commit terbaru dari server.
+Rebase is safe for commits that are still only on your own computer. That is what `git pull --rebase` does, covered in the chapter [Fetch and Pull](../../remote/fetch-pull/): local commits that haven't been pushed are pasted again on top of the latest commits from the server.
 
-## Rebase interaktif
+## Interactive rebase
 
-`git rebase -i` membuka daftar commit di editor sebelum rebase dimulai. Misalnya, `git rebase -i HEAD~2` di branch `promo-feature` tadi bakal menampilkan:
+`git rebase -i` opens the list of commits in an editor before the rebase begins. For example, `git rebase -i HEAD~2` on the `promo-feature` branch from earlier would show:
 
 ```text title="Editor"
 pick 5e64017 Add morning promo
@@ -191,15 +191,15 @@ pick d24cdff Add afternoon promo
 # Rebase 15b62a7..d24cdff onto 15b62a7 (2 commands)
 ```
 
-Di bawahnya masih ada daftar perintah dalam komentar. Setiap baris commit diawali perintah. Ganti `pick` jadi `squash` buat menggabungkan commit ke commit di atasnya, `reword` buat mengubah pesannya, atau `drop` buat membuangnya. Urutan baris juga boleh ditukar. Rebase interaktif cocok buat merapikan commit sebelum dibagikan, dan aturan emasnya tetap berlaku.
+Below it there is still a list of commands in comments. Each commit line starts with a command. Change `pick` to `squash` to merge a commit into the one above it, `reword` to change its message, or `drop` to throw it away. The order of the lines may be swapped too. Interactive rebase is good for tidying commits before they are shared, and the golden rule still applies.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Kalau agent me-rebase branch yang udah ada di server, bandingkan `git log --oneline promo-feature..origin/promo-feature` dengan `git log --oneline origin/promo-feature..promo-feature`. Kalau perintah pertama menampilkan commit, riwayat lokal udah menyimpang dari server. Jangan izinkan agent menjalankan `git push --force` ke branch bersama. Di branch milikmu sendiri, pakai `git push --force-with-lease`, yang batal kalau ada orang lain yang push ke branch itu sejak terakhir kamu fetch.
+<Aside type="tip" title="If an AI agent does the work">
+If an agent rebases a branch that is already on the server, compare `git log --oneline promo-feature..origin/promo-feature` with `git log --oneline origin/promo-feature..promo-feature`. If the first command shows commits, the local history has drifted away from the server. Don't let the agent run `git push --force` to a shared branch. On a branch that is only yours, use `git push --force-with-lease`, which is cancelled if someone else pushed to that branch since you last fetched.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- `git rebase main` membuat ulang commit branch aktif di atas `main` dengan hash baru, jadi riwayatnya lurus dan merge berikutnya cukup fast-forward.
-- Saat konflik, selesaikan file-nya, `git add`, lalu `git rebase --continue`, atau batalkan dengan `git rebase --abort`.
-- Jangan me-rebase commit yang udah di-push ke branch bersama. `git pull --rebase` aman karena cuma memindahkan commit lokal.
-- `git rebase -i` bisa menggabungkan, mengganti pesan, membuang, atau mengurutkan ulang commit.
+- `git rebase main` remakes the commits of the active branch on top of `main` with new hashes, so the history is straight and the next merge is just a fast-forward.
+- On a conflict, resolve the file, `git add`, then `git rebase --continue`, or cancel with `git rebase --abort`.
+- Don't rebase commits that have been pushed to a shared branch. `git pull --rebase` is safe because it only moves local commits.
+- `git rebase -i` can squash, reword, drop, or reorder commits.

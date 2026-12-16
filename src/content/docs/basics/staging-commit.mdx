@@ -1,18 +1,18 @@
 ---
-title: Staging dan Commit
-description: Memilih perubahan yang masuk ke commit lewat staging area, membandingkan git diff dengan git diff --staged, dan menulis pesan commit yang enak dibaca.
+title: "Staging and Committing"
+description: "Choose which changes go into a commit through the staging area, compare git diff with git diff --staged, and write commit messages that are easy to read."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Pagi ini Rani menaikkan harga kopi susu dan sekalian menambahkan jam buka di README. Dua perubahan itu nggak berhubungan, jadi lebih rapi kalau masing-masing jadi commit sendiri.
+This morning Rani raised the price of the milk coffee and also added opening hours to the README. Those two changes aren't related, so it's tidier for each to be its own commit.
 
-Bab ini memakai repo `coffee-shop` dengan satu commit. Jalankan blok berikut dari folder yang belum berisi `coffee-shop`:
+This chapter uses the `coffee-shop` repo with one commit. Run the block below from a folder that doesn't contain `coffee-shop` yet:
 
 <details>
-<summary>Siapkan repo latihan</summary>
+<summary>Set up the practice repo</summary>
 
 ```bash
 mkdir coffee-shop && cd coffee-shop
@@ -24,15 +24,15 @@ git add . && git commit -q -m "Start the coffee shop project"
 
 </details>
 
-## Tiga tempat sebuah perubahan
+## The three places of a change
 
-Sebuah perubahan melewati tiga tempat: working tree, staging area, lalu repository. Gambar berikut memperlihatkan perpindahannya.
+A change passes through three places: the working tree, the staging area, then the repository. The picture below shows how it moves.
 
-![Alur file dari working directory sampai repository](../../../assets/diagrams/three-areas.svg)
+![How files move from the working directory to the repository](../../../assets/diagrams/three-areas.svg)
 
-Gambar: [Daniel Kinzler](https://commons.wikimedia.org/wiki/File:Git_operations.svg), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+Image: [Daniel Kinzler](https://commons.wikimedia.org/wiki/File:Git_operations.svg), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
-Ubah harga di `menu.txt`, lalu tambahkan satu baris ke README:
+Change the price in `menu.txt`, then add one line to the README:
 
 ```txt title="menu.txt"
 Milk coffee 20000
@@ -55,11 +55,11 @@ Changes not staged for commit:
 no changes added to commit (use "git add" and/or "git commit -a")
 ```
 
-Kedua perubahan itu baru ada di working tree, yaitu folder yang kamu edit sehari-hari. Sebelum jadi commit, perubahan harus lewat staging area (disebut juga index), tempat kamu menyusun isi commit berikutnya. Commit yang udah jadi tersimpan di repository, alias folder `.git`.
+Both changes only exist in the working tree for now, the folder you edit every day. Before becoming a commit, a change has to go through the staging area (also called the index), where you put together the contents of the next commit. A finished commit is stored in the repository, also known as the `.git` folder.
 
-## Memilih yang masuk commit
+## Choosing what goes into the commit
 
-`git add` memindahkan perubahan sebuah file ke staging area. Ambil `menu.txt` aja:
+`git add` moves the changes of a file to the staging area. Take only `menu.txt`:
 
 ```bash
 git add menu.txt
@@ -78,13 +78,13 @@ Changes not staged for commit:
         modified:   README.md
 ```
 
-Sekarang `git status` punya dua bagian. `menu.txt` ada di `Changes to be committed`, sementara README masih menunggu di `Changes not staged for commit`.
+Now `git status` has two sections. `menu.txt` is under `Changes to be committed`, while the README is still waiting under `Changes not staged for commit`.
 
-Kadang dua perubahan yang mau dipisah justru ada di file yang sama. Buat kasus itu ada `git add -p`, yang menampilkan perubahan sepotong demi sepotong lalu bertanya kira-kira `Stage this hunk [y,n,q,a,d,s,e,p,?]?`. Jawab `y` buat memasukkan potongan itu, `n` buat melewatinya, atau `s` buat memecahnya jadi potongan yang lebih kecil.
+Sometimes the two changes you want to separate are in the same file. For that case there is `git add -p`, which shows the changes piece by piece and asks something like `Stage this hunk [y,n,q,a,d,s,e,p,?]?`. Answer `y` to include that piece, `n` to skip it, or `s` to split it into smaller pieces.
 
-## git diff dan git diff --staged
+## git diff and git diff --staged
 
-Sebelum commit, cek dulu isinya. Tanpa opsi, `git diff` membandingkan working tree dengan staging area, jadi yang muncul cuma perubahan yang belum di-add:
+Before committing, check the contents. With no options, `git diff` compares the working tree with the staging area, so only changes that haven't been added show up:
 
 ```bash
 git diff
@@ -100,7 +100,7 @@ index ac19fd0..b76bbda 100644
 +Open every day 07.00-21.00
 ```
 
-Opsi `--staged` membandingkan staging area dengan commit terakhir. Inilah isi commit yang bakal kamu buat:
+The `--staged` option compares the staging area with the last commit. This is the content of the commit you are about to make:
 
 ```bash
 git diff --staged
@@ -117,11 +117,11 @@ index 8e6b03b..6f47a7c 100644
  Iced tea 8000
 ```
 
-Baris berawalan `-` dihapus, dan baris berawalan `+` ditambahkan. Mengganti satu angka pun tercatat sebagai satu baris dihapus dan satu baris baru, karena diff membandingkan baris utuh.
+Lines starting with `-` are removed, and lines starting with `+` are added. Even changing one number is recorded as one line removed and one new line, because the diff compares whole lines.
 
-## Pesan commit yang enak dibaca
+## Commit messages that are easy to read
 
-Baris pertama pesan commit jadi judul yang muncul di `git log --oneline`, jadi buat pendek, sekitar 50 karakter, dan tulis sebagai perintah: "Raise milk coffee price", bukan "Milk coffee price was raised". Kalau alasannya perlu dijelaskan, tulis di paragraf kedua. Opsi `-m` kedua menjadi paragraf itu:
+The first line of a commit message becomes the title shown in `git log --oneline`, so keep it short, around 50 characters, and write it as a command: "Raise milk coffee price", not "Milk coffee price was raised". If the reason needs explaining, write it in a second paragraph. A second `-m` option becomes that paragraph:
 
 ```bash
 git commit -m "Raise milk coffee price" -m "Milk prices from the supplier rise from January."
@@ -140,11 +140,11 @@ Date:   Mon Jan 5 09:09:00 2026 +0700
     Milk prices from the supplier rise from January.
 ```
 
-Bahasa Indonesia atau Inggris terserah kesepakatan tim. Yang penting konsisten, biar riwayatnya enak dibaca dari atas ke bawah.
+Whether to write in Indonesian or English is up to your team's agreement. What matters is being consistent, so the history reads well from top to bottom.
 
-## git commit -a dan file baru
+## git commit -a and new files
 
-Opsi `-a` memasukkan semua file yang udah dilacak ke commit tanpa `git add` terpisah. Opsi ini sering bikin kaget, karena file yang belum pernah di-add tetap ditinggal:
+The `-a` option puts every tracked file into the commit without a separate `git add`. This option often surprises people, because files that were never added are still left behind:
 
 ```bash
 echo "Toast 15000" > food.txt
@@ -158,16 +158,16 @@ git status --short
 ?? food.txt
 ```
 
-README ikut masuk, tapi `food.txt` tetap berstatus untracked, ditandai `??` di format pendek `git status --short`. File baru selalu butuh `git add` dulu.
+The README goes in, but `food.txt` is still untracked, marked `??` in the short format of `git status --short`. A new file always needs a `git add` first.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Minta agent berhenti setelah `git add`, lalu baca sendiri hasil `git diff --staged`. `git diff --staged --stat` memperlihatkan daftar file yang ikut. Kalau ada file yang nggak ada hubungannya dengan tugas itu, keluarkan dengan `git restore --staged <file>`. Minta juga commit kecil yang masing-masing berisi satu perubahan, biar gampang dibatalkan kalau ternyata ada yang salah.
+<Aside type="tip" title="If an AI agent does the work">
+Ask the agent to stop after `git add`, then read the result of `git diff --staged` yourself. `git diff --staged --stat` shows the list of files that came along. If a file has nothing to do with the task, take it out with `git restore --staged <file>`. Ask for small commits too, each holding one change, so they are easy to undo if something turns out to be wrong.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Perubahan berjalan dari working tree ke staging area lewat `git add`, lalu ke repository lewat `git commit`.
-- `git add <file>` memilih file yang masuk commit, dan `git add -p` memilih per potongan perubahan.
-- `git diff` menampilkan perubahan yang belum di-stage, sementara `git diff --staged` menampilkan isi commit berikutnya.
-- Judul commit pendek dan berbentuk perintah. Alasan perubahan ditulis di paragraf kedua.
-- `git commit -a` cuma mengambil file yang udah dilacak, jadi file baru tetap perlu `git add`.
+- Changes move from the working tree to the staging area with `git add`, then to the repository with `git commit`.
+- `git add <file>` chooses which files go into the commit, and `git add -p` chooses piece by piece.
+- `git diff` shows unstaged changes, while `git diff --staged` shows the contents of the next commit.
+- Keep the commit title short and written as a command. Write the reason for the change in a second paragraph.
+- `git commit -a` only takes files that are already tracked, so new files still need `git add`.

@@ -1,16 +1,16 @@
 ---
-title: Bisect
-description: Melacak commit pertama yang memunculkan bug dengan git bisect, secara manual maupun otomatis lewat skrip pengecek.
+title: "Bisect"
+description: "Track down the first commit that introduced a bug with git bisect, by hand or automatically with a check script."
 sidebar:
   order: 3
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Harga kopi susu di `prices.txt` tiba-tiba tertulis 1900, dan nggak ada yang ingat kapan angkanya berubah. Riwayatnya sudah delapan commit, terlalu banyak untuk dibuka satu per satu.
+The price of the milk coffee in `prices.txt` suddenly reads 1900, and nobody remembers when the number changed. The history is already eight commits long, too many to open one by one.
 
 <details>
-<summary>Siapkan repo latihan</summary>
+<summary>Set up the practice repo</summary>
 
 ```bash
 mkdir coffee-shop && cd coffee-shop
@@ -36,9 +36,9 @@ git commit -qam "Add matcha latte"
 
 </details>
 
-## Skrip pengecek
+## The check script
 
-Bisect butuh cara untuk menilai sebuah commit: masih benar atau sudah rusak. Di sini cukup skrip kecil yang gagal kalau ada harga di bawah 5000. Simpan sebagai `check.sh` di folder repo, tanpa di-commit:
+Bisect needs a way to judge a commit: still good or already broken. A small script that fails when any price is under 5000 is enough here. Save it as `check.sh` in the repo folder, without committing it:
 
 ```sh title="check.sh"
 #!/bin/sh
@@ -55,11 +55,11 @@ chmod +x check.sh
 odd price: Milk coffee 1900
 ```
 
-Skrip ini keluar dengan exit code 0 kalau semua harga wajar, dan 1 kalau ada yang janggal. Karena untracked, `check.sh` tetap ada di folder walaupun bisect berpindah-pindah commit.
+The script exits with code 0 when every price looks sane, and 1 when something is off. Because it is untracked, `check.sh` stays in the folder even while bisect jumps between commits.
 
-## Memulai bisect
+## Starting a bisect
 
-Untuk memulai, Git perlu dua titik: satu commit yang pasti rusak (bad) dan satu yang pasti benar (good). Commit terbaru jelas rusak, sementara commit pertama, `HEAD~7`, masih benar:
+To start, Git needs two points: a commit that is definitely bad and one that is definitely good. The newest commit is clearly bad, while the first commit, `HEAD~7`, is still good:
 
 ```bash
 git bisect start
@@ -74,7 +74,7 @@ Bisecting: 3 revisions left to test after this (roughly 2 steps)
 [8625f3ca6d0c2449acec034981cf1b39db9a5a4c] Add pulled tea
 ```
 
-Git langsung pindah ke commit di tengah rentang, `Add pulled tea`, lalu menunggu penilaianmu. Jalankan skripnya dan laporkan hasilnya:
+Git jumps straight to the commit in the middle of the range, `Add pulled tea`, then waits for your verdict. Run the script and report the result:
 
 ```bash
 ./check.sh
@@ -86,11 +86,11 @@ Bisecting: 1 revision left to test after this (roughly 1 step)
 [25a179ccc9725cbb39fe561c27e931c698c58c58] Add croissant
 ```
 
-`check.sh` diam saja, berarti commit itu good, dan separuh rentang langsung tersingkir. Setiap jawaban membuang separuh sisa commit, jadi delapan commit beres dalam sekitar tiga langkah. Seribu commit pun cuma butuh sekitar sepuluh, karena 2 pangkat 10 sudah 1.024.
+`check.sh` prints nothing, so that commit is good, and half of the range is ruled out at once. Every answer throws away half of the commits that are left, so eight commits are done in about three steps. Even a thousand commits take only about ten, because 2 to the power of 10 is already 1,024.
 
-## Biarkan skrip yang menilai
+## Let the script judge
 
-Menjalankan skrip lalu mengetik `good` atau `bad` bisa diserahkan ke Git. `git bisect run` menjalankan perintah yang kamu berikan di setiap langkah dan membaca exit code-nya: 0 berarti good, 1 sampai 127 berarti bad, kecuali 125 yang artinya commit itu dilewati.
+Running the script and typing `good` or `bad` can be handed over to Git. `git bisect run` runs the command you give it at every step and reads its exit code: 0 means good, 1 to 127 means bad, except 125, which means skip that commit.
 
 ```bash
 git bisect run ./check.sh
@@ -115,15 +115,15 @@ Date:   Mon Jan 5 09:07:00 2026 +0700
 bisect found first bad commit
 ```
 
-Tersangkanya ketemu: commit `Update milk coffee price`. Baris `prices.txt | 2 +-` menunjukkan satu baris diganti, dan `git show` dengan hash commit itu bakal memperlihatkan 18000 yang berubah jadi 1900.
+The suspect is found: the commit `Update milk coffee price`. The line `prices.txt | 2 +-` shows that one line was replaced, and `git show` with the hash of that commit will show 18000 turning into 1900.
 
 <Aside>
-Kalau ada commit lama yang sama sekali nggak bisa dites, misalnya karena gagal build gara-gara masalah lain, buat skripnya keluar dengan kode 125. Commit itu dilewati dan nggak dianggap bad.
+If an old commit can't be tested at all, for example because the build fails for some other reason, make the script exit with code 125. That commit is skipped and not counted as bad.
 </Aside>
 
-## Kembali ke branch
+## Going back to your branch
 
-Selama bisect, `HEAD` berpindah-pindah tanpa branch (detached). Akhiri sesinya supaya kamu kembali ke branch semula:
+During a bisect, `HEAD` hops around with no branch (detached). End the session so you return to the branch you started on:
 
 ```bash
 git bisect reset
@@ -134,15 +134,15 @@ Previous HEAD position was 68481b6 Update milk coffee price
 Switched to branch 'main'
 ```
 
-Kalau langkah ini terlupa, `git status` bakal terus mengingatkan lewat baris `You are currently bisecting`.
+If you forget this step, `git status` keeps reminding you with the line `You are currently bisecting`.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Kalau bug-nya bisa dideteksi dengan satu perintah, misalnya `npm test` atau skrip seperti `check.sh`, berikan perintah itu ke agent dan minta ia menjalankan `git bisect run`. Setelah selesai, buka sendiri `git show <hash>` dari commit yang ditemukan dan nilai apakah perubahannya masuk akal sebagai penyebab. `git bisect log` memperlihatkan jawaban good atau bad di setiap langkah, dan `git status` nggak boleh lagi menampilkan `You are currently bisecting`.
+<Aside type="tip" title="If an AI agent does the work">
+If the bug can be detected with one command, for example `npm test` or a script like `check.sh`, give that command to the agent and ask it to run `git bisect run`. When it finishes, open `git show <hash>` of the commit it found yourself and judge whether that change makes sense as the cause. `git bisect log` shows the good or bad answer at every step, and `git status` must no longer show `You are currently bisecting`.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- `git bisect` mencari commit pertama yang rusak dengan membagi dua rentang di setiap langkah, jadi seribu commit cukup sekitar sepuluh langkah.
-- Mulai dengan `git bisect start`, tandai satu commit `bad` dan satu `good`, lalu nilai setiap commit yang dipilih Git.
-- `git bisect run` mengotomatiskan penilaian lewat exit code: 0 good, 1 sampai 127 bad, dan 125 dilewati.
-- Tutup selalu dengan `git bisect reset` untuk kembali ke branch semula.
+- `git bisect` finds the first broken commit by halving the range at every step, so a thousand commits take about ten steps.
+- Start with `git bisect start`, mark one commit `bad` and one `good`, then judge each commit Git picks.
+- `git bisect run` automates the judging through exit codes: 0 is good, 1 to 127 is bad, and 125 is skipped.
+- Always finish with `git bisect reset` to go back to the branch you started on.

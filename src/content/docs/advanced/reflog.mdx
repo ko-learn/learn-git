@@ -1,16 +1,16 @@
 ---
-title: Reflog
-description: Menemukan lagi commit yang hilang setelah reset atau branch yang terhapus, lewat catatan perpindahan HEAD di git reflog.
+title: "Reflog"
+description: "Find commits again after a reset or a deleted branch, using the record of HEAD movements in git reflog."
 sidebar:
   order: 2
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Rani cuma ingin membuang commit terakhir, tapi yang terketik `git reset --hard HEAD~2`, dan dua commit langsung lenyap dari `git log`. Untungnya, Git mencatat setiap perpindahan `HEAD` di reflog, jadi commit itu masih bisa ditemukan.
+Rani only wanted to throw away the last commit, but what got typed was `git reset --hard HEAD~2`, and two commits vanished from `git log`. Luckily, Git records every movement of `HEAD` in the reflog, so those commits can still be found.
 
 <details>
-<summary>Siapkan repo latihan</summary>
+<summary>Set up the practice repo</summary>
 
 ```bash
 mkdir coffee-shop && cd coffee-shop
@@ -28,9 +28,9 @@ git commit -qam "Add pulled tea"
 
 </details>
 
-## Commit yang hilang dari log
+## Commits that vanish from the log
 
-Begini kejadiannya di repo latihan:
+This is what happened in the practice repo:
 
 ```bash
 git log --oneline
@@ -48,11 +48,11 @@ HEAD is now at 0cd670e Add toast
 49ece5e Add initial menu
 ```
 
-`git log` cuma menelusuri commit yang masih bisa dicapai dari branch atau `HEAD`. Dua commit teratas tadi tetap ada di database Git, hanya saja nggak ada lagi yang menunjuk ke sana. Cara kerja `reset` sendiri dibahas di bab [Membatalkan Perubahan](../../basics/undoing/).
+`git log` only walks commits that can still be reached from a branch or `HEAD`. The two top commits are still in Git's database, but nothing points to them anymore. How `reset` works is covered in the chapter [Undoing Changes](../../basics/undoing/).
 
-## Membaca reflog
+## Reading the reflog
 
-Setiap kali `HEAD` berpindah, entah karena commit, reset, switch, atau merge, Git menambah satu baris di reflog:
+Every time `HEAD` moves, whether because of a commit, reset, switch, or merge, Git adds a line to the reflog:
 
 ```bash
 git reflog
@@ -66,9 +66,9 @@ a115b66 HEAD@{2}: commit: Add boiled coffee
 49ece5e HEAD@{4}: commit (initial): Add initial menu
 ```
 
-Baris paling atas kejadian terbaru. `HEAD@{1}` berarti posisi `HEAD` satu langkah sebelum sekarang, yaitu commit `Add pulled tea` tepat sebelum reset. Label `(HEAD -> main)` ikut menempel di setiap baris yang hash-nya sama dengan posisi `main` saat ini, makanya muncul dua kali.
+The top line is the most recent event. `HEAD@{1}` means where `HEAD` was one step before now, which is the commit `Add pulled tea` just before the reset. The label `(HEAD -> main)` is attached to every line whose hash matches the current position of `main`, which is why it shows up twice.
 
-## Mengembalikan commit
+## Bringing the commits back
 
 ```bash
 git reset --hard HEAD@{1}
@@ -83,11 +83,11 @@ a115b66 Add boiled coffee
 49ece5e Add initial menu
 ```
 
-Keempat commit kembali. Kalau masih ragu, jangan langsung reset: pasang branch baru di hash dari reflog, misalnya `git branch rescue e03baca`, lalu periksa isinya dengan tenang. Hash di terminalmu pasti beda, jadi salin dari output `git reflog` milikmu sendiri.
+All four commits are back. If you are still unsure, don't reset right away: put a new branch on the hash from the reflog, for example `git branch rescue e03baca`, then look at it calmly. The hash in your terminal will certainly be different, so copy it from the output of your own `git reflog`.
 
-## Branch yang terhapus
+## A deleted branch
 
-Reflog juga menolong saat branch terhapus sebelum di-merge. Rani membuat `discount-feature`, commit di sana, kembali ke `main`, lalu menghapus branch itu dengan `-D`:
+The reflog also helps when a branch was deleted before it was merged. Rani created `discount-feature`, committed there, went back to `main`, then deleted that branch with `-D`:
 
 ```bash
 git switch -c discount-feature
@@ -108,7 +108,7 @@ e03baca (HEAD -> main) HEAD@{0}: checkout: moving from discount-feature to main
 e03baca (HEAD -> main) HEAD@{2}: checkout: moving from main to discount-feature
 ```
 
-`git switch` tercatat sebagai `checkout` di reflog. Commit terakhir branch tadi ada di `HEAD@{1}`, jadi branch-nya bisa dipasang lagi di sana:
+`git switch` is recorded as `checkout` in the reflog. The last commit of that branch is at `HEAD@{1}`, so the branch can be put back there:
 
 ```bash
 git branch discount-feature HEAD@{1}
@@ -120,9 +120,9 @@ git log --oneline -n 2 discount-feature
 e03baca (HEAD -> main) Add pulled tea
 ```
 
-## Batas reflog
+## The limits of the reflog
 
-Reflog cuma ada di repo lokalmu. Isinya nggak ikut di-push, dan hasil clone mulai dengan reflog baru:
+The reflog exists only in your local repo. Its contents aren't pushed, and a clone starts with a fresh reflog:
 
 ```bash
 cd ~
@@ -134,19 +134,19 @@ git -C salinan reflog
 fatal: cannot change to 'salinan': No such file or directory
 ```
 
-Entri reflog juga kedaluwarsa. Secara default, entri yang commit-nya masih bisa dicapai dari branch disimpan 90 hari, sementara entri untuk commit yang sudah nggak bisa dicapai, seperti yang ditinggal reset tadi, cuma 30 hari. Setelah itu, `git gc` (yang sesekali juga jalan otomatis) boleh membuang commit-nya untuk selamanya.
+Reflog entries also expire. By default, entries whose commit can still be reached from a branch are kept for 90 days, while entries for commits that can no longer be reached, like the ones the reset left behind, are kept for only 30. After that, `git gc` (which also runs automatically now and then) may throw those commits away for good.
 
 <Aside type="caution">
-Perubahan yang belum pernah di-commit nggak masuk reflog. Kalau perubahan itu tertimpa `git reset --hard`, reflog nggak bisa mengembalikannya.
+Changes that were never committed don't go into the reflog. If such changes get overwritten by `git reset --hard`, the reflog can't bring them back.
 </Aside>
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Kalau agent menjalankan perintah yang merusak, misalnya `reset --hard`, `branch -D`, atau rebase yang kacau, hentikan agent-nya dulu. Jalankan `git reflog -n 15` sebelum perintah lain, cari entri tepat di bawah baris seperti `reset: moving to` (posisi sebelum perintah itu jalan), lalu amankan dengan `git branch rescue <hash>`. Pakai hash-nya langsung, karena nomor `HEAD@{n}` bergeser setiap kali `HEAD` berpindah lagi.
+<Aside type="tip" title="If an AI agent does the work">
+If an agent runs a destructive command, for example `reset --hard`, `branch -D`, or a messy rebase, stop the agent first. Run `git reflog -n 15` before any other command, find the entry right below a line like `reset: moving to` (the position before that command ran), then secure it with `git branch rescue <hash>`. Use the hash itself, because the `HEAD@{n}` numbers shift every time `HEAD` moves again.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Commit yang hilang dari `git log` setelah reset atau penghapusan branch biasanya masih tersimpan di database Git.
-- `git reflog` mencatat setiap perpindahan `HEAD`, dan `HEAD@{1}` menunjuk posisi satu langkah sebelumnya.
-- Pulihkan dengan `git reset --hard HEAD@{1}`, atau lebih aman lagi, pasang branch baru di hash yang ditemukan.
-- Reflog bersifat lokal dan kedaluwarsa (90 hari, atau 30 hari untuk commit yang nggak bisa dicapai), dan perubahan yang belum di-commit nggak pernah tercatat di sana.
+- Commits that vanish from `git log` after a reset or a branch deletion are usually still stored in Git's database.
+- `git reflog` records every movement of `HEAD`, and `HEAD@{1}` points to where it was one step earlier.
+- Recover with `git reset --hard HEAD@{1}`, or more safely, put a new branch on the hash you found.
+- The reflog is local and expires (90 days, or 30 days for unreachable commits), and uncommitted changes are never recorded in it.

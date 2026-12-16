@@ -1,18 +1,18 @@
 ---
-title: Membaca Riwayat
-description: Menelusuri riwayat repo dengan git log dan opsinya, membuka isi commit dengan git show, mencari commit tertentu, dan melacak asal sebuah baris dengan git blame.
+title: "Reading History"
+description: "Walk through a repo's history with git log and its options, open commits with git show, search for specific commits, and trace where a line came from with git blame."
 sidebar:
   order: 2
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Seorang pelanggan protes karena harga kopi susu di website beda dengan minggu lalu. Rani perlu tahu siapa yang mengubahnya, kapan, dan apa alasannya, dan semua jawabannya ada di riwayat Git.
+A customer complains that the price of the milk coffee on the website is different from last week. Rani needs to know who changed it, when, and why, and all the answers are in Git's history.
 
-Bab ini butuh repo dengan beberapa commit dari Rani dan Budi, plus satu branch. Jalankan blok berikut dari folder yang belum berisi `coffee-shop`:
+This chapter needs a repo with a few commits from Rani and Budi, plus one branch. Run the block below from a folder that doesn't contain `coffee-shop` yet:
 
 <details>
-<summary>Siapkan repo latihan</summary>
+<summary>Set up the practice repo</summary>
 
 ```bash
 mkdir coffee-shop && cd coffee-shop
@@ -38,7 +38,7 @@ git commit -q -am "Clarify the iced tea name"
 
 ## git log
 
-Tanpa opsi, `git log` menampilkan semua commit di branch aktif, dari yang terbaru, lengkap dengan hash penuh, pembuat, tanggal, dan pesannya. Opsi `-2` membatasinya jadi dua commit:
+With no options, `git log` shows every commit on the current branch, newest first, with the full hash, author, date, and message. The option `-2` limits it to two commits:
 
 ```bash
 git log -2
@@ -58,9 +58,9 @@ Date:   Mon Jan 5 09:06:00 2026 +0700
     Document opening hours in the README
 ```
 
-Kalau riwayatnya panjang, Git membukanya di pager. Gulir pakai tombol panah, lalu tekan `q` buat keluar.
+If the history is long, Git opens it in a pager. Scroll with the arrow keys, then press `q` to leave.
 
-Buat gambaran cepat, `--oneline` meringkas tiap commit jadi satu baris. Tambahkan `--graph` buat menggambar garis antar-commit dan `--all` biar branch lain ikut tampil:
+For a quick picture, `--oneline` squeezes each commit into one line. Add `--graph` to draw lines between commits and `--all` so other branches show up too:
 
 ```bash
 git log --oneline --graph --all
@@ -76,11 +76,11 @@ git log --oneline --graph --all
 * 54a3968 Start the coffee shop project
 ```
 
-Commit `Add Monday promo` cuma ada di branch `promo-feature`, jadi tanpa `--all` commit itu nggak bakal muncul. Cara membaca garis bercabang di grafik dibahas lebih jauh di bab [Merge](../../branch/merge/).
+The commit `Add Monday promo` exists only on the branch `promo-feature`, so without `--all` it won't show up. How to read the branching lines in the graph is covered further in the chapter [Merge](../../branch/merge/).
 
-## Membuka isi commit
+## Opening a commit
 
-`git show` menampilkan detail satu commit. Commit bisa ditunjuk pakai hash pendeknya, atau relatif terhadap `HEAD`: `HEAD~1` berarti satu commit sebelum commit terakhir, `HEAD~2` dua commit sebelumnya, dan seterusnya. Opsi `--stat` meringkas diff jadi daftar file:
+`git show` shows the details of one commit. A commit can be pointed at by its short hash, or relative to `HEAD`: `HEAD~1` means one commit before the last one, `HEAD~2` two commits before, and so on. The `--stat` option sums up the diff as a list of files:
 
 ```bash
 git show --stat HEAD~1
@@ -97,7 +97,7 @@ Date:   Mon Jan 5 09:06:00 2026 +0700
  1 file changed, 1 insertion(+)
 ```
 
-Tanpa `--stat`, diff lengkapnya ikut tercetak. Ini commit yang mengubah harga kopi susu:
+Without `--stat`, the full diff is printed too. This is the commit that changed the price of the milk coffee:
 
 ```bash
 git show HEAD~2
@@ -121,11 +121,11 @@ index 3bc3135..fd776c1 100644
  Toast 15000
 ```
 
-Opsi yang sama juga berlaku di `git log`. Misalnya, `git log -p -3` menampilkan diff tiga commit terakhir, dan `git log --stat` menampilkan daftar file yang berubah di tiap commit.
+The same options also work in `git log`. For example, `git log -p -3` shows the diffs of the last three commits, and `git log --stat` shows the list of changed files for each commit.
 
-## Mencari commit tertentu
+## Searching for a specific commit
 
-Tulis nama file setelah `--` buat melihat commit yang menyentuh file itu saja:
+Write a file name after `--` to see only the commits that touched that file:
 
 ```bash
 git log --oneline -- README.md
@@ -136,7 +136,7 @@ git log --oneline -- README.md
 54a3968 Start the coffee shop project
 ```
 
-Opsi `--author` menyaring berdasarkan pembuat, dan `--grep` berdasarkan isi pesan commit:
+The `--author` option filters by author, and `--grep` by the contents of the commit message:
 
 ```bash
 git log --oneline --author=Budi
@@ -155,7 +155,7 @@ git log --oneline --grep=price
 54c7408 Raise milk coffee price
 ```
 
-Kadang yang kamu ingat justru isi kodenya, bukan pesan commit-nya. Opsi `-S` (pickaxe) mencari commit yang menambah atau menghapus sebuah teks:
+Sometimes what you remember is the code itself, not the commit message. The `-S` option (pickaxe) finds commits that added or removed a piece of text:
 
 ```bash
 git log --oneline -S "18000"
@@ -166,11 +166,11 @@ git log --oneline -S "18000"
 54a3968 Start the coffee shop project
 ```
 
-Angka `18000` muncul di commit pertama dan hilang di commit kenaikan harga, jadi dua-duanya ikut tampil. Coba ganti teksnya jadi `"Milk coffee"`: commit kenaikan harga malah nggak muncul, karena jumlah teks `Milk coffee` di file itu nggak berubah.
+The number `18000` appears in the first commit and disappears in the price increase commit, so both show up. Try changing the text to `"Milk coffee"`: the price increase commit doesn't show up, because the number of times `Milk coffee` appears in that file didn't change.
 
-## Siapa yang menulis baris ini
+## Who wrote this line
 
-`git blame` menampilkan isi file, dan di depan tiap baris ada commit terakhir yang mengubahnya:
+`git blame` shows the contents of a file, and in front of each line is the last commit that changed it:
 
 ```bash
 git blame menu.txt
@@ -182,16 +182,16 @@ git blame menu.txt
 cc8f6021 (Budi 2026-01-05 09:04:00 +0700 3) Toast 15000
 ```
 
-Setiap baris diawali hash pendek, nama pembuat, waktu, dan nomor baris. Baris kopi susu menunjuk ke `54c7408e`, commit kenaikan harga yang tadi dibuka lewat `git show HEAD~2`, dan baris roti bakar berasal dari commit Budi. Hash di `git blame` sedikit lebih panjang dari biasanya, tapi bisa langsung dipakai di `git show`.
+Each line starts with a short hash, the author's name, the time, and the line number. The milk coffee line points to `54c7408e`, the price increase commit that was opened earlier with `git show HEAD~2`, and the toast line comes from Budi's commit. The hash in `git blame` is a little longer than usual, but it can be used in `git show` directly.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Kalau agent bilang perbaikannya ada di commit tertentu, cek sendiri. `git show --stat <hash>` memperlihatkan file yang disentuh commit itu, dan `git show <hash>` menampilkan diff-nya. Perubahan yang nggak disebut di pesan commit, misalnya file konfigurasi yang ikut berubah, pantas ditanyakan sebelum kamu menerimanya.
+<Aside type="tip" title="If an AI agent does the work">
+If an agent says the fix is in a certain commit, check it yourself. `git show --stat <hash>` shows the files that commit touched, and `git show <hash>` shows its diff. A change not mentioned in the commit message, for example a config file that also changed, is worth asking about before you accept it.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- `git log` menampilkan riwayat lengkap, `--oneline` meringkasnya, dan `--graph --all` menggambar semua branch.
-- `git show` membuka satu commit. Tunjuk commit-nya pakai hash pendek atau notasi `HEAD~1`, `HEAD~2`.
-- `--stat` meringkas perubahan jadi daftar file, sementara `-p` menampilkan diff lengkap.
-- `-- <file>`, `--author`, `--grep`, dan `-S` menyaring riwayat berdasarkan file, pembuat, pesan, dan isi perubahan.
-- `git blame` menunjukkan commit terakhir yang mengubah tiap baris sebuah file.
+- `git log` shows the full history, `--oneline` shortens it, and `--graph --all` draws every branch.
+- `git show` opens one commit. Point at the commit with a short hash or the notation `HEAD~1`, `HEAD~2`.
+- `--stat` sums up the changes as a list of files, while `-p` shows the full diff.
+- `-- <file>`, `--author`, `--grep`, and `-S` filter history by file, author, message, and the content of changes.
+- `git blame` shows the last commit that changed each line of a file.

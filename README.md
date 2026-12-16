@@ -22,11 +22,11 @@ The lessons are located in `src/content/docs/`, with one folder per section:
 
 | Folder | Topics |
 |---|---|
-| `getting-started/` | Introduction, installation and configuration, first repository |
-| `basics/` | Staging and committing, history, `.gitignore`, undoing changes |
-| `branch/` | Branches, merging, conflicts, rebasing |
-| `remote/` | Remotes, fetch and pull, collaboration through pull requests |
-| `advanced/` | Stash, reflog, bisect, worktrees, tags and releases |
+| `getting-started/` | Introduction to Git, Installation and Configuration, Your First Repo |
+| `basics/` | Staging and Committing, Reading History, .gitignore, Undoing Changes, Reading Diffs |
+| `branch/` | Branches, Merge, Resolving Conflicts, Rebase, Cherry-pick |
+| `remote/` | Remotes, Fetch and Pull, Collaboration and Pull Requests |
+| `advanced/` | Stash, Reflog, Bisect, Worktree, Tags and Releases |
 
 The order of chapters in the sidebar is controlled by `sidebar.order` in each file's frontmatter.
 

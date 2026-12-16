@@ -1,18 +1,18 @@
 ---
-title: Membatalkan Perubahan
-description: Membuang perubahan dengan git restore, memperbaiki commit terakhir dengan --amend, membatalkan commit lewat git revert, dan memahami tiga mode git reset.
+title: "Undoing Changes"
+description: "Throw away changes with git restore, fix the last commit with --amend, undo a commit with git revert, and understand the three modes of git reset."
 sidebar:
   order: 4
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Cara membatalkan sesuatu di Git tergantung seberapa jauh perubahannya udah berjalan: masih di folder kerja, udah di-add, atau udah jadi commit. Sebagian perintahnya juga menulis ulang riwayat, dan bagian itu yang paling perlu diwaspadai.
+How you undo something in Git depends on how far the change has gone: still in the working folder, already added, or already a commit. Some of the commands also rewrite history, and that is the part to watch out for most.
 
-Siapkan repo dengan dua commit dulu, dari folder yang belum berisi `coffee-shop`:
+Set up a repo with two commits first, from a folder that doesn't contain `coffee-shop` yet:
 
 <details>
-<summary>Siapkan repo latihan</summary>
+<summary>Set up the practice repo</summary>
 
 ```bash
 mkdir coffee-shop && cd coffee-shop
@@ -26,9 +26,9 @@ git commit -q -am "Add toast"
 
 </details>
 
-## Perubahan yang belum di-commit
+## Changes that haven't been committed
 
-Rani mau menambah teh tarik, tapi mengetik `>` alih-alih `>>`. Seluruh isi menu tertimpa satu baris, dan file itu bahkan udah terlanjur di-add:
+Rani wants to add milk tea, but typed `>` instead of `>>`. The whole menu was overwritten by one line, and the file was even already added:
 
 ```bash
 echo "Pulled tea 12000" > menu.txt
@@ -40,7 +40,7 @@ git status --short
 M  menu.txt
 ```
 
-`git restore --staged` mengeluarkan file dari staging area. Perubahannya masih ada di working tree, jadi lanjutkan dengan `git restore` buat mengembalikan isinya ke versi commit terakhir:
+`git restore --staged` takes the file out of the staging area. The change is still in the working tree, so follow up with `git restore` to bring its contents back to the version from the last commit:
 
 ```bash
 git restore --staged menu.txt
@@ -56,11 +56,11 @@ Iced tea 8000
 Toast 15000
 ```
 
-Tanda `M` pindah dari kolom pertama (staged) ke kolom kedua (belum staged), lalu `git restore` mengembalikan isi menu seperti di commit terakhir. Perubahan yang dibuang `git restore` nggak bisa dikembalikan, karena Git memang belum pernah menyimpannya.
+The `M` mark moves from the first column (staged) to the second (unstaged), then `git restore` brings the menu back as it is in the last commit. Changes thrown away by `git restore` can't be recovered, because Git never stored them.
 
-## Memperbaiki commit terakhir
+## Fixing the last commit
 
-Kali ini Rani mengetik `>>` dengan benar, tapi pesan commit-nya typo:
+This time Rani typed `>>` correctly, but the commit message has a typo:
 
 ```bash
 echo "Pulled tea 12000" >> menu.txt
@@ -74,7 +74,7 @@ git commit --amend -m "Add pulled tea"
  1 file changed, 1 insertion(+)
 ```
 
-Opsi `-q` cuma membuat commit pertama diam, dan baris `Date` berisi tanggal commit aslinya, yang dipertahankan oleh `--amend`. Karena commit lama diganti yang baru, `--amend` juga bisa memasukkan file yang lupa di-add. Opsi `--no-edit` mempertahankan pesannya:
+The `-q` option only makes the first commit quiet, and the `Date` line holds the date of the original commit, which `--amend` keeps. Because the old commit is replaced by a new one, `--amend` can also pull in a file you forgot to add. The `--no-edit` option keeps the message as it is:
 
 ```bash
 echo "New menu: pulled tea" >> README.md
@@ -92,11 +92,11 @@ git log --oneline
 54a3968 Start the coffee shop project
 ```
 
-Riwayatnya tetap tiga commit, tapi hash commit teratas berubah setiap kali di-amend.
+The history is still three commits, but the hash of the top commit changes every time it is amended.
 
-## Membatalkan commit lewat revert
+## Undoing a commit with revert
 
-Harga es teh dinaikkan, commit-nya udah dibagikan ke tim, lalu ternyata kenaikannya batal. Ubah dulu `menu.txt`:
+The price of iced tea was raised, the commit has already been shared with the team, then it turns out the increase is cancelled. First change `menu.txt`:
 
 ```txt title="menu.txt"
 Milk coffee 18000
@@ -118,11 +118,11 @@ grep "Iced tea" menu.txt
 Iced tea 8000
 ```
 
-`git revert` membuat commit baru yang isinya kebalikan dari commit yang dipilih. Riwayat lama nggak disentuh, jadi aman buat commit yang udah dimiliki orang lain. Tanpa `--no-edit`, Git membuka editor dengan pesan `Revert "..."` yang udah terisi.
+`git revert` makes a new commit whose contents are the opposite of the chosen commit. The old history isn't touched, so it's safe for commits other people already have. Without `--no-edit`, Git opens an editor with the message `Revert "..."` already filled in.
 
 ## git reset
 
-`git reset HEAD~1` memindahkan branch mundur satu commit. Mode-nya menentukan nasib perubahan dari commit yang dibuang. Dengan `--soft`, perubahannya tetap di staging area:
+`git reset HEAD~1` moves the branch back one commit. The mode decides the fate of the changes from the commit that is thrown away. With `--soft`, the changes stay in the staging area:
 
 ```bash
 echo "Layer cake 12000" >> menu.txt
@@ -135,7 +135,7 @@ git status --short
 M  menu.txt
 ```
 
-Tanpa opsi, mode-nya `--mixed`: perubahan kembali ke working tree, tapi keluar dari staging area.
+With no option, the mode is `--mixed`: the changes go back to the working tree, but leave the staging area.
 
 ```bash
 git commit -q -m "Add layer cake"
@@ -149,7 +149,7 @@ M       menu.txt
  M menu.txt
 ```
 
-`--hard` membuang semuanya, termasuk perubahan di working tree:
+`--hard` throws everything away, including changes in the working tree:
 
 ```bash
 git commit -q -am "Add layer cake"
@@ -161,32 +161,32 @@ git status --short
 HEAD is now at 94dac3c Revert "Raise iced tea price"
 ```
 
-Kali ini `git status --short` kosong. Commit kue lapis beserta perubahannya hilang dari branch dan dari `menu.txt`.
+This time `git status --short` is empty. The layer cake commit and its changes are gone from the branch and from `menu.txt`.
 
-## Mana yang menulis ulang riwayat
+## Which ones rewrite history
 
-| Perintah | Yang dibatalkan | Riwayat berubah? |
+| Command | What it undoes | Does history change? |
 | --- | --- | --- |
-| `git restore` | perubahan di working tree | nggak |
-| `git restore --staged` | isi staging area | nggak |
-| `git commit --amend` | commit terakhir, diganti commit baru | ya |
-| `git revert` | satu commit, lewat commit baru | nggak |
-| `git reset HEAD~1` | commit terakhir | ya |
+| `git restore` | changes in the working tree | no |
+| `git restore --staged` | the contents of the staging area | no |
+| `git commit --amend` | the last commit, replaced by a new one | yes |
+| `git revert` | one commit, through a new commit | no |
+| `git reset HEAD~1` | the last commit | yes |
 
-Perintah yang mengubah riwayat aman dipakai pada commit yang belum dibagikan. Begitu commit udah di-push ke branch bersama, pakai `git revert`.
+Commands that change history are safe on commits that haven't been shared. Once a commit has been pushed to a shared branch, use `git revert`.
 
-<Aside type="danger" title="reset --hard dan clean -fd">
-`git reset --hard` membuang perubahan yang belum di-commit, dan `git clean -fd` menghapus file serta folder untracked. Keduanya nggak bisa dibatalkan lewat Git. Commit yang hilang karena reset masih bisa dicari lewat [reflog](../../advanced/reflog/), tapi perubahan yang belum pernah di-commit hilang selamanya. Jalankan `git clean -n` dulu buat melihat daftar file yang bakal dihapus.
+<Aside type="danger" title="reset --hard and clean -fd">
+`git reset --hard` throws away changes that haven't been committed, and `git clean -fd` deletes untracked files and folders. Neither can be undone through Git. A commit lost because of a reset can still be found through the [reflog](../../advanced/reflog/), but changes that were never committed are gone for good. Run `git clean -n` first to see the list of files that would be deleted.
 </Aside>
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Atur agent supaya minta persetujuan sebelum menjalankan `git reset --hard`, `git clean -fd`, `git push --force`, atau `git checkout -- .`. Sebelum menyetujuinya, jalankan `git status` buat melihat apa yang bakal hilang, dan `git clean -n` kalau yang diminta `clean`. Commit atau stash dulu perubahan yang belum tersimpan.
+<Aside type="tip" title="If an AI agent does the work">
+Set the agent up to ask for approval before running `git reset --hard`, `git clean -fd`, `git push --force`, or `git checkout -- .`. Before you approve, run `git status` to see what would be lost, and `git clean -n` if `clean` is what was asked for. Commit or stash any changes that haven't been saved first.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- `git restore <file>` membuang perubahan di working tree, dan `git restore --staged <file>` mengeluarkan file dari staging area.
-- `git commit --amend` memperbaiki pesan atau isi commit terakhir dengan menggantinya.
-- `git revert` membatalkan commit lewat commit baru, jadi aman buat riwayat yang udah dibagikan.
-- `git reset --soft`, `--mixed`, dan `--hard` sama-sama memundurkan branch, dan bedanya ada di nasib perubahan dari commit yang dibuang.
-- Hati-hati dengan `reset --hard` dan `clean -fd`, karena perubahan yang belum di-commit nggak bisa diselamatkan.
+- `git restore <file>` throws away changes in the working tree, and `git restore --staged <file>` takes a file out of the staging area.
+- `git commit --amend` fixes the message or contents of the last commit by replacing it.
+- `git revert` undoes a commit through a new commit, so it is safe for history that has been shared.
+- `git reset --soft`, `--mixed`, and `--hard` all move the branch back, and they differ in what happens to the changes of the discarded commit.
+- Be careful with `reset --hard` and `clean -fd`, because uncommitted changes can't be rescued.

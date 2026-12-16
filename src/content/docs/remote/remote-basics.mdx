@@ -1,16 +1,16 @@
 ---
-title: Remote
-description: Menyambungkan repo lokal ke server lewat remote, mengirim commit dengan git push, dan menyalin repo ke folder lain dengan git clone.
+title: "Remotes"
+description: "Connect a local repo to a server through a remote, send commits with git push, and copy a repo to another folder with git clone."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Sampai bab ini, seluruh riwayat `coffee-shop` cuma tersimpan di laptop Rani. Kalau laptop itu rusak, riwayatnya ikut hilang, dan Budi yang mau ikut mengurus website kedai belum bisa mengambil kodenya.
+Up to this chapter, the whole history of `coffee-shop` has lived only on Rani's laptop. If that laptop breaks, the history goes with it, and Budi, who wants to help with the cafe's website, can't get the code yet.
 
 <details>
-<summary>Siapkan repo latihan</summary>
+<summary>Set up the practice repo</summary>
 
 ```bash
 mkdir coffee-shop && cd coffee-shop
@@ -22,23 +22,23 @@ git commit -q -m "Add initial menu"
 
 </details>
 
-## Server latihan
+## A practice server
 
-Di proyek sungguhan, server-nya biasanya GitHub atau GitLab. Buat latihan, satu folder di komputermu sudah cukup. Folder itu diisi **bare repository**: repo tanpa working tree, isinya cuma database Git seperti di dalam folder `.git`. Server Git juga menyimpan repo dengan cara ini, karena nggak ada orang yang mengedit file langsung di server.
+In a real project, the server is usually GitHub or GitLab. For practice, one folder on your computer is enough. That folder holds a **bare repository**: a repo with no working tree, holding only the Git database like what is inside a `.git` folder. Git servers store repos this way too, because nobody edits files directly on the server.
 
 ```bash
 git init --bare ~/server/coffee-shop.git
 ```
 
 ```text
-Initialized empty Git repository in /home/kamu/server/coffee-shop.git/
+Initialized empty Git repository in /home/you/server/coffee-shop.git/
 ```
 
-Akhiran `.git` pada nama folder cuma kebiasaan penanda bare repository.
+The `.git` ending on the folder name is just a habit that marks a bare repository.
 
-## Mendaftarkan remote
+## Registering a remote
 
-Repo Rani perlu tahu alamat server itu. Alamatnya dicatat sebagai remote, lengkap dengan nama pendek supaya nggak perlu diketik ulang. Hampir semua proyek menamai server utamanya `origin`.
+Rani's repo needs to know the address of that server. The address is recorded as a remote, with a short name so it doesn't have to be typed again. Almost every project names its main server `origin`.
 
 ```bash
 git remote add origin ~/server/coffee-shop.git
@@ -46,27 +46,27 @@ git remote -v
 ```
 
 ```text
-origin  /home/kamu/server/coffee-shop.git (fetch)
-origin  /home/kamu/server/coffee-shop.git (push)
+origin  /home/you/server/coffee-shop.git (fetch)
+origin  /home/you/server/coffee-shop.git (push)
 ```
 
-Ada dua baris karena alamat untuk mengambil (fetch) dan mengirim (push) boleh dibedakan, walaupun hampir selalu sama. Kalau alamatnya salah ketik, ganti dengan `git remote set-url origin <alamat-baru>`.
+There are two lines because the address to fetch from and the address to push to may differ, though they almost always match. If the address was mistyped, replace it with `git remote set-url origin <new-address>`.
 
-## Push pertama
+## The first push
 
 ```bash
 git push -u origin main
 ```
 
-Terminalmu juga menampilkan beberapa baris progres (`Enumerating objects`, `Writing objects`, dan seterusnya) yang angkanya beda di tiap komputer. Setelah itu, push pertama Rani ditutup dengan tiga baris ini:
+Your terminal also shows a few lines of progress (`Enumerating objects`, `Writing objects`, and so on) whose numbers differ on every computer. After that, Rani's first push ends with these three lines:
 
 ```text
-To /home/kamu/server/coffee-shop.git
+To /home/you/server/coffee-shop.git
  * [new branch]      main -> main
 branch 'main' set up to track 'origin/main'.
 ```
 
-`[new branch]` muncul karena server belum punya branch `main`, jadi Git membuatnya. Baris terakhir hasil opsi `-u`: branch `main` di laptop Rani sekarang punya **upstream**, yaitu `origin/main`. Berkat upstream, `git push` dan `git pull` berikutnya cukup diketik tanpa argumen, dan `git status` ikut membandingkan branch-mu dengan server:
+`[new branch]` shows up because the server doesn't have a `main` branch yet, so Git creates it. The last line is the result of the `-u` option: the branch `main` on Rani's laptop now has an **upstream**, which is `origin/main`. Thanks to the upstream, later `git push` and `git pull` can be typed with no arguments, and `git status` also compares your branch with the server:
 
 ```bash
 git status
@@ -79,11 +79,11 @@ Your branch is up to date with 'origin/main'.
 nothing to commit, working tree clean
 ```
 
-`origin/main` disebut remote-tracking branch: posisi `main` di server saat terakhir kali repo-mu berkomunikasi dengannya. Catatan ini nggak diperbarui sendiri, dan akibatnya dibahas di bab [Fetch dan Pull](../fetch-pull/).
+`origin/main` is called a remote-tracking branch: where `main` was on the server the last time your repo talked to it. This record isn't updated by itself, and its consequences are covered in the chapter [Fetch and Pull](../fetch-pull/).
 
-## Clone di folder lain
+## Cloning into another folder
 
-Budi nggak perlu `git init` atau `git remote add`. Satu perintah `git clone` menyalin seluruh riwayat, mendaftarkan server sebagai `origin`, dan langsung memasang upstream untuk `main`.
+Budi doesn't need `git init` or `git remote add`. One `git clone` command copies the whole history, registers the server as `origin`, and sets up the upstream for `main` right away.
 
 ```bash
 cd ~
@@ -96,16 +96,16 @@ git log --oneline
 ```text
 Cloning into 'budi/coffee-shop'...
 done.
-origin  /home/kamu/server/coffee-shop.git (fetch)
-origin  /home/kamu/server/coffee-shop.git (push)
+origin  /home/you/server/coffee-shop.git (fetch)
+origin  /home/you/server/coffee-shop.git (push)
 9250ba4 (HEAD -> main, origin/main, origin/HEAD) Add initial menu
 ```
 
-Argumen terakhir menentukan folder tujuan. Tanpa argumen itu, Git memakai nama repo tanpa `.git`, dan clone-nya gagal karena folder `coffee-shop` milik Rani sudah ada di situ. Hash commit di clone Budi sama persis dengan punya Rani, karena commit-nya memang sama, dan label `origin/main` di sampingnya menandakan clone itu sudah tahu posisi `main` di server.
+The last argument sets the target folder. Without it, Git would use the repo name without `.git`, and the clone would fail because Rani's `coffee-shop` folder is already there. The commit hashes in Budi's clone are exactly the same as Rani's, because the commits are the same, and the label `origin/main` next to them shows that the clone already knows where `main` is on the server.
 
-## Alamat GitHub dan login
+## GitHub addresses and logging in
 
-Kalau server-nya GitHub, yang berubah cuma alamatnya. Tombol Code di halaman repo menampilkan alamat itu dalam bentuk HTTPS dan SSH, pilih salah satu:
+If the server is GitHub, only the address changes. The Code button on the repo page shows that address in HTTPS and SSH forms, pick one:
 
 ```bash title="GitHub"
 # lewat HTTPS
@@ -114,7 +114,7 @@ git remote add origin https://github.com/<account>/coffee-shop.git
 git remote add origin git@github.com:<account>/coffee-shop.git
 ```
 
-Alamat HTTPS butuh login, dan GitHub sudah lama menolak password akun untuk operasi Git. Di Windows, Git Credential Manager ikut terpasang bersama Git for Windows. Saat push pertama, dia meminta kamu login lewat jendela atau browser, lalu menyimpan hasilnya. Alamat SSH memakai pasangan kunci: kunci publiknya kamu daftarkan di GitHub lewat Settings > SSH and GPG keys.
+An HTTPS address needs a login, and GitHub stopped accepting account passwords for Git operations a while ago. On Windows, Git Credential Manager is installed with Git for Windows. On the first push, it asks you to sign in through a window or the browser, then saves the result. An SSH address uses a key pair: you register the public key on GitHub through Settings > SSH and GPG keys.
 
 ```bash title="SSH"
 ssh-keygen -t ed25519 -C "rani@example.com"
@@ -122,20 +122,20 @@ cat ~/.ssh/id_ed25519.pub
 ssh -T git@github.com
 ```
 
-Pilihan ketiga, GitHub CLI. `gh auth login` mengurus login lewat browser dan bisa sekalian mengatur Git supaya memakai login itu.
+A third choice is the GitHub CLI. `gh auth login` handles the login through the browser and can also set Git up to use that login.
 
 ```bash title="GitHub CLI"
 gh auth login
 ```
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Minta agent berhenti setelah commit. Sebelum push, cek `git log --oneline origin/main..main` (daftar commit yang bakal terkirim) dan `git remote -v`, siapa tahu alamat remote-nya diganti. Di GitHub, pasang aturan perlindungan untuk `main` di Settings repo (bagian branch protection atau rulesets): wajibkan pull request sebelum merge, dan jangan beri admin pengecualian, karena agent yang push dengan akunmu ikut membawa hak admin-mu.
+<Aside type="tip" title="If an AI agent does the work">
+Ask the agent to stop after it commits. Before pushing, check `git log --oneline origin/main..main` (the list of commits that will be sent) and `git remote -v`, in case the remote address was changed. On GitHub, set up a protection rule for `main` in the repo's Settings (the branch protection or rulesets section): require a pull request before merging, and don't give admins an exception, because an agent that pushes with your account carries your admin rights along.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Remote mencatat alamat repo lain dengan nama pendek. `origin` cuma nama kebiasaan untuk server utama, dan `git remote -v` menampilkan alamatnya.
-- `git push -u origin main` mengirim branch sekaligus memasang upstream, jadi push dan pull berikutnya cukup tanpa argumen.
-- `origin/main` menyimpan posisi `main` di server saat terakhir kali repo-mu terhubung, dan nggak ikut berubah sendiri.
-- `git clone` menyalin seluruh riwayat dan menyiapkan `origin` beserta upstream dalam satu langkah.
-- Ke GitHub, pilih alamat HTTPS (login lewat Credential Manager atau `gh auth login`) atau SSH (kunci publik didaftarkan di akunmu).
+- A remote records the address of another repo under a short name. `origin` is only the customary name for the main server, and `git remote -v` shows its address.
+- `git push -u origin main` sends the branch and sets the upstream at the same time, so later pushes and pulls need no arguments.
+- `origin/main` keeps where `main` was on the server the last time your repo connected, and doesn't change by itself.
+- `git clone` copies the whole history and sets up `origin` and the upstream in one step.
+- To GitHub, choose an HTTPS address (log in through Credential Manager or `gh auth login`) or SSH (the public key is registered on your account).

@@ -1,18 +1,18 @@
 ---
-title: Merge
-description: Menggabungkan branch dengan git merge, membedakan fast-forward dan merge commit, membaca grafiknya, dan merapikan branch yang udah digabungkan.
+title: "Merge"
+description: "Combine branches with git merge, tell fast-forward from merge commits, read the graph, and tidy up branches that have been merged."
 sidebar:
   order: 2
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Kue lapis udah siap dijual dan jam buka udah ditulis, masing-masing di branch-nya sendiri. Sekarang semuanya perlu masuk ke `main`, dan cara Git menggabungkannya tergantung apa yang terjadi di `main` selama branch itu dikerjakan.
+The layer cake is ready to sell and the opening hours have been written, each on its own branch. Now everything needs to go into `main`, and how Git combines them depends on what happened on `main` while those branches were being worked on.
 
-Repo latihannya cukup satu commit. Buat dari folder yang belum berisi `coffee-shop`:
+The practice repo only needs one commit. Create it from a folder that doesn't contain `coffee-shop` yet:
 
 <details>
-<summary>Siapkan repo latihan</summary>
+<summary>Set up the practice repo</summary>
 
 ```bash
 mkdir coffee-shop && cd coffee-shop
@@ -26,7 +26,7 @@ git add . && git commit -q -m "Start the coffee shop project"
 
 ## Fast-forward
 
-Buat branch `add-cake`, isi dengan satu commit, lalu gabungkan ke `main`:
+Create the branch `add-cake`, give it one commit, then merge it into `main`:
 
 ```bash
 git switch -c add-cake
@@ -45,7 +45,7 @@ Fast-forward
  1 file changed, 1 insertion(+)
 ```
 
-Selama `add-cake` dikerjakan, `main` nggak punya commit baru. Git cukup memajukan `main` ke commit yang sama dengan `add-cake`, tanpa membuat commit baru. Itulah arti `Fast-forward` di output. Grafiknya memperlihatkan kedua branch kini menunjuk ke commit yang sama:
+While `add-cake` was being worked on, `main` got no new commits. Git only needs to move `main` forward to the same commit as `add-cake`, without making a new commit. That is what `Fast-forward` means in the output. The graph shows both branches now pointing at the same commit:
 
 ```bash
 git log --oneline --graph --all
@@ -56,15 +56,15 @@ git log --oneline --graph --all
 * 54a3968 Start the coffee shop project
 ```
 
-## Merge commit
+## Merge commits
 
-Saat kedua branch sama-sama maju, Git membuat satu commit baru yang punya dua induk, seperti pada gambar berikut.
+When both branches have moved forward, Git makes a new commit with two parents, as in the picture below.
 
-![Dua branch digabung dengan merge](../../../assets/diagrams/git-merge.svg)
+![Two branches combined with a merge](../../../assets/diagrams/git-merge.svg)
 
-Gambar: [Bunyk](https://commons.wikimedia.org/wiki/File:Git_branches_merge.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Image: [Bunyk](https://commons.wikimedia.org/wiki/File:Git_branches_merge.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-Ceritanya berbeda kalau `main` juga maju. Tulis jam buka di branch `opening-hours`, lalu tambahkan menu baru langsung di `main`:
+The story is different if `main` moved too. Write the opening hours on the branch `opening-hours`, then add a new menu item straight on `main`:
 
 ```bash
 git switch -c opening-hours
@@ -84,11 +84,11 @@ Merge made by the 'ort' strategy.
  1 file changed, 1 insertion(+)
 ```
 
-Sekarang kedua branch punya commit yang nggak dimiliki yang lain, jadi `main` nggak bisa sekadar dimajukan. Git membandingkan kedua ujung branch dengan commit tempat keduanya berpisah, menggabungkan perubahannya, lalu membuat **merge commit**. Di terminal, Git membuka editor dengan pesan `Merge branch 'opening-hours'` yang udah terisi. Simpan dan tutup editornya, atau tambahkan `--no-edit` kalau pesan bawaan itu udah cukup.
+Now both branches have commits the other doesn't, so `main` can't simply be moved forward. Git compares the tips of both branches with the commit where they split, combines their changes, then makes a **merge commit**. In the terminal, Git opens an editor with the message `Merge branch 'opening-hours'` already filled in. Save and close the editor, or add `--no-edit` if that default message is enough.
 
-## Membaca grafik merge
+## Reading the merge graph
 
-Tampilkan grafiknya, plus detail commit paling atas:
+Show the graph, plus the details of the top commit:
 
 ```bash
 git log --oneline --graph --all
@@ -111,11 +111,11 @@ Date:   Mon Jan 5 09:13:00 2026 +0700
     Merge branch 'opening-hours'
 ```
 
-Baca grafiknya dari bawah. Garis bercabang di `|/`, tempat `opening-hours` dibuat, lalu bertemu lagi di `|\` pada merge commit. Garis kiri berisi commit dari `main`, dan garis kanan dari `opening-hours`. Baris `* |` berarti commit itu ada di garis kiri, sementara garis kanan cuma lewat di sampingnya. Baris `Merge:` di output kedua menunjukkan bahwa merge commit punya dua induk, satu dari tiap branch.
+Read the graph from the bottom. The line splits at `|/`, where `opening-hours` was created, then joins again at `|\` on the merge commit. The left line holds commits from `main`, and the right line holds commits from `opening-hours`. A row `* |` means that commit is on the left line, while the right line just passes by next to it. The line `Merge:` in the second output shows that the merge commit has two parents, one from each branch.
 
-## Memaksa merge commit dengan --no-ff
+## Forcing a merge commit with --no-ff
 
-Kadang tim ingin setiap fitur tercatat sebagai satu merge commit, walaupun fast-forward sebenarnya bisa dilakukan. Opsi `--no-ff` melakukan itu:
+Sometimes a team wants every feature recorded as one merge commit, even when a fast-forward could actually be done. The `--no-ff` option does that:
 
 ```bash
 git switch -c monday-promo
@@ -147,11 +147,11 @@ Merge made by the 'ort' strategy.
 * 54a3968 Start the coffee shop project
 ```
 
-`main` nggak punya commit baru sejak `monday-promo` dibuat, tapi Git tetap membuat merge commit, dan `Add Monday promo` dapat jalurnya sendiri di grafik. Coba juga `git log --oneline --first-parent`: commit di dalam `opening-hours` dan `monday-promo` disembunyikan, dan masing-masing cuma terwakili oleh merge commit-nya.
+`main` got no new commits since `monday-promo` was created, but Git still makes a merge commit, and `Add Monday promo` gets its own lane in the graph. Also try `git log --oneline --first-parent`: the commits inside `opening-hours` and `monday-promo` are hidden, and each is represented only by its merge commit.
 
-## Merapikan branch yang udah digabung
+## Tidying up merged branches
 
-`git branch --merged` menampilkan branch yang seluruh commit-nya udah ada di branch aktif. Branch di daftar itu aman dihapus dengan `-d`:
+`git branch --merged` lists the branches whose commits are all already in the active branch. Branches in that list are safe to delete with `-d`:
 
 ```bash
 git branch --merged
@@ -168,16 +168,16 @@ Deleted branch opening-hours (was 722c0ec).
 Deleted branch monday-promo (was 293980c).
 ```
 
-Commit-nya tetap ada di riwayat `main`. Yang hilang cuma label branch-nya.
+The commits are still in the history of `main`. Only the branch label is gone.
 
 <Aside type="caution">
-`git merge nama-branch` selalu menarik branch itu ke branch yang sedang aktif. Kalau kamu lupa pindah ke `main` dulu, `main` malah ikut tergabung ke branch fitur. Cek baris `On branch` di `git status` sebelum merge.
+`git merge branch-name` always pulls that branch into the active branch. If you forget to switch to `main` first, `main` gets merged into the feature branch instead. Check the `On branch` line in `git status` before merging.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Kalau branch tujuan belum bergerak, `git merge` cukup melakukan fast-forward tanpa commit baru.
-- Kalau kedua branch sama-sama maju, Git membuat merge commit yang punya dua induk.
-- `git log --oneline --graph --all` memperlihatkan tempat branch berpisah dan bergabung lagi.
-- `--no-ff` memaksa merge commit walaupun fast-forward bisa dilakukan.
-- `git branch --merged` menunjukkan branch yang aman dihapus dengan `git branch -d`.
+- If the target branch hasn't moved, `git merge` just does a fast-forward with no new commit.
+- If both branches moved forward, Git makes a merge commit with two parents.
+- `git log --oneline --graph --all` shows where branches split and join again.
+- `--no-ff` forces a merge commit even when a fast-forward is possible.
+- `git branch --merged` shows the branches that are safe to delete with `git branch -d`.

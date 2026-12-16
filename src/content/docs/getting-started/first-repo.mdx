@@ -1,17 +1,17 @@
 ---
-title: Repo Pertama
-description: Membuat repo dari folder kosong dengan git init, membuat commit pertama, membaca git status dan git log, lalu mengenal isi folder .git.
+title: "Your First Repo"
+description: "Create a repo from an empty folder with git init, make the first commit, read git status and git log, then get to know what is inside the .git folder."
 sidebar:
   order: 3
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Rani mau mulai melacak website kedainya pakai Git. Semuanya berawal dari folder kosong dan satu perintah, `git init`.
+Rani wants to start tracking her cafe's website with Git. It all begins with an empty folder and one command, `git init`.
 
-## Membuat repo
+## Creating a repo
 
-Buat folder proyek, masuk ke dalamnya, lalu jadikan folder itu repo:
+Create a project folder, go into it, then turn that folder into a repo:
 
 ```bash
 mkdir coffee-shop
@@ -20,10 +20,10 @@ git init
 ```
 
 ```text
-Initialized empty Git repository in /home/kamu/coffee-shop/.git/
+Initialized empty Git repository in /home/you/coffee-shop/.git/
 ```
 
-Kalau `init.defaultBranch` belum kamu atur, Git mencetak beberapa baris `hint:` soal nama branch `master` sebelum baris itu. Repo yang baru dibuat masih kosong, dan `git status` mengatakan hal yang sama:
+If you haven't set `init.defaultBranch`, Git prints a few `hint:` lines about the branch name `master` before that line. The newly created repo is still empty, and `git status` says the same thing:
 
 ```bash
 git status
@@ -37,9 +37,9 @@ No commits yet
 nothing to commit (create/copy files and use "git add" to track)
 ```
 
-## File pertama
+## The first file
 
-Buat file `README.md` di folder `coffee-shop` dengan editor apa pun:
+Create a `README.md` file in the `coffee-shop` folder with any editor:
 
 ```md title="README.md"
 # Rani's Coffee Shop
@@ -47,7 +47,7 @@ Buat file `README.md` di folder `coffee-shop` dengan editor apa pun:
 Website with the menu and opening hours of the shop.
 ```
 
-Lalu tanya Git lagi:
+Then ask Git again:
 
 ```bash
 git status
@@ -65,11 +65,11 @@ Untracked files:
 nothing added to commit but untracked files present (use "git add" to track)
 ```
 
-Git melihat ada file baru, tapi belum melacaknya. File berstatus untracked nggak ikut masuk commit sampai kamu memintanya, dan petunjuk dalam kurung di output itu udah menyebut caranya.
+Git sees there is a new file, but doesn't track it yet. A file with the status untracked doesn't go into a commit until you ask for it, and the hint in parentheses in that output already names how.
 
-## Staging dan commit
+## Staging and committing
 
-Membuat commit di Git butuh dua langkah. `git add` memasukkan file ke staging area, semacam meja tempat kamu menyusun isi commit berikutnya. `git commit` lalu memotret isi meja itu jadi satu commit.
+Making a commit in Git takes two steps. `git add` puts a file in the staging area, a kind of desk where you lay out the contents of the next commit. `git commit` then takes a photo of that desk as one commit.
 
 ```bash
 git add README.md
@@ -96,11 +96,11 @@ git commit -m "Add README"
  create mode 100644 README.md
 ```
 
-Opsi `-m` berisi pesan commit. Tanpa `-m`, Git membuka editor yang kamu atur di `core.editor` buat menulis pesannya. Keterangan `(root-commit)` cuma muncul di commit pertama, karena commit itu belum punya commit sebelumnya. Tujuh karakter setelahnya, `9e8ec92`, itu versi pendek ID commit. Hash dan tanggal commit di komputermu bakal beda dengan yang ada di situs ini, karena hash dihitung dari isi commit, termasuk waktu dan identitas pembuatnya.
+The `-m` option holds the commit message. Without `-m`, Git opens the editor you set in `core.editor` to write the message. The note `(root-commit)` only shows up on the first commit, because it has no commit before it. The seven characters after it, `9e8ec92`, are the short form of the commit ID. The hash and date of the commit on your computer will differ from what is on this site, because a hash is worked out from the contents of the commit, including its time and its author's identity.
 
-## Melihat riwayat
+## Looking at the history
 
-Tambahkan daftar menu sebagai commit kedua, lalu tampilkan riwayatnya:
+Add a menu list as the second commit, then show the history:
 
 ```bash
 echo "Milk coffee 18000" > menu.txt
@@ -117,11 +117,11 @@ git log --oneline
 9e8ec92 Add README
 ```
 
-`git log --oneline` menampilkan satu commit per baris, yang terbaru di atas. Keterangan `(HEAD -> main)` di baris pertama berarti kamu sedang berada di branch `main`, dan branch itu menunjuk ke commit paling baru.
+`git log --oneline` shows one commit per line, the newest on top. The note `(HEAD -> main)` on the first line means you are on the branch `main`, and that branch points at the newest commit.
 
-## Isi folder .git
+## What is inside the .git folder
 
-Riwayat tadi disimpan di folder tersembunyi `.git`:
+That history is stored in the hidden folder `.git`:
 
 ```bash
 ls -a
@@ -136,9 +136,9 @@ HEAD            description  index  logs  refs
 ref: refs/heads/main
 ```
 
-Folder `objects` menyimpan isi semua snapshot dalam bentuk terkompresi, `refs` menyimpan posisi tiap branch, dan `config` berisi pengaturan level local. File `HEAD` cuma berisi satu baris yang menunjuk ke branch aktif. Jangan mengubah isi `.git` dengan tangan, karena satu file yang rusak bisa bikin Git menolak membaca repo-mu.
+The `objects` folder holds the contents of every snapshot in compressed form, `refs` holds the position of each branch, and `config` holds settings at the local level. The `HEAD` file holds just one line pointing at the active branch. Don't edit the contents of `.git` by hand, because one damaged file can make Git refuse to read your repo.
 
-Menghapus `.git` sama dengan menghapus seluruh riwayat. File `README.md` dan `menu.txt` tetap ada, tapi foldernya kembali jadi folder biasa. Coba buktikan di salinan repo, bukan di aslinya:
+Deleting `.git` is the same as deleting the whole history. The files `README.md` and `menu.txt` stay, but the folder goes back to being an ordinary folder. Try it on a copy of the repo, not the original:
 
 ```bash
 cd ..
@@ -152,13 +152,13 @@ git status
 fatal: not a git repository (or any of the parent directories): .git
 ```
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Jalankan `git status` sebelum agent mulai dan setelah agent selesai. File yang baru dibuatnya muncul di bagian `Untracked files`, termasuk yang mungkin nggak kamu minta, kayak skrip uji coba atau file log. File lama yang diubahnya muncul di `Changes not staged for commit`.
+<Aside type="tip" title="If an AI agent does the work">
+Run `git status` before the agent starts and after it finishes. Files it just created show up under `Untracked files`, including ones you may not have asked for, like test scripts or log files. Old files it changed show up under `Changes not staged for commit`.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- `git init` mengubah folder biasa jadi repo dengan membuat subfolder `.git`.
-- File baru berstatus untracked sampai kamu menjalankan `git add`, yang memasukkannya ke staging area.
-- `git commit -m "pesan"` membuat snapshot dari isi staging area, dan `git log --oneline` menampilkan riwayatnya.
-- Seluruh riwayat tinggal di `.git`. Jangan diubah manual, dan jangan dihapus kecuali kamu memang mau membuang riwayatnya.
+- `git init` turns an ordinary folder into a repo by creating a `.git` subfolder.
+- A new file is untracked until you run `git add`, which puts it in the staging area.
+- `git commit -m "message"` makes a snapshot of what is in the staging area, and `git log --oneline` shows the history.
+- The whole history lives in `.git`. Don't change it by hand, and don't delete it unless you really want to throw the history away.

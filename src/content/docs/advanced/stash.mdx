@@ -1,16 +1,16 @@
 ---
-title: Stash
-description: Menyimpan perubahan setengah jadi dengan git stash, menyelesaikan urusan lain, lalu mengembalikannya lewat pop atau apply.
+title: "Stash"
+description: "Save half-finished changes with git stash, handle something else, then bring them back with pop or apply."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Rani sedang menyusun menu musim hujan saat Budi mengabari bahwa jam tutup di `README.md` salah tulis. Menu barunya belum layak di-commit, padahal perbaikan jam tutup harus beres sekarang juga.
+Rani is putting together the rainy season menu when Budi says the closing time in `README.md` is misspelled. The new menu isn't ready to commit, yet the closing time fix has to be done right now.
 
 <details>
-<summary>Siapkan repo latihan</summary>
+<summary>Set up the practice repo</summary>
 
 ```bash
 mkdir coffee-shop && cd coffee-shop
@@ -23,13 +23,13 @@ git commit -q -m "Add initial menu"
 
 </details>
 
-## Menyimpan pekerjaan setengah jadi
+## Saving half-finished work
 
-`git stash` menyimpan perubahan yang belum di-commit ke tempat terpisah, lalu mengembalikan working tree ke kondisi commit terakhir. Rani sudah mengubah `menu.txt` dan membuat file baru `promo.txt`:
+`git stash` saves changes that haven't been committed into a separate place, then returns the working tree to the state of the last commit. Rani has changed `menu.txt` and created a new file, `promo.txt`:
 
 ```bash
 printf 'Ginger drink 12000\nGinger coffee 16000\n' >> menu.txt
-echo "Promo musim hujan: wedang jahe 10000" > promo.txt
+echo "Rainy season promo: ginger tea 10000" > promo.txt
 git stash push -m "rainy season menu"
 git status --short
 ```
@@ -39,7 +39,7 @@ Saved working directory and index state On main: rainy season menu
 ?? promo.txt
 ```
 
-`menu.txt` sudah tersimpan, tapi `promo.txt` tertinggal. Secara default, stash cuma mengurus file yang sudah dilacak Git. Kembalikan dulu dengan `pop` (dibahas di bawah), lalu ulangi dengan `-u` supaya file untracked ikut tersimpan:
+`menu.txt` is saved, but `promo.txt` was left behind. By default, stash only deals with files Git already tracks. Bring it back first with `pop` (covered below), then do it again with `-u` so untracked files are saved too:
 
 ```bash
 git stash pop -q
@@ -51,9 +51,9 @@ git status --short
 Saved working directory and index state On main: rainy season menu
 ```
 
-Kali ini `git status --short` nggak mencetak apa-apa, tanda working tree sudah bersih. Teks dari `-m` jadi label stash. Perintah `git stash` tanpa argumen juga menyimpan perubahan, hanya saja labelnya otomatis berupa `WIP on main` diikuti commit terakhir, dan label seperti itu susah dibedakan kalau stash-nya banyak.
+This time `git status --short` prints nothing, a sign that the working tree is clean. The text from `-m` becomes the label of the stash. A plain `git stash` also saves the changes, but its label is automatically `WIP on main` followed by the last commit, and labels like that are hard to tell apart when there are many stashes.
 
-Dengan working tree bersih, Rani membereskan jam tutup:
+With a clean working tree, Rani fixes the closing time:
 
 ```bash
 printf '# Coffee Shop\nOpen every day 07.00-22.00\n' > README.md
@@ -65,9 +65,9 @@ git commit -am "Fix closing time"
  1 file changed, 1 insertion(+), 1 deletion(-)
 ```
 
-## Melihat isi stash
+## Looking inside a stash
 
-Daftar stash dan isinya bisa dilihat kapan saja:
+The list of stashes and their contents can be seen at any time:
 
 ```bash
 git stash list
@@ -87,11 +87,11 @@ index 8dfe230..39dc90b 100644
 +Ginger coffee 16000
 ```
 
-`stash@{0}` selalu stash terbaru, dan yang lebih lama bergeser jadi `stash@{1}`, `stash@{2}`, dan seterusnya. Diff di atas cuma memuat `menu.txt`, karena `git stash show` menyembunyikan file untracked. Tambahkan `--include-untracked` kalau mau melihat `promo.txt` juga.
+`stash@{0}` is always the newest stash, and older ones shift to `stash@{1}`, `stash@{2}`, and so on. The diff above only holds `menu.txt`, because `git stash show` hides untracked files. Add `--include-untracked` if you want to see `promo.txt` too.
 
-## pop atau apply
+## pop or apply
 
-Urusan jam tutup selesai, saatnya melanjutkan menu:
+The closing time is sorted out, so it's time to get back to the menu:
 
 ```bash
 git stash pop
@@ -109,18 +109,18 @@ Untracked files:
         promo.txt
 
 no changes added to commit (use "git add" and/or "git commit -a")
-Dropped refs/stash@{0} (15c387ba1d5a6d1c78428e28499c294f990404a9)
+Dropped refs/stash@{0} (fff1c2717be50a457d2d8c97192db5dc381b3d8a)
 ```
 
-`pop` mengembalikan perubahan, lalu membuang stash-nya dari daftar, seperti terlihat di baris `Dropped`. `git stash apply` juga mengembalikan perubahan, tapi stash-nya tetap disimpan. Ini berguna kalau perubahan yang sama mau dipasang di beberapa branch. Stash yang sudah nggak perlu dibuang dengan `git stash drop`.
+`pop` brings back the changes, then removes the stash from the list, as the `Dropped` line shows. `git stash apply` also brings back the changes, but keeps the stash. That is useful if the same changes need to go onto several branches. A stash you no longer need is thrown away with `git stash drop`.
 
 <Aside type="caution">
-Kalau isi stash bentrok dengan commit yang masuk belakangan, `pop` berhenti dengan `CONFLICT` dan menulis `The stash entry is kept in case you need it again.` Selesaikan konfliknya seperti di bab [Menyelesaikan Konflik](../../branch/conflicts/), lalu buang stash itu sendiri dengan `git stash drop`.
+If the contents of a stash clash with commits that came in later, `pop` stops with `CONFLICT` and writes `The stash entry is kept in case you need it again.` Resolve the conflict as in the chapter [Resolving Conflicts](../../branch/conflicts/), then throw away the stash itself with `git stash drop`.
 </Aside>
 
-## Alternatif: commit WIP di branch
+## An alternative: a WIP commit on a branch
 
-Stash gampang terlupa, karena nggak muncul di `git log` dan nggak ikut ter-push. Kalau pekerjaannya bakal ditinggal lebih lama, commit sementara di branch sendiri lebih aman. `git add -A` memasukkan semua perubahan, termasuk file baru:
+A stash is easy to forget, because it doesn't show up in `git log` and isn't pushed. If the work is going to be left for a longer time, a temporary commit on a branch of its own is safer. `git add -A` takes in every change, including new files:
 
 ```bash
 git switch -c wip-rainy-season
@@ -131,21 +131,21 @@ git switch main
 
 ```text
 Switched to a new branch 'wip-rainy-season'
-[wip-rainy-season 3a364db] WIP: rainy season menu and promo
+[wip-rainy-season e208440] WIP: rainy season menu and promo
  2 files changed, 3 insertions(+)
  create mode 100644 promo.txt
 Switched to branch 'main'
 ```
 
-`main` kembali bersih, sementara pekerjaan tadi aman di branch `wip-rainy-season` dan bisa di-push sebagai cadangan. Saat dilanjutkan, rapikan commit WIP itu dengan `git commit --amend` sebelum diajukan lewat pull request.
+`main` is clean again, while the earlier work is safe on the branch `wip-rainy-season` and can be pushed as a backup. When you pick it up again, tidy that WIP commit with `git commit --amend` before submitting it through a pull request.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Agent bisa saja menjalankan `git stash` supaya test berjalan di working tree yang bersih, lalu lupa mengembalikannya. Setelah sesi agent selesai, jalankan `git stash list`. Kalau ada entri yang nggak kamu kenal, periksa isinya dengan `git stash show -p --include-untracked stash@{0}` sebelum memutuskan pop atau drop.
+<Aside type="tip" title="If an AI agent does the work">
+An agent may run `git stash` so tests run on a clean working tree, then forget to bring the changes back. After the agent's session ends, run `git stash list`. If there is an entry you don't recognize, look at its contents with `git stash show -p --include-untracked stash@{0}` before deciding to pop or drop it.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- `git stash push -m "pesan"` menyimpan perubahan yang belum di-commit dan membersihkan working tree. Tambahkan `-u` supaya file untracked ikut tersimpan.
-- `git stash list` menampilkan daftar stash dengan `stash@{0}` sebagai yang terbaru, dan `git stash show -p` menampilkan isinya.
-- `pop` mengembalikan perubahan lalu menghapus stash-nya, sementara `apply` membiarkannya tetap ada. Saat terjadi konflik, stash nggak ikut dihapus.
-- Pekerjaan yang bakal ditinggal lama lebih aman sebagai commit WIP di branch sendiri.
+- `git stash push -m "message"` saves uncommitted changes and cleans the working tree. Add `-u` so untracked files are saved too.
+- `git stash list` shows the stashes with `stash@{0}` as the newest, and `git stash show -p` shows their contents.
+- `pop` brings the changes back and removes the stash, while `apply` leaves it in place. When there is a conflict, the stash isn't removed.
+- Work that will be left for a long time is safer as a WIP commit on its own branch.
