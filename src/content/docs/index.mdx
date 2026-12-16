@@ -19,7 +19,7 @@ hero:
 import { Icon } from '@astrojs/starlight/components';
 
 <div class="home-stats">
-	<div><strong>19</strong><span>bab pendek</span></div>
+	<div><strong>21</strong><span>bab pendek</span></div>
 	<div><strong>5</strong><span>bagian materi</span></div>
 	<div><strong>149</strong><span>blok kode untuk dicoba</span></div>
 </div>
@@ -51,15 +51,15 @@ import { Icon } from '@astrojs/starlight/components';
 
 </section>
 
-<section class="chap" data-section="basics" data-total="4">
+<section class="chap" data-section="basics" data-total="5">
 <img class="chap__art" src="sections/basics.svg" alt="" width="240" height="96" loading="lazy" />
 
 ### Dasar
 
 <p class="chap__desc">Siklus kerja sehari-hari: staging, commit, membaca riwayat, mengabaikan file lewat .gitignore, dan membatalkan perubahan dengan aman.</p>
-<p class="chap__meta">4 bab · sekitar 15 menit<em data-progress></em></p>
+<p class="chap__meta">5 bab · sekitar 18 menit<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 4 bab</button>
+<button type="button" class="chap__open" data-chap-open>Lihat 5 bab</button>
 
 <dialog class="chap__dialog" aria-label="Daftar bab Dasar">
 <form method="dialog" class="chap__dialog-head"><strong>Dasar</strong><button type="submit" aria-label="Tutup">&times;</button></form>
@@ -69,21 +69,22 @@ import { Icon } from '@astrojs/starlight/components';
 <li><a href="basics/history/" title="Menelusuri riwayat repo dengan git log dan opsinya, membuka isi commit dengan git show, mencari commit tertentu, dan melacak asal sebuah baris dengan git blame.">Membaca Riwayat</a><small>3 mnt</small></li>
 <li><a href="basics/gitignore/" title="Menjauhkan dependency, hasil build, log, dan file rahasia dari repo dengan .gitignore, mengecek pola yang berlaku, dan berhenti melacak file yang terlanjur di-commit.">.gitignore</a><small>3 mnt</small></li>
 <li><a href="basics/undoing/" title="Membuang perubahan dengan git restore, memperbaiki commit terakhir dengan --amend, membatalkan commit lewat git revert, dan memahami tiga mode git reset.">Membatalkan Perubahan</a><small>4 mnt</small></li>
+<li><a href="basics/diff/" title="Melihat perubahan baris per baris dengan git diff, membedakan perubahan yang belum di-stage dan yang sudah, dan membaca hunk supaya kamu tahu persis apa yang akan masuk ke commit.">Membaca Diff</a><small>3 mnt</small></li>
 </ol>
 
 </dialog>
 
 </section>
 
-<section class="chap" data-section="branch" data-total="4">
+<section class="chap" data-section="branch" data-total="5">
 <img class="chap__art" src="sections/branch.svg" alt="" width="240" height="96" loading="lazy" />
 
 ### Branch
 
 <p class="chap__desc">Bekerja di beberapa jalur sekaligus: membuat branch, menggabungkannya lewat merge atau rebase, dan menyelesaikan konflik.</p>
-<p class="chap__meta">4 bab · sekitar 10 menit<em data-progress></em></p>
+<p class="chap__meta">5 bab · sekitar 13 menit<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 4 bab</button>
+<button type="button" class="chap__open" data-chap-open>Lihat 5 bab</button>
 
 <dialog class="chap__dialog" aria-label="Daftar bab Branch">
 <form method="dialog" class="chap__dialog-head"><strong>Branch</strong><button type="submit" aria-label="Tutup">&times;</button></form>
@@ -93,6 +94,7 @@ import { Icon } from '@astrojs/starlight/components';
 <li><a href="branch/merge/" title="Menggabungkan branch dengan git merge, membedakan fast-forward dan merge commit, membaca grafiknya, dan merapikan branch yang udah digabungkan.">Merge</a><small>3 mnt</small></li>
 <li><a href="branch/conflicts/" title="Memahami kenapa merge bisa berhenti karena konflik, membaca penanda konflik, menyelesaikannya, atau membatalkan merge dengan git merge --abort.">Menyelesaikan Konflik</a><small>3 mnt</small></li>
 <li><a href="branch/rebase/" title="Memindahkan commit branch fitur ke atas main terbaru dengan git rebase, menyelesaikan konflik di tengah rebase, aturan emasnya, dan sekilas rebase interaktif.">Rebase</a><small>3 mnt</small></li>
+<li><a href="branch/cherry-pick/" title="Menyalin satu commit tertentu dari cabang lain tanpa menggabungkan seluruh cabang, lengkap dengan kapan ini berguna dan jebakan duplikasi saat cabang digabung belakangan.">Cherry-pick</a><small>3 mnt</small></li>
 </ol>
 
 </dialog>
@@ -177,8 +179,8 @@ Tiap bab berisi contoh yang bisa dijalankan, lengkap dengan output.
 
 <ol class="path">
 <li><strong>Mulai</strong><span><a href="getting-started/installation-configuration/">Instalasi dan Konfigurasi</a><a href="getting-started/first-repo/">Repo Pertama</a></span></li>
-<li><strong>Dasar</strong><span><a href="basics/staging-commit/">Staging dan Commit</a><a href="basics/history/">Riwayat</a></span></li>
-<li><strong>Branch</strong><span><a href="branch/branch-basics/">Branch Dasar</a><a href="branch/merge/">Merge</a><a href="branch/conflicts/">Konflik</a></span></li>
+<li><strong>Dasar</strong><span><a href="basics/staging-commit/">Staging dan Commit</a><a href="basics/history/">Riwayat</a><a href="basics/diff/">Membaca Diff</a></span></li>
+<li><strong>Branch</strong><span><a href="branch/branch-basics/">Branch Dasar</a><a href="branch/merge/">Merge</a><a href="branch/conflicts/">Konflik</a><a href="branch/cherry-pick/">Cherry-pick</a></span></li>
 <li><strong>Remote</strong><span><a href="remote/remote-basics/">Remote Dasar</a><a href="remote/fetch-pull/">Fetch dan Pull</a></span></li>
 <li><strong>Lanjutan</strong><span><a href="advanced/reflog/">Reflog</a><a href="advanced/stash/">Stash</a><a href="advanced/bisect/">Bisect</a></span></li>
 </ol>
