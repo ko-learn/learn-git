@@ -1,45 +1,46 @@
-<svg width="984pt" height="613pt"
- viewBox="0.00 0.00 984.00 613.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 584.07)">
+<svg width="974pt" height="607pt"
+ viewBox="0.00 0.00 974.00 607.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 578.44)">
 <title>G</title>
-<text xml:space="preserve" text-anchor="middle" x="462.99" y="-10.6" font-family="Inter, Arial, sans-serif" font-size="22.00" fill="#555555">Hash baru, isi perubahan sama</text>
+<text xml:space="preserve" text-anchor="middle" x="457.99" y="-10.6" font-family="Inter, Arial, sans-serif" font-size="22.00" fill="#555555">New hash, same change</text>
 <g id="node1" class="node">
 <title>n0</title>
-<path fill="#f8e6e2" stroke="#9b3827" stroke-width="3" d="M152.25,-334.43C152.25,-334.43 11.71,-334.43 11.71,-334.43 5.71,-334.43 -0.29,-328.43 -0.29,-322.43 -0.29,-322.43 -0.29,-267.23 -0.29,-267.23 -0.29,-261.23 5.71,-255.23 11.71,-255.23 11.71,-255.23 152.25,-255.23 152.25,-255.23 158.25,-255.23 164.25,-261.23 164.25,-267.23 164.25,-267.23 164.25,-322.43 164.25,-322.43 164.25,-328.43 158.25,-334.43 152.25,-334.43"/>
-<text xml:space="preserve" text-anchor="middle" x="81.98" y="-285.83" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Cari hash</text>
+<path fill="#f8e6e2" stroke="#9b3827" stroke-width="3" d="M137.76,-349.62C137.76,-349.62 12.19,-349.62 12.19,-349.62 6.19,-349.62 0.19,-343.62 0.19,-337.62 0.19,-337.62 0.19,-246.42 0.19,-246.42 0.19,-240.42 6.19,-234.42 12.19,-234.42 12.19,-234.42 137.76,-234.42 137.76,-234.42 143.76,-234.42 149.76,-240.42 149.76,-246.42 149.76,-246.42 149.76,-337.62 149.76,-337.62 149.76,-343.62 143.76,-349.62 137.76,-349.62"/>
+<text xml:space="preserve" text-anchor="middle" x="74.98" y="-301.02" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Find the</text>
+<text xml:space="preserve" text-anchor="middle" x="74.98" y="-265.02" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">hash</text>
 </g>
 <g id="node2" class="node">
 <title>n1</title>
-<path fill="#f8e6e2" stroke="#9b3827" stroke-width="3" d="M395.31,-352.43C395.31,-352.43 230.66,-352.43 230.66,-352.43 224.66,-352.43 218.66,-346.43 218.66,-340.43 218.66,-340.43 218.66,-249.23 218.66,-249.23 218.66,-243.23 224.66,-237.23 230.66,-237.23 230.66,-237.23 395.31,-237.23 395.31,-237.23 401.31,-237.23 407.31,-243.23 407.31,-249.23 407.31,-249.23 407.31,-340.43 407.31,-340.43 407.31,-346.43 401.31,-352.43 395.31,-352.43"/>
-<text xml:space="preserve" text-anchor="middle" x="312.98" y="-303.83" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">git</text>
-<text xml:space="preserve" text-anchor="middle" x="312.98" y="-267.83" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">cherry&#45;pick</text>
+<path fill="#f8e6e2" stroke="#9b3827" stroke-width="3" d="M380.3,-349.62C380.3,-349.62 215.65,-349.62 215.65,-349.62 209.65,-349.62 203.65,-343.62 203.65,-337.62 203.65,-337.62 203.65,-246.42 203.65,-246.42 203.65,-240.42 209.65,-234.42 215.65,-234.42 215.65,-234.42 380.3,-234.42 380.3,-234.42 386.3,-234.42 392.3,-240.42 392.3,-246.42 392.3,-246.42 392.3,-337.62 392.3,-337.62 392.3,-343.62 386.3,-349.62 380.3,-349.62"/>
+<text xml:space="preserve" text-anchor="middle" x="297.98" y="-301.02" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">git</text>
+<text xml:space="preserve" text-anchor="middle" x="297.98" y="-265.02" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">cherry&#45;pick</text>
 </g>
 <g id="edge1" class="edge">
 <title>n0&#45;&gt;n1</title>
-<path fill="none" stroke="#9b3827" stroke-width="3" d="M165.66,-294.83C177.2,-294.83 189.2,-294.83 201.16,-294.83"/>
-<polygon fill="#9b3827" stroke="#9b3827" stroke-width="3" points="200.83,-299.03 212.83,-294.83 200.83,-290.63 200.83,-299.03"/>
+<path fill="none" stroke="#9b3827" stroke-width="3" d="M151.11,-292.02C162.46,-292.02 174.38,-292.02 186.29,-292.02"/>
+<polygon fill="#9b3827" stroke="#9b3827" stroke-width="3" points="185.95,-296.22 197.95,-292.02 185.95,-287.82 185.95,-296.22"/>
 </g>
 <g id="node3" class="node">
 <title>n2</title>
-<path fill="#f8e6e2" stroke="#9b3827" stroke-width="3" d="M658.76,-352.43C658.76,-352.43 473.21,-352.43 473.21,-352.43 467.21,-352.43 461.21,-346.43 461.21,-340.43 461.21,-340.43 461.21,-249.23 461.21,-249.23 461.21,-243.23 467.21,-237.23 473.21,-237.23 473.21,-237.23 658.76,-237.23 658.76,-237.23 664.76,-237.23 670.76,-243.23 670.76,-249.23 670.76,-249.23 670.76,-340.43 670.76,-340.43 670.76,-346.43 664.76,-352.43 658.76,-352.43"/>
-<text xml:space="preserve" text-anchor="middle" x="565.98" y="-303.83" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Commit baru</text>
-<text xml:space="preserve" text-anchor="middle" x="565.98" y="-267.83" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">di main</text>
+<path fill="#f8e6e2" stroke="#9b3827" stroke-width="3" d="M640.08,-349.62C640.08,-349.62 457.88,-349.62 457.88,-349.62 451.88,-349.62 445.88,-343.62 445.88,-337.62 445.88,-337.62 445.88,-246.42 445.88,-246.42 445.88,-240.42 451.88,-234.42 457.88,-234.42 457.88,-234.42 640.08,-234.42 640.08,-234.42 646.08,-234.42 652.08,-240.42 652.08,-246.42 652.08,-246.42 652.08,-337.62 652.08,-337.62 652.08,-343.62 646.08,-349.62 640.08,-349.62"/>
+<text xml:space="preserve" text-anchor="middle" x="548.98" y="-301.02" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">New commit</text>
+<text xml:space="preserve" text-anchor="middle" x="548.98" y="-265.02" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">on main</text>
 </g>
 <g id="edge2" class="edge">
 <title>n1&#45;&gt;n2</title>
-<path fill="none" stroke="#9b3827" stroke-width="3" d="M408.52,-294.83C419.95,-294.83 431.74,-294.83 443.49,-294.83"/>
-<polygon fill="#9b3827" stroke="#9b3827" stroke-width="3" points="443.48,-299.03 455.48,-294.83 443.48,-290.63 443.48,-299.03"/>
+<path fill="none" stroke="#9b3827" stroke-width="3" d="M393.47,-292.02C404.78,-292.02 416.45,-292.02 428.06,-292.02"/>
+<polygon fill="#9b3827" stroke="#9b3827" stroke-width="3" points="427.86,-296.22 439.86,-292.02 427.86,-287.82 427.86,-296.22"/>
 </g>
 <g id="node4" class="node">
 <title>n3</title>
-<path fill="#f8e6e2" stroke="#9b3827" stroke-width="3" d="M913.6,-352.43C913.6,-352.43 736.37,-352.43 736.37,-352.43 730.37,-352.43 724.37,-346.43 724.37,-340.43 724.37,-340.43 724.37,-249.23 724.37,-249.23 724.37,-243.23 730.37,-237.23 736.37,-237.23 736.37,-237.23 913.6,-237.23 913.6,-237.23 919.6,-237.23 925.6,-243.23 925.6,-249.23 925.6,-249.23 925.6,-340.43 925.6,-340.43 925.6,-346.43 919.6,-352.43 913.6,-352.43"/>
-<text xml:space="preserve" text-anchor="middle" x="824.98" y="-303.83" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Commit lain</text>
-<text xml:space="preserve" text-anchor="middle" x="824.98" y="-267.83" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">tetap</text>
+<path fill="#f8e6e2" stroke="#9b3827" stroke-width="3" d="M903.76,-349.62C903.76,-349.62 718.2,-349.62 718.2,-349.62 712.2,-349.62 706.2,-343.62 706.2,-337.62 706.2,-337.62 706.2,-246.42 706.2,-246.42 706.2,-240.42 712.2,-234.42 718.2,-234.42 718.2,-234.42 903.76,-234.42 903.76,-234.42 909.76,-234.42 915.76,-240.42 915.76,-246.42 915.76,-246.42 915.76,-337.62 915.76,-337.62 915.76,-343.62 909.76,-349.62 903.76,-349.62"/>
+<text xml:space="preserve" text-anchor="middle" x="810.98" y="-301.02" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Other</text>
+<text xml:space="preserve" text-anchor="middle" x="810.98" y="-265.02" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">commits stay</text>
 </g>
 <g id="edge3" class="edge">
 <title>n2&#45;&gt;n3</title>
-<path fill="none" stroke="#9b3827" stroke-width="3" d="M672.26,-294.83C683.66,-294.83 695.31,-294.83 706.84,-294.83"/>
-<polygon fill="#9b3827" stroke="#9b3827" stroke-width="3" points="706.48,-299.03 718.48,-294.83 706.48,-290.63 706.48,-299.03"/>
+<path fill="none" stroke="#9b3827" stroke-width="3" d="M653.48,-292.02C664.94,-292.02 676.68,-292.02 688.33,-292.02"/>
+<polygon fill="#9b3827" stroke="#9b3827" stroke-width="3" points="688.16,-296.22 700.16,-292.02 688.16,-287.82 688.16,-296.22"/>
 </g>
 </g>
 </svg>
