@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Imagine that you wrote two pages on top of an old draft, and meanwhile the draft got a new page. You could staple the two versions together. Or you could take your two pages and put them behind the newest draft. The first way is a merge: it joins two branches with a merge commit, and the history forks. The second way is a rebase. Git puts the commits of the feature branch on top of the latest `main`, as if you had only started the feature after the last commit there.
+You wrote two pages on top of an old draft, and meanwhile the draft got a new page. You could staple the two versions together. Or you could copy your two pages and put the copies behind the newest draft. Stapling is a merge: it joins two branches with a merge commit, and the history forks. Copying is a rebase. Git puts the commits of the feature branch on top of the latest `main`, as if you had only started the feature after the last commit there.
 
 The block below creates a repo with a branch `promo-feature` that's one commit behind `main`. Run it from a folder that doesn't contain `coffee-shop` yet:
 
