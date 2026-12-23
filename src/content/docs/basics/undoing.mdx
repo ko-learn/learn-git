@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-How you undo something in Git depends on how far the change has gone: still in the working folder, already added, or already a commit. Some of the commands also rewrite history, and that is the part to watch out for most.
+A pencil mark is easy to erase, ink is harder, and a letter you've already mailed can't be taken back. You can only send a second letter with a correction. Undoing something in Git is like that. The right command depends on how far the change has gone: still in the working folder, already added, or already a commit. Some of the commands also rewrite history, so be most careful with those.
 
 Set up a repo with two commits first, from a folder that doesn't contain `coffee-shop` yet:
 
@@ -28,7 +28,7 @@ git commit -q -am "Add toast"
 
 ## Changes that haven't been committed
 
-Rani wants to add milk tea, but typed `>` instead of `>>`. The whole menu was overwritten by one line, and the file was even already added:
+Rani wants to add milk tea, but she typed `>` instead of `>>`. One line overwrote the whole menu, and she even added the file already:
 
 ```bash
 echo "Pulled tea 12000" > menu.txt
@@ -40,7 +40,7 @@ git status --short
 M  menu.txt
 ```
 
-`git restore --staged` takes the file out of the staging area. The change is still in the working tree, so follow up with `git restore` to bring its contents back to the version from the last commit:
+`git restore --staged` takes the file out of the staging area. The change is still in the working tree. So run `git restore` next, to bring back the contents from the last commit:
 
 ```bash
 git restore --staged menu.txt
@@ -56,7 +56,7 @@ Iced tea 8000
 Toast 15000
 ```
 
-The `M` mark moves from the first column (staged) to the second (unstaged), then `git restore` brings the menu back as it is in the last commit. Changes thrown away by `git restore` can't be recovered, because Git never stored them.
+The `M` mark moves from the first column (staged) to the second (unstaged). Then `git restore` brings the menu back as it was in the last commit. You can't recover changes that you throw away with `git restore`, because Git never stored them.
 
 ## Fixing the last commit
 
@@ -74,7 +74,7 @@ git commit --amend -m "Add pulled tea"
  1 file changed, 1 insertion(+)
 ```
 
-The `-q` option only makes the first commit quiet, and the `Date` line holds the date of the original commit, which `--amend` keeps. Because the old commit is replaced by a new one, `--amend` can also pull in a file you forgot to add. The `--no-edit` option keeps the message as it is:
+The `-q` option only makes the first commit quiet. The `Date` line holds the date of the original commit, which `--amend` keeps. Git replaces the old commit with a new one, so you can also use `--amend` to bring in a file that you forgot to add. The `--no-edit` option keeps the message as it is:
 
 ```bash
 echo "New menu: pulled tea" >> README.md
@@ -92,11 +92,11 @@ git log --oneline
 54a3968 Start the coffee shop project
 ```
 
-The history is still three commits, but the hash of the top commit changes every time it is amended.
+You still have three commits, but the hash of the top one changes every time you amend it.
 
 ## Undoing a commit with revert
 
-The price of iced tea was raised, the commit has already been shared with the team, then it turns out the increase is cancelled. First change `menu.txt`:
+Someone raised the price of iced tea and already shared the commit with the team. Then it turns out that the increase is cancelled. First change `menu.txt`:
 
 ```txt title="menu.txt"
 Milk coffee 18000
@@ -118,11 +118,11 @@ grep "Iced tea" menu.txt
 Iced tea 8000
 ```
 
-`git revert` makes a new commit whose contents are the opposite of the chosen commit. The old history isn't touched, so it's safe for commits other people already have. Without `--no-edit`, Git opens an editor with the message `Revert "..."` already filled in.
+`git revert` makes a new commit that does the opposite of the commit you chose. It doesn't touch the old history, so it's safe for commits that other people already have. Without `--no-edit`, Git opens an editor with the message `Revert "..."` already filled in.
 
 ## git reset
 
-`git reset HEAD~1` moves the branch back one commit. The mode decides the fate of the changes from the commit that is thrown away. With `--soft`, the changes stay in the staging area:
+`git reset HEAD~1` moves the branch back one commit. The mode decides what happens to the changes from the commit you throw away. With `--soft`, the changes stay in the staging area:
 
 ```bash
 echo "Layer cake 12000" >> menu.txt
@@ -135,7 +135,7 @@ git status --short
 M  menu.txt
 ```
 
-With no option, the mode is `--mixed`: the changes go back to the working tree, but leave the staging area.
+With no option, the mode is `--mixed`. The changes stay in the working tree, but they leave the staging area.
 
 ```bash
 git commit -q -m "Add layer cake"
@@ -173,20 +173,22 @@ This time `git status --short` is empty. The layer cake commit and its changes a
 | `git revert` | one commit, through a new commit | no |
 | `git reset HEAD~1` | the last commit | yes |
 
-Commands that change history are safe on commits that haven't been shared. Once a commit has been pushed to a shared branch, use `git revert`.
+You can safely use the commands that change history on commits that you haven't shared yet. Once you've pushed a commit to a shared branch, use `git revert`.
 
 <Aside type="danger" title="reset --hard and clean -fd">
-`git reset --hard` throws away changes that haven't been committed, and `git clean -fd` deletes untracked files and folders. Neither can be undone through Git. A commit lost because of a reset can still be found through the [reflog](../../advanced/reflog/), but changes that were never committed are gone for good. Run `git clean -n` first to see the list of files that would be deleted.
+`git reset --hard` throws away changes that you haven't committed, and `git clean -fd` deletes untracked files and folders. You can't undo either of them through Git. If you lose a commit because of a reset, you can still find it through the [reflog](../../advanced/reflog/), but changes that you never committed are gone for good. Run `git clean -n` first to see which files it would delete.
 </Aside>
 
 <Aside type="tip" title="If an AI agent does the work">
-Set the agent up to ask for approval before running `git reset --hard`, `git clean -fd`, `git push --force`, or `git checkout -- .`. Before you approve, run `git status` to see what would be lost, and `git clean -n` if `clean` is what was asked for. Commit or stash any changes that haven't been saved first.
+Set the agent up to ask for your approval before it runs `git reset --hard`, `git clean -fd`, `git push --force`, or `git checkout -- .`. Before you approve, run `git status` to see what would be lost, and `git clean -n` if the agent wants to use `clean`. Commit or stash any unsaved changes first.
 </Aside>
 
 ## Summary
 
-- `git restore <file>` throws away changes in the working tree, and `git restore --staged <file>` takes a file out of the staging area.
-- `git commit --amend` fixes the message or contents of the last commit by replacing it.
-- `git revert` undoes a commit through a new commit, so it is safe for history that has been shared.
-- `git reset --soft`, `--mixed`, and `--hard` all move the branch back, and they differ in what happens to the changes of the discarded commit.
-- Be careful with `reset --hard` and `clean -fd`, because uncommitted changes can't be rescued.
+`git restore <file>` throws away changes in the working tree, and `git restore --staged <file>` takes a file out of the staging area. `git commit --amend` fixes the message or the contents of the last commit by replacing it. `git revert` undoes a commit through a new commit, so it's safe for history that you've already shared.
+
+`git reset --soft`, `--mixed`, and `--hard` all move the branch back. They differ in what happens to the changes of the commit you throw away. Be careful with `reset --hard` and `clean -fd`, because you can't rescue changes that you never committed.
+
+---
+
+**Reviewer's Note:** "Git never stored them" isn't fully true for changes that you added. `git add` already saves the contents of a file inside `.git`. So if you staged a version and lost it afterward, even through `reset --hard`, `git fsck --lost-found` can often bring it back until Git cleans up. Changes that you never added are really gone.

@@ -7,19 +7,19 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Every commit stores the name and email of its author, so Git needs to know who you are before the first commit is made.
+Before you write in a guest book, you need a pen, and you sign with your name. Git is the same. You install it once, and then you tell it who you are, because every commit stores the name and email of its author. Git needs to know both before your first commit.
 
 ## Installing Git
 
-If `git --version` in the previous chapter already printed a version number, skip this part.
+If `git --version` already printed a version number in the previous chapter, skip this part.
 
-On Windows, download the Git for Windows installer from [git-scm.com](https://git-scm.com/downloads). The package also brings Git Bash, and every example on this site can be run there. The installer's default options are safe. If you are used to winget, run this command in PowerShell:
+On Windows, download the Git for Windows installer from [git-scm.com](https://git-scm.com/downloads). It also installs Git Bash, and you can run every example on this site there. The default options of the installer are safe. If you're used to winget, run this command in PowerShell:
 
 ```powershell title="Windows"
 winget install --id Git.Git -e --source winget
 ```
 
-On macOS, Apple's Command Line Tools already include Git, while the version from Homebrew is usually newer. Pick one:
+On macOS, Apple's Command Line Tools already include Git, but the version from Homebrew is usually newer. Pick one:
 
 ```bash title="macOS"
 xcode-select --install
@@ -27,7 +27,7 @@ xcode-select --install
 brew install git
 ```
 
-On Ubuntu or Debian, Git is available in the default repositories:
+On Ubuntu or Debian, you'll find Git in the default repositories:
 
 ```bash title="Ubuntu"
 sudo apt update
@@ -45,11 +45,11 @@ git config --global user.name "Rani"
 git config --global user.email "rani@example.com"
 ```
 
-If you later use GitHub or GitLab, put the email registered on that account in `user.email`, so your commits are linked to your profile. The history of a public repo can be read by anyone, so if you don't want your personal email to be visible, use the no-reply address that both services provide.
+If you're going to use GitHub or GitLab, put the email of that account in `user.email`, so your commits are linked to your profile. Anyone can read the history of a public repo. If you don't want people to see your personal email, use the no-reply address that both services offer.
 
 ## The default branch and the editor
 
-Without extra settings, Git still names the first branch in a new repo `master`, while GitHub and GitLab already use `main`. Make them match from the start. The second setting decides which editor Git opens when it needs long text, for example a commit message if you run `git commit` without `-m`.
+Without extra settings, Git still names the first branch in a new repo `master`, but GitHub and GitLab already use `main`. Make them match from the start. The second setting decides which editor Git opens when it needs a longer text from you, for example a commit message when you run `git commit` without `-m`.
 
 ```bash
 git config --global init.defaultBranch main
@@ -73,7 +73,7 @@ init.defaultbranch=main
 core.editor=code --wait
 ```
 
-The name `init.defaultBranch` is printed all in lowercase, and that is normal because Git doesn't tell upper and lower case apart in setting names. To read one value, give the name of the setting. Adding `--show-origin` also shows the file the value came from:
+Git prints the name `init.defaultBranch` all in lowercase. That's normal, because it doesn't care about upper and lower case in the names of settings. To read one value, give the name of the setting. If you add `--show-origin`, you also see which file the value came from:
 
 ```bash
 git config user.name
@@ -89,21 +89,20 @@ On your computer, the path follows your home folder, for example `C:/Users/rani/
 
 ## Three levels of configuration
 
-A `--global` setting is stored in `~/.gitconfig` and applies to every repo of your user. Below it is the system level, which applies to every user on that computer and is usually filled in by the installer. Above it is the local level, stored in `.git/config`, which applies to only one repo. If one setting shows up at several levels, the one closest to the repo wins: local beats global, and global beats system.
+A `--global` setting is stored in `~/.gitconfig` and applies to every repo of your user. Below it is the system level, which applies to every user on that computer. Usually the installer fills it in. Above it is the local level, stored in `.git/config`, which applies to only one repo. If the same setting shows up at several levels, the one closest to the repo wins: local beats global, and global beats system.
 
-The local level is useful when you have an office repo. Run `git config user.email "rani@office.example"` without `--global` from inside that repo, and commits there use the office email, while other repos keep using the personal one.
+The local level helps when you have a repo from the office. Run `git config user.email "rani@office.example"` without `--global` from inside that repo. Commits there then use the office email, and your other repos keep using the personal one.
 
 <Aside type="caution" title="Line endings on Windows">
-Windows ends lines of text with CRLF, while macOS and Linux only use LF. The Git for Windows installer usually sets `core.autocrlf` to `true`, so when you run `git add` you may see `warning: in the working copy of 'menu.txt', LF will be replaced by CRLF the next time Git touches it`. That message is only a notice, and the output on this site doesn't show it on purpose. On macOS and Linux, leave `core.autocrlf` empty or set it to `input`.
+Windows ends lines of text with CRLF, but macOS and Linux only use LF. The Git for Windows installer usually sets `core.autocrlf` to `true`. So when you run `git add`, you may see `warning: in the working copy of 'menu.txt', LF will be replaced by CRLF the next time Git touches it`. That message is only a notice, and we left it out of the output on this site on purpose. On macOS and Linux, leave `core.autocrlf` empty or set it to `input`.
 </Aside>
 
 <Aside type="tip" title="If an AI agent does the work">
-If a commit fails because the identity isn't set, an agent may run `git config` itself with an invented name or email. After its session is done, run `git config --global --list`, then check the author of the last commit with `git log -1 --format='%an <%ae>'`.
+If a commit fails because the identity isn't set, an agent may run `git config` itself with a made-up name or email. When its session is done, run `git config --global --list`, then check the author of the last commit with `git log -1 --format='%an <%ae>'`.
 </Aside>
 
 ## Summary
 
-- Windows uses Git for Windows (which also gives you Git Bash), macOS uses the Command Line Tools or Homebrew, and Ubuntu uses `apt`.
-- Set `user.name` and `user.email` before the first commit. The email of your GitHub account links commits to your profile, and a no-reply address keeps your personal email hidden.
-- `init.defaultBranch main` and `core.editor` only need to be set once with `--global`.
-- If a setting exists at the system, global, and local levels at once, the local level wins.
+On Windows you use Git for Windows (which also gives you Git Bash), on macOS the Command Line Tools or Homebrew, and on Ubuntu `apt`. Set `user.name` and `user.email` before your first commit. With the email of your GitHub account, your commits are linked to your profile, and with a no-reply address, your personal email stays hidden.
+
+You only need to set `init.defaultBranch main` and `core.editor` once, with `--global`. If a setting exists at the system, global, and local levels at once, the local level wins.

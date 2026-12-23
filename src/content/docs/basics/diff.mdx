@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Before committing, the best habit is to look at what has actually changed. Many commits carry accidental changes because their author never looked at the diff. `git diff` answers that.
+Before you sign a contract, you read what changed since the last version. Do the same before you commit. Many commits carry changes that got in by accident, because the author never looked at the diff. `git diff` shows you what has really changed.
 
 <details>
 <summary>Set up the practice repo</summary>
@@ -44,11 +44,11 @@ index 2c7f871..e4e0fb4 100644
 +Ginger drink 12000
 ```
 
-Lines that start with `-` were removed, and lines that start with `+` were added. The changed tea price shows up as one line removed and one line added, because Git treats a change inside a line as a line replacement. The part `@@ -1,3 +1,4 @@` shows the position: three lines starting at line 1 in the old version, which become four lines starting at line 1 in the new version.
+Lines that start with `-` were removed, and lines that start with `+` were added. The new tea price shows up as one removed line and one added line, because Git treats a change inside a line as a replacement of the whole line. The part `@@ -1,3 +1,4 @@` shows the position. Three lines starting at line 1 in the old version become four lines starting at line 1 in the new version.
 
 ## Staged diffs
 
-After `git add`, the changes move to the staging area and a plain `git diff` becomes empty. To see what will go into the commit, add `--staged`.
+After `git add`, the changes move to the staging area, and a plain `git diff` has nothing left to show. To see what will go into the commit, add `--staged`.
 
 ```bash
 git add menu.txt
@@ -71,7 +71,7 @@ index 2c7f871..e4e0fb4 100644
 +Ginger drink 12000
 ```
 
-The first command prints nothing, then `--staged` shows the same changes. A good habit: run `git diff --staged` before every commit, to make sure only what you meant goes in.
+The first command prints nothing, then `--staged` shows the same changes. Make it a habit to run `git diff --staged` before every commit, so only the changes you meant go in.
 
 ## A summary of changes
 
@@ -86,11 +86,11 @@ git diff --staged --stat
  1 file changed, 2 insertions(+), 1 deletion(-)
 ```
 
-The result is one line per file with the number of lines changed. It's a fast way to check that no file came along that shouldn't have.
+You get one line per file with the number of changed lines. It's a fast way to check that no file came along that shouldn't have.
 
 ## Comparing two commits
 
-You can also compare two points in history. After a commit, compare the previous commit with the newest one.
+You can also compare two points in history. Make a commit, then compare the one before it with the newest one.
 
 ```bash
 git commit -q -m "Raise tea price, add ginger drink"
@@ -102,15 +102,14 @@ git diff HEAD~1 HEAD --stat
  1 file changed, 2 insertions(+), 1 deletion(-)
 ```
 
-`HEAD~1` means one commit before `HEAD`. This pattern is useful to see what changed between releases or between branches.
+`HEAD~1` means one commit before `HEAD`. Use the same pattern to see what changed between two releases or two branches.
 
 <Aside type="tip" title="If an AI agent does the work">
-Before accepting a commit from an agent, run `git diff --staged --stat` and read the diff. Look for unrelated files, large whitespace changes, and secret files that got staged.
+Before you accept a commit from an agent, run `git diff --staged --stat` and read the diff. Look for unrelated files, large whitespace changes, and secret files that got staged.
 </Aside>
 
 ## Summary
 
-- `git diff` shows unstaged changes, and `git diff --staged` shows what will go into the commit.
-- A `-` line is removed, a `+` line is added, and `@@` shows where the change is.
-- `--stat` gives a per-file summary for a quick check.
-- `git diff HEAD~1 HEAD` compares two commits.
+`git diff` shows unstaged changes, and `git diff --staged` shows what will go into the commit. In the output, a `-` line was removed, a `+` line was added, and `@@` shows where the change is.
+
+`--stat` gives you a summary per file for a quick check, and `git diff HEAD~1 HEAD` compares two commits.

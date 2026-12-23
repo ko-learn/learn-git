@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Up to this chapter, the whole history of `coffee-shop` has lived only on Rani's laptop. If that laptop breaks, the history goes with it, and Budi, who wants to help with the cafe's website, can't get the code yet.
+If your only photo album is at home and the house floods, the photos are gone. Until now, the whole history of `coffee-shop` lives only on Rani's laptop. If that laptop breaks, the history goes with it. And Budi, who wants to help with the website, can't get the code yet. A remote solves both problems: it's a copy of the repo somewhere else.
 
 <details>
 <summary>Set up the practice repo</summary>
@@ -24,7 +24,7 @@ git commit -q -m "Add initial menu"
 
 ## A practice server
 
-In a real project, the server is usually GitHub or GitLab. For practice, one folder on your computer is enough. That folder holds a **bare repository**: a repo with no working tree, holding only the Git database like what is inside a `.git` folder. Git servers store repos this way too, because nobody edits files directly on the server.
+In a real project, the server is usually GitHub or GitLab. For practice, a folder on your computer is enough. That folder holds a **bare repository**. It's a repo with no working tree, just the Git database that you normally find inside a `.git` folder. Git servers store repos this way too, because nobody edits files directly on the server.
 
 ```bash
 git init --bare ~/server/coffee-shop.git
@@ -34,11 +34,11 @@ git init --bare ~/server/coffee-shop.git
 Initialized empty Git repository in /home/you/server/coffee-shop.git/
 ```
 
-The `.git` ending on the folder name is just a habit that marks a bare repository.
+The `.git` at the end of the folder name is just a habit. It tells people that this is a bare repository.
 
 ## Registering a remote
 
-Rani's repo needs to know the address of that server. The address is recorded as a remote, with a short name so it doesn't have to be typed again. Almost every project names its main server `origin`.
+Rani's repo needs to know the address of that server. Git records the address as a remote with a short name, so you don't have to type it again. Almost every project calls its main server `origin`.
 
 ```bash
 git remote add origin ~/server/coffee-shop.git
@@ -50,7 +50,7 @@ origin  /home/you/server/coffee-shop.git (fetch)
 origin  /home/you/server/coffee-shop.git (push)
 ```
 
-There are two lines because the address to fetch from and the address to push to may differ, though they almost always match. If the address was mistyped, replace it with `git remote set-url origin <new-address>`.
+You see two lines because you can fetch from one address and push to another, though they're almost always the same. If you mistyped the address, replace it with `git remote set-url origin <new-address>`.
 
 ## The first push
 
@@ -58,7 +58,7 @@ There are two lines because the address to fetch from and the address to push to
 git push -u origin main
 ```
 
-Your terminal also shows a few lines of progress (`Enumerating objects`, `Writing objects`, and so on) whose numbers differ on every computer. After that, Rani's first push ends with these three lines:
+Your terminal also shows a few lines of progress (`Enumerating objects`, `Writing objects`, and so on), and their numbers are different on every computer. After that, Rani's first push ends with these three lines:
 
 ```text
 To /home/you/server/coffee-shop.git
@@ -66,7 +66,7 @@ To /home/you/server/coffee-shop.git
 branch 'main' set up to track 'origin/main'.
 ```
 
-`[new branch]` shows up because the server doesn't have a `main` branch yet, so Git creates it. The last line is the result of the `-u` option: the branch `main` on Rani's laptop now has an **upstream**, which is `origin/main`. Thanks to the upstream, later `git push` and `git pull` can be typed with no arguments, and `git status` also compares your branch with the server:
+You see `[new branch]` because the server doesn't have a `main` branch yet, so Git creates it. The last line comes from the `-u` option. The branch `main` on Rani's laptop now has an **upstream**, which is `origin/main`. From now on, you can type `git push` and `git pull` with no arguments, and `git status` also compares your branch with the server:
 
 ```bash
 git status
@@ -79,7 +79,7 @@ Your branch is up to date with 'origin/main'.
 nothing to commit, working tree clean
 ```
 
-`origin/main` is called a remote-tracking branch: where `main` was on the server the last time your repo talked to it. This record isn't updated by itself, and its consequences are covered in the chapter [Fetch and Pull](../fetch-pull/).
+`origin/main` is called a remote-tracking branch. It records where `main` was on the server the last time your repo talked to it. This record doesn't update by itself. The chapter [Fetch and Pull](../fetch-pull/) shows what that means for you.
 
 ## Cloning into another folder
 
@@ -101,20 +101,20 @@ origin  /home/you/server/coffee-shop.git (push)
 9250ba4 (HEAD -> main, origin/main, origin/HEAD) Add initial menu
 ```
 
-The last argument sets the target folder. Without it, Git would use the repo name without `.git`, and the clone would fail because Rani's `coffee-shop` folder is already there. The commit hashes in Budi's clone are exactly the same as Rani's, because the commits are the same, and the label `origin/main` next to them shows that the clone already knows where `main` is on the server.
+The last argument sets the target folder. Without it, Git would use the name of the repo without `.git`, and the clone would fail because Rani's `coffee-shop` folder is already there. The commit hashes in Budi's clone are exactly the same as Rani's, because the commits are the same. The label `origin/main` next to them shows that the clone already knows where `main` is on the server.
 
 ## GitHub addresses and logging in
 
-If the server is GitHub, only the address changes. The Code button on the repo page shows that address in HTTPS and SSH forms, pick one:
+If the server is GitHub, only the address changes. The Code button on the page of the repo shows that address in an HTTPS and an SSH form. Pick one:
 
 ```bash title="GitHub"
-# lewat HTTPS
+# over HTTPS
 git remote add origin https://github.com/<account>/coffee-shop.git
 # or over SSH
 git remote add origin git@github.com:<account>/coffee-shop.git
 ```
 
-An HTTPS address needs a login, and GitHub stopped accepting account passwords for Git operations a while ago. On Windows, Git Credential Manager is installed with Git for Windows. On the first push, it asks you to sign in through a window or the browser, then saves the result. An SSH address uses a key pair: you register the public key on GitHub through Settings > SSH and GPG keys.
+With an HTTPS address, you have to log in, and GitHub stopped accepting account passwords for Git a while ago. On Windows, Git for Windows also installs Git Credential Manager. On your first push, it asks you to sign in through a window or the browser, then saves the result. An SSH address uses a key pair. You register the public key on GitHub through Settings > SSH and GPG keys.
 
 ```bash title="SSH"
 ssh-keygen -t ed25519 -C "rani@example.com"
@@ -122,20 +122,18 @@ cat ~/.ssh/id_ed25519.pub
 ssh -T git@github.com
 ```
 
-A third choice is the GitHub CLI. `gh auth login` handles the login through the browser and can also set Git up to use that login.
+A third choice is the GitHub CLI. `gh auth login` lets you log in through the browser, and it can also set Git up to use that login.
 
 ```bash title="GitHub CLI"
 gh auth login
 ```
 
 <Aside type="tip" title="If an AI agent does the work">
-Ask the agent to stop after it commits. Before pushing, check `git log --oneline origin/main..main` (the list of commits that will be sent) and `git remote -v`, in case the remote address was changed. On GitHub, set up a protection rule for `main` in the repo's Settings (the branch protection or rulesets section): require a pull request before merging, and don't give admins an exception, because an agent that pushes with your account carries your admin rights along.
+Ask the agent to stop after it commits. Before you push, check `git log --oneline origin/main..main` (the list of commits you're about to send) and `git remote -v`, in case the address of the remote was changed. On GitHub, set up a protection rule for `main` in the repo's Settings (the branch protection or rulesets section). Require a pull request before merging, and don't make an exception for admins, because an agent that pushes with your account also has your admin rights.
 </Aside>
 
 ## Summary
 
-- A remote records the address of another repo under a short name. `origin` is only the customary name for the main server, and `git remote -v` shows its address.
-- `git push -u origin main` sends the branch and sets the upstream at the same time, so later pushes and pulls need no arguments.
-- `origin/main` keeps where `main` was on the server the last time your repo connected, and doesn't change by itself.
-- `git clone` copies the whole history and sets up `origin` and the upstream in one step.
-- To GitHub, choose an HTTPS address (log in through Credential Manager or `gh auth login`) or SSH (the public key is registered on your account).
+A remote records the address of another repo under a short name. `origin` is only the usual name for the main server, and `git remote -v` shows its address. `git push -u origin main` sends the branch and sets the upstream at the same time, so later pushes and pulls need no arguments. `origin/main` remembers where `main` was on the server the last time your repo connected, and it doesn't change by itself.
+
+`git clone` copies the whole history and sets up `origin` and the upstream in one step. For GitHub, choose an HTTPS address (log in through Credential Manager or `gh auth login`) or SSH (register the public key on your account).

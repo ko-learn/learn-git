@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Rani raised the price of the milk coffee to 20000 on the branch `new-prices`. The same day, Budi changed the same line to 19000 straight on `main`, and also raised the price of the toast. Git can't guess which price is right, so the merge will stop and ask.
+Two people edit the same sentence of a letter, and each writes something different. No machine can know which one is right. That's a conflict. Rani raised the price of the milk coffee to 20000 on the branch `new-prices`. The same day, Budi changed the same line to 19000 straight on `main`, and he also raised the price of the toast. Git can't guess which price is right, so the merge will stop and ask.
 
 The block below sets up that situation. Run it from a folder that doesn't contain `coffee-shop` yet:
 
@@ -44,7 +44,7 @@ CONFLICT (content): Merge conflict in menu.txt
 Automatic merge failed; fix conflicts and then commit the result.
 ```
 
-The merge isn't finished. `git status` explains where you are now:
+The merge isn't finished. `git status` tells you where you are now:
 
 ```bash
 git status
@@ -63,7 +63,7 @@ Unmerged paths:
 no changes added to commit (use "git add" and/or "git commit -a")
 ```
 
-`both modified` means both branches changed `menu.txt` in the same place. The hint in parentheses already names the two ways out: resolve the conflict and commit, or cancel the merge.
+`both modified` means that both branches changed `menu.txt` in the same place. The hint in parentheses already names the two ways out: resolve the conflict and commit, or cancel the merge.
 
 ## Conflict markers
 
@@ -83,7 +83,7 @@ Iced tea 8000
 Toast 16000
 ```
 
-The part between `<<<<<<< HEAD` and `=======` comes from the active branch, which is `main`. The part between `=======` and `>>>>>>> new-prices` comes from the branch being merged. The toast line isn't marked at all. Budi's change on that line doesn't clash with anything, so Git took `Toast 16000` in right away. Only lines that both sides really changed are marked.
+The part between `<<<<<<< HEAD` and `=======` comes from the active branch, which is `main`. The part between `=======` and `>>>>>>> new-prices` comes from the branch you're merging. The toast line has no marks at all. Nothing clashes with Budi's change on that line, so Git took in `Toast 16000` right away. It only marks the lines that both sides really changed.
 
 ## Cancelling the merge
 
@@ -103,7 +103,7 @@ nothing to commit, working tree clean
 
 ## Resolving the conflict
 
-After talking it over, Rani and Budi agree the milk coffee sells for 20000. Repeat the merge, and the same conflict appears again:
+Rani and Budi talk it over and agree to sell the milk coffee for 20000. Repeat the merge, and you get the same conflict again:
 
 ```bash
 git merge new-prices
@@ -115,7 +115,7 @@ CONFLICT (content): Merge conflict in menu.txt
 Automatic merge failed; fix conflicts and then commit the result.
 ```
 
-Open `menu.txt`, delete the three marker lines, and leave the right content. If the file is opened in VS Code, buttons like `Accept Current Change` and `Accept Incoming Change` show up above the conflict block and do the same thing. The final result should look like this:
+Open `menu.txt`, delete the three marker lines, and leave the right content. If you open the file in VS Code, you see buttons like `Accept Current Change` and `Accept Incoming Change` above the conflict block, which do the same thing. The final result should look like this:
 
 ```txt title="menu.txt"
 Milk coffee 20000
@@ -123,7 +123,7 @@ Iced tea 8000
 Toast 16000
 ```
 
-`git add` tells Git that the conflict in that file is settled. After that, `git commit --no-edit` makes the merge commit with the default message, which also records the list of files that conflicted:
+`git add` tells Git that you've settled the conflict in that file. After that, `git commit --no-edit` makes the merge commit with the default message, which also records the list of files that conflicted:
 
 ```bash
 git add menu.txt
@@ -143,16 +143,14 @@ git log --oneline --graph
 
 ## Making conflicts rarer
 
-Conflicts show up most often on branches that live a long time and touch many files. Make small branches that are merged quickly, and pull the latest changes from `main` into your branch often, through a merge or a rebase, covered in the next chapter. Don't mix tidying the formatting of a whole file with logic changes in the same commit, because tidying touches almost every line. If you know someone else is changing the same file, tell them before you start.
+You'll see conflicts most often on branches that live a long time and touch many files. So make small branches and merge them quickly. Pull the latest changes from `main` into your branch often, through a merge or a rebase (the next chapter covers rebase). Don't clean up the formatting of a whole file in the same commit as a logic change, because that touches almost every line. And if you know that someone else is changing the same file, tell them before you start.
 
 <Aside type="tip" title="If an AI agent does the work">
-After an agent resolves a conflict, look for leftover markers. `git diff --check` reports `leftover conflict marker` as long as the file hasn't been added, and `git diff --cached --check` does the same after it has been added. `git grep -n '<<<<<<<'` searches every tracked file, including ones already committed. Finally, run your project's tests, because a file free of markers isn't necessarily correct.
+After an agent resolves a conflict, look for leftover markers. `git diff --check` reports `leftover conflict marker` as long as the file hasn't been added, and `git diff --cached --check` does the same after it has been added. `git grep -n '<<<<<<<'` searches every tracked file, including files that are already committed. Finally, run your project's tests, because a file without markers can still be wrong.
 </Aside>
 
 ## Summary
 
-- A merge stops with `CONFLICT (content)` when two branches changed the same line. Other changes are still merged automatically.
-- `git status` marks the problem file as `both modified`, and the file holds the markers `<<<<<<<`, `=======`, `>>>>>>>`.
-- Resolve it by editing the file, running `git add`, then `git commit`.
-- `git merge --abort` puts the repo back as it was before the merge.
-- Small branches that are synced with `main` often rarely conflict.
+A merge stops with `CONFLICT (content)` when two branches changed the same line. Git still merges the other changes automatically. `git status` marks the problem file as `both modified`, and the file holds the markers `<<<<<<<`, `=======`, `>>>>>>>`. To resolve the conflict, edit the file, run `git add`, then `git commit`.
+
+`git merge --abort` puts the repo back as it was before the merge. You'll rarely see conflicts on small branches that you often sync with `main`.

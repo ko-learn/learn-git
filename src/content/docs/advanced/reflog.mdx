@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Rani only wanted to throw away the last commit, but what got typed was `git reset --hard HEAD~2`, and two commits vanished from `git log`. Luckily, Git records every movement of `HEAD` in the reflog, so those commits can still be found.
+You throw away a note, and an hour later you need it. Luckily the trash hasn't been emptied yet. Git has a safety net like that. Rani only wanted to throw away the last commit, but she typed `git reset --hard HEAD~2`, and two commits vanished from `git log`. Git records every move of `HEAD` in the reflog, so she can still find them.
 
 <details>
 <summary>Set up the practice repo</summary>
@@ -48,7 +48,7 @@ HEAD is now at 0cd670e Add toast
 49ece5e Add initial menu
 ```
 
-`git log` only walks commits that can still be reached from a branch or `HEAD`. The two top commits are still in Git's database, but nothing points to them anymore. How `reset` works is covered in the chapter [Undoing Changes](../../basics/undoing/).
+`git log` only shows commits that Git can still reach from a branch or from `HEAD`. The two top commits are still in Git's database, but nothing points to them anymore. The chapter [Undoing Changes](../../basics/undoing/) explains how `reset` works.
 
 ## Reading the reflog
 
@@ -66,7 +66,7 @@ a115b66 HEAD@{2}: commit: Add boiled coffee
 49ece5e HEAD@{4}: commit (initial): Add initial menu
 ```
 
-The top line is the most recent event. `HEAD@{1}` means where `HEAD` was one step before now, which is the commit `Add pulled tea` just before the reset. The label `(HEAD -> main)` is attached to every line whose hash matches the current position of `main`, which is why it shows up twice.
+The top line is the most recent event. `HEAD@{1}` means where `HEAD` was one step ago, which is the commit `Add pulled tea` just before the reset. Git puts the label `(HEAD -> main)` on every line whose hash matches the current position of `main`. That's why you see it twice.
 
 ## Bringing the commits back
 
@@ -83,16 +83,16 @@ a115b66 Add boiled coffee
 49ece5e Add initial menu
 ```
 
-All four commits are back. If you are still unsure, don't reset right away: put a new branch on the hash from the reflog, for example `git branch rescue e03baca`, then look at it calmly. The hash in your terminal will certainly be different, so copy it from the output of your own `git reflog`.
+All four commits are back. If you aren't sure, don't reset right away. Put a new branch on the hash from the reflog, for example `git branch rescue e03baca`, then take your time to look at it. The hash in your terminal is certainly different, so copy it from the output of your own `git reflog`.
 
 ## A deleted branch
 
-The reflog also helps when a branch was deleted before it was merged. Rani created `discount-feature`, committed there, went back to `main`, then deleted that branch with `-D`:
+The reflog also helps when you deleted a branch before you merged it. Rani created `discount-feature`, committed there, went back to `main`, then deleted that branch with `-D`:
 
 ```bash
 git switch -c discount-feature
-echo "Diskon pelajar 10%" > diskon.txt
-git add diskon.txt
+echo "Student discount 10%" > discount.txt
+git add discount.txt
 git commit -qm "Add student discount"
 git switch main
 git branch -D discount-feature
@@ -102,13 +102,13 @@ git reflog -n 3
 ```text
 Switched to a new branch 'discount-feature'
 Switched to branch 'main'
-Deleted branch discount-feature (was 02ba485).
+Deleted branch discount-feature (was 421a21b).
 e03baca (HEAD -> main) HEAD@{0}: checkout: moving from discount-feature to main
-02ba485 HEAD@{1}: commit: Add student discount
+421a21b HEAD@{1}: commit: Add student discount
 e03baca (HEAD -> main) HEAD@{2}: checkout: moving from main to discount-feature
 ```
 
-`git switch` is recorded as `checkout` in the reflog. The last commit of that branch is at `HEAD@{1}`, so the branch can be put back there:
+The reflog records `git switch` as `checkout`. The last commit of that branch is at `HEAD@{1}`, so you can put the branch back there:
 
 ```bash
 git branch discount-feature HEAD@{1}
@@ -116,37 +116,36 @@ git log --oneline -n 2 discount-feature
 ```
 
 ```text
-02ba485 (discount-feature) Add student discount
+421a21b (discount-feature) Add student discount
 e03baca (HEAD -> main) Add pulled tea
 ```
 
 ## The limits of the reflog
 
-The reflog exists only in your local repo. Its contents aren't pushed, and a clone starts with a fresh reflog:
+The reflog exists only in your local repo. Git doesn't push it, and a clone starts with a fresh reflog:
 
 ```bash
 cd ~
 git clone -q coffee-shop copy
-git -C salinan reflog
+git -C copy reflog
 ```
 
 ```text
-fatal: cannot change to 'salinan': No such file or directory
+e03baca (HEAD -> main, origin/main, origin/HEAD) HEAD@{0}: clone: from /home/you/coffee-shop
 ```
 
-Reflog entries also expire. By default, entries whose commit can still be reached from a branch are kept for 90 days, while entries for commits that can no longer be reached, like the ones the reset left behind, are kept for only 30. After that, `git gc` (which also runs automatically now and then) may throw those commits away for good.
+Entries in the reflog also expire. By default, Git keeps an entry for 90 days if a branch can still reach its commit. If nothing can reach the commit anymore, like the ones the reset left behind, it keeps the entry for only 30 days. After that, `git gc` (which also runs automatically now and then) may throw those commits away for good.
 
 <Aside type="caution">
-Changes that were never committed don't go into the reflog. If such changes get overwritten by `git reset --hard`, the reflog can't bring them back.
+Changes that you never committed don't go into the reflog. If `git reset --hard` overwrites them, the reflog can't bring them back.
 </Aside>
 
 <Aside type="tip" title="If an AI agent does the work">
-If an agent runs a destructive command, for example `reset --hard`, `branch -D`, or a messy rebase, stop the agent first. Run `git reflog -n 15` before any other command, find the entry right below a line like `reset: moving to` (the position before that command ran), then secure it with `git branch rescue <hash>`. Use the hash itself, because the `HEAD@{n}` numbers shift every time `HEAD` moves again.
+If an agent runs a destructive command, for example `reset --hard`, `branch -D`, or a rebase that went wrong, stop the agent first. Run `git reflog -n 15` before any other command. Find the entry right below a line like `reset: moving to` (the position before that command ran), then secure it with `git branch rescue <hash>`. Use the hash itself, because the `HEAD@{n}` numbers shift every time `HEAD` moves again.
 </Aside>
 
 ## Summary
 
-- Commits that vanish from `git log` after a reset or a branch deletion are usually still stored in Git's database.
-- `git reflog` records every movement of `HEAD`, and `HEAD@{1}` points to where it was one step earlier.
-- Recover with `git reset --hard HEAD@{1}`, or more safely, put a new branch on the hash you found.
-- The reflog is local and expires (90 days, or 30 days for unreachable commits), and uncommitted changes are never recorded in it.
+When commits vanish from `git log` after a reset or a deleted branch, they're usually still in Git's database. `git reflog` records every move of `HEAD`, and `HEAD@{1}` points to where it was one step ago. To recover, use `git reset --hard HEAD@{1}`. It's even safer to put a new branch on the hash you found.
+
+The reflog is local, and it expires (after 90 days, or 30 days for commits that nothing can reach). It never records uncommitted changes.

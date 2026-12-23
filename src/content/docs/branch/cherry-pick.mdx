@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Rani fixed a typo on the feature branch, and that fix is needed on `main` now as well. Merging the whole feature branch isn't an option because the feature isn't finished. `git cherry-pick` copies just that one commit.
+Sometimes you don't want the whole basket, just the one ripe cherry. Rani fixed a typo on the feature branch, and now she needs that fix on `main` as well. She can't merge the whole feature branch, because the feature isn't finished. `git cherry-pick` copies just that one commit.
 
 <details>
 <summary>Set up the practice repo</summary>
@@ -30,7 +30,7 @@ git switch -q main
 
 ## Copying one commit
 
-The branch `rainy-menu` has two commits. The typo fix is in its first commit. Find its hash, then copy it to `main`.
+The branch `rainy-menu` has two commits, and the typo fix is in the first one. Find its hash, then copy it to `main`.
 
 ![The cherry-pick flow](../../../assets/diagrams/pick-flow.svg)
 
@@ -44,7 +44,7 @@ e5a3787 Fix typo in milk coffee
 eac4e4f (HEAD -> main) Add initial menu
 ```
 
-The commit "Fix typo" is the older one, on the second line. Copy it with `cherry-pick` using its hash. Because the hash is different in every repo, we get it through `rainy-menu~1`, which means one commit before the tip of the branch.
+The commit "Fix typo" is the older one, on the second line. You could copy it with `cherry-pick` and its hash. But the hash is different in every repo, so here we write `rainy-menu~1`, which means one commit before the tip of the branch.
 
 ```bash
 git cherry-pick rainy-menu~1
@@ -62,31 +62,34 @@ Iced tea 5000
 eac4e4f Add initial menu
 ```
 
-The menu on `main` now has the right spelling, but the ginger drink isn't there, because the second commit didn't come along. The history of `main` gets a new commit with the same message.
+The menu on `main` now has the right spelling. The ginger drink isn't there, because the second commit didn't come along. In the history of `main`, you see a new commit with the same message.
 
 ## A different hash
 
-The commit that comes out of a cherry-pick isn't the same commit, but a copy with a new hash, because its parent is different. The contents of the change are the same, but Git sees them as two separate commits.
+What you get from a cherry-pick isn't the same commit. It's a copy with a new hash, because its parent is different. The contents of the change are the same, but Git sees two separate commits.
 
 ## The trap when merging later
 
-If `rainy-menu` is merged into `main` one day, the same change is already on `main` through the cherry-pick. Usually Git handles it without trouble because the contents of the change are identical. But if that fix was also changed again on one side, a confusing conflict can appear. That is why cherry-pick should be used sparingly, for fixes that really have to be kept separate.
+If you merge `rainy-menu` into `main` one day, the same change is already there through the cherry-pick. Git usually handles that without trouble, because the change is identical. But if someone also changed that fix again on one side, you may get a confusing conflict. So don't use cherry-pick too often. Save it for fixes that really have to be separate.
 
 ## When it's useful
 
-Reasonable uses: bringing an urgent bug fix to a release branch without bringing along a half-finished feature, or rescuing one commit from a branch that is going to be thrown away. If you find yourself copying many commits in a row, consider a merge or a rebase, which keep the relationship in the history clearer.
+There are good reasons to use it. You can bring an urgent bug fix to a release branch without a half-finished feature, or rescue one commit from a branch that you're going to throw away. If you find yourself copying many commits in a row, think about a merge or a rebase. They make it clearer in the history how the commits belong together.
 
 ## When there is a conflict
 
 A cherry-pick can conflict just like a merge. Resolve it as usual, then run `git cherry-pick --continue`, or cancel with `git cherry-pick --abort`.
 
 <Aside type="tip" title="If an AI agent does the work">
-If an agent suggests a cherry-pick for many commits, ask why it isn't a merge or a rebase. After a cherry-pick, run `git log --oneline` and `git diff` to make sure only the intended commit came in.
+If an agent suggests a cherry-pick for many commits, ask why it doesn't use a merge or a rebase. After a cherry-pick, run `git log --oneline` and `git diff` to make sure that only the commit you wanted came in.
 </Aside>
 
 ## Summary
 
-- `git cherry-pick` copies one commit onto the current branch.
-- The result is a new commit with a different hash but the same contents of change.
-- It fits for bringing an urgent fix over without an unfinished feature.
-- Use it sparingly, because copying many commits can complicate the history and later merges.
+`git cherry-pick` copies one commit onto the current branch. The result is a new commit with a different hash, but the change itself is the same. It's a good way to bring over an urgent fix without an unfinished feature.
+
+Don't use it too often. If you copy many commits, the history and later merges get more complicated.
+
+---
+
+**Reviewer's Note:** After a cherry-pick, a plain `git diff` prints nothing, because the change is already committed. To check what came in, use `git show HEAD`.

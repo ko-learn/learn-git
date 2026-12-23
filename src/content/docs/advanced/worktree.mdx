@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Rani is working on a new menu on the branch `menu-feature`, with uncommitted changes, when a customer complains: the price of iced tea on the website reads 50000. The fix has to be made from `main` right now, without disturbing the work that is open.
+Your desk is covered with a big drawing, and now you need to write a quick letter. You could clear the desk, or you could just use a second one. A worktree is that second desk. Rani is working on a new menu on the branch `menu-feature`, with uncommitted changes, when a customer complains that the price of iced tea on the website reads 50000. She has to make the fix from `main` right now, without touching the work that's still open.
 
 <details>
 <summary>Set up the practice repo</summary>
@@ -28,7 +28,7 @@ echo "Ginger coffee 16000" >> menu.txt
 
 ## A second folder from the same repo
 
-Instead of a [stash](../stash/), open a second working folder with `git worktree add`. The new folder gets a branch `hotfix` created from `main`:
+You don't need a [stash](../stash/) here. Open a second working folder with `git worktree add`. The new folder gets a branch `hotfix`, created from `main`:
 
 ```bash
 git status --short
@@ -41,7 +41,7 @@ Preparing worktree (new branch 'hotfix')
 HEAD is now at 7fedcdd Add initial menu
 ```
 
-The `main` argument at the end sets the starting point of the new branch. Without it, `hotfix` would be created from the commit currently in use, which is the tip of `menu-feature`.
+The `main` argument at the end sets the starting point of the new branch. Without it, Git would create `hotfix` from the commit you're on now, which is the tip of `menu-feature`.
 
 ```bash
 git worktree list
@@ -52,11 +52,11 @@ git worktree list
 /home/you/coffee-shop-hotfix  7fedcdd [hotfix]
 ```
 
-Each worktree has its own folder, branch, and working tree, but the history stays one.
+Each worktree has its own folder, branch, and working tree, but they all share one history.
 
 ## Making the hotfix
 
-That new folder is an ordinary working folder. The difference is that the `.git` inside it is just a small file pointing at the main repo:
+The new folder is an ordinary working folder. There's one difference: the `.git` inside it is just a small file that points at the main repo:
 
 ```bash
 cd ../coffee-shop-hotfix
@@ -71,7 +71,7 @@ gitdir: /home/you/coffee-shop/.git/worktrees/coffee-shop-hotfix
  1 file changed, 1 insertion(+), 1 deletion(-)
 ```
 
-Now merge `hotfix` into `main`. In this folder, `main` may be checked out because no other worktree is using it:
+Now merge `hotfix` into `main`. You can check out `main` in this folder, because no other worktree is using it:
 
 ```bash
 git switch main
@@ -100,11 +100,11 @@ git switch menu-feature
 fatal: 'menu-feature' is already used by worktree at '/home/you/coffee-shop'
 ```
 
-Git refuses because `menu-feature` is in use by the main folder. Older versions of Git word the message a little differently, `is already checked out at`. If two folders hold the same branch, a commit from one folder will move that branch without the other folder knowing, and the working tree there no longer matches the contents of the branch.
+Git refuses, because the main folder is already using `menu-feature`. Older versions of Git word the message a little differently, `is already checked out at`. Why so strict? If two folders held the same branch, a commit from one folder would move the branch without the other folder knowing. The working tree there would then no longer match the contents of the branch.
 
 ## Going back and cleaning up
 
-Go back to the main folder, then close the worktree that is done:
+Go back to the main folder, then close the worktree, because you're done with it:
 
 ```bash
 cd ../coffee-shop
@@ -121,27 +121,25 @@ c50e3b1 (main) Fix iced tea price
 /home/you/coffee-shop  4e0f93e [menu-feature]
 ```
 
-Rani's changes in `menu.txt` are still intact. The hotfix commit is also visible from the main folder right away with no push or fetch, because all worktrees use the same database. `git worktree remove` deletes the hotfix folder along with its record, but refuses if there are still changes or untracked files inside, unless you add `--force`. If a worktree folder was already deleted by hand, `git worktree prune` cleans up the leftover record.
+Rani's changes in `menu.txt` are still there. You can also see the hotfix commit from the main folder right away, with no push or fetch, because all worktrees use the same database. `git worktree remove` deletes the hotfix folder along with its record. It refuses if there are still changes or untracked files inside, unless you add `--force`. If someone already deleted the folder of a worktree by hand, `git worktree prune` cleans up the record that's left.
 
 ## Several agents at once
 
-Worktrees also suit running several AI coding agents at the same time. Give each agent its own folder and branch, so one agent doesn't overwrite files another agent is changing:
+Worktrees are also a good fit when you run several AI coding agents at the same time. Give each agent its own folder and branch, so no agent overwrites files that another agent is changing:
 
 ```bash title="Two agents"
 git worktree add ../coffee-shop-agent-promo -b agent/promo main
-git worktree add ../coffee-shop-agent-jam -b agent/opening-hours main
+git worktree add ../coffee-shop-agent-hours -b agent/opening-hours main
 ```
 
-Run the first agent in `../coffee-shop-agent-promo` and the second in `../coffee-shop-agent-hours`. A new worktree only contains files tracked by Git, so untracked files like `.env` and the `node_modules` folder don't come along. Set up both in each folder before the agent starts working.
+Run the first agent in `../coffee-shop-agent-promo` and the second in `../coffee-shop-agent-hours`. A new worktree only contains files that Git tracks, so untracked files like `.env` and the `node_modules` folder don't come along. Set up both in each folder before the agent starts working.
 
 <Aside type="tip" title="If an AI agent does the work">
-Hold to the rule of one agent, one worktree, one branch. Review each branch separately before merging it, for example with `git log --oneline main..agent/promo` and `git diff main...agent/promo`. When done, check `git worktree list`, remove folders that are no longer used with `git worktree remove`, then delete their branches with `git branch -d`.
+Stick to the rule of one agent, one worktree, one branch. Review each branch separately before you merge it, for example with `git log --oneline main..agent/promo` and `git diff main...agent/promo`. When you're done, check `git worktree list`, remove the folders you no longer use with `git worktree remove`, then delete their branches with `git branch -d`.
 </Aside>
 
 ## Summary
 
-- `git worktree add <folder> -b <branch> <start-point>` opens a new working folder with its own branch, without disturbing the folder in use.
-- All worktrees share history, so a commit from one folder is visible in another right away without a push.
-- One branch can be checked out in only one worktree at a time.
-- `git worktree list` shows every folder, `git worktree remove` cleans one up, and `git worktree prune` tidies the records of folders deleted by hand.
-- For several agents at once, give each agent its own worktree and branch, then review per branch.
+`git worktree add <folder> -b <branch> <start-point>` opens a new working folder with its own branch, and the folder you're using stays as it is. All worktrees share the history, so a commit from one folder shows up in another right away, without a push. You can check out a branch in only one worktree at a time.
+
+`git worktree list` shows every folder, `git worktree remove` cleans one up, and `git worktree prune` removes the records of folders that were deleted by hand. If you run several agents at once, give each its own worktree and branch, then review each branch.

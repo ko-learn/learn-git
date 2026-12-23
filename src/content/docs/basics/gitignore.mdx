@@ -7,9 +7,9 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Rani's cafe website now has an order form built on Node.js. Once the project is running, the repo folder starts filling up with files that must not go into commits: dependencies, build output, logs, and a file holding an API key.
+When you photograph your room for a friend, you push the laundry out of the picture first. A `.gitignore` file does that for your commits. Rani's cafe website now has an order form built on Node.js. Once the project is running, the folder starts to fill up with files that must not go into commits: dependencies, build output, logs, and a file with an API key.
 
-Run the block below from a folder that doesn't contain `coffee-shop` yet. The first commit deliberately includes `debug.log`:
+Run the block below from a folder that doesn't contain `coffee-shop` yet. The first commit includes `debug.log` on purpose:
 
 <details>
 <summary>Set up the practice repo</summary>
@@ -27,7 +27,7 @@ git add . && git commit -q -m "Start the coffee shop project"
 
 ## Files that shouldn't come along
 
-Create a few fake files so the situation looks like a real project:
+Create a few fake files, so it looks like a real project:
 
 ```bash
 mkdir -p node_modules/express build docs/build src/tmp
@@ -57,7 +57,7 @@ Untracked files:
 nothing added to commit but untracked files present (use "git add" to track)
 ```
 
-The `node_modules/` folder can be rebuilt with `npm install`, `build/` is regenerated on every build, and logs keep changing. All they do is bloat the history. A `.env` file is even worse, because it holds secrets.
+You can rebuild the `node_modules/` folder with `npm install`, every build creates `build/` again, and logs keep changing. In a commit, they'd only make the history bigger. A `.env` file is even worse, because it holds secrets.
 
 ## Writing .gitignore
 
@@ -95,11 +95,11 @@ Untracked files:
 nothing added to commit but untracked files present (use "git add" to track)
 ```
 
-The list shrinks right away. The pattern `*.log` matches files ending in `.log` in any folder, and `!important.log` makes an exception for one file. The slash at the end of `node_modules/` means the pattern only applies to folders. The slash at the front of `/build` ties it to the top folder, which is why `docs/` still shows up: `docs/build` isn't ignored. The pattern `**/tmp` matches a `tmp` folder at any depth.
+The list gets shorter right away. The pattern `*.log` matches files ending in `.log` in any folder, and `!important.log` makes an exception for one file. The slash at the end of `node_modules/` means that the pattern only applies to folders. The slash at the front of `/build` ties it to the top folder. That's why `docs/` still shows up: Git doesn't ignore `docs/build`. The pattern `**/tmp` matches a `tmp` folder at any depth.
 
 ## Checking which patterns apply
 
-`git status --ignored` also shows ignored files. In the short format, the marker is `!!`:
+`git status --ignored` also shows ignored files. In the short format, they're marked with `!!`:
 
 ```bash
 git status --short --ignored
@@ -117,7 +117,7 @@ git status --short --ignored
 !! src/tmp/
 ```
 
-If a file is ignored when it shouldn't be, ask Git which rule matched:
+If Git ignores a file when it shouldn't, ask which rule matched:
 
 ```bash
 git check-ignore -v server.log src/tmp/cache.txt important.log
@@ -129,11 +129,11 @@ git check-ignore -v server.log src/tmp/cache.txt important.log
 .gitignore:7:!important.log     important.log
 ```
 
-Each line holds the rule file, the line number, the pattern, and the path that was checked. The last line shows that `important.log` matches the exception pattern, so that file is still tracked.
+Each line shows the rule file, the line number, the pattern, and the path you checked. The last line tells you that `important.log` matches the exception pattern, so Git doesn't ignore it.
 
 ## Files that are already tracked
 
-`.gitignore` only applies to files that aren't tracked yet. `debug.log` is already in the first commit, so its changes still show up even though it matches `*.log`:
+`.gitignore` only works for files that Git doesn't track yet. `debug.log` is already in the first commit, so you still see its changes, even though it matches `*.log`:
 
 ```bash
 echo "order 2 failed to print" >> debug.log
@@ -166,11 +166,11 @@ rm 'debug.log'
 debug.log
 ```
 
-That commit records a `delete mode` for `debug.log`, but the file is still in the folder and is ignored from now on.
+That commit records a `delete mode` for `debug.log`, but the file is still in the folder, and Git ignores it from now on.
 
 ## Your own patterns
 
-Files like `.DS_Store` from macOS or `Thumbs.db` from Windows show up in every project and have nothing to do with the project. Keep their patterns in one global file:
+Files like `.DS_Store` from macOS or `Thumbs.db` from Windows show up in every project, but they have nothing to do with the project itself. Keep their patterns in one global file:
 
 ```txt title="~/.gitignore_global"
 .DS_Store
@@ -188,7 +188,7 @@ git check-ignore -v .DS_Store
 ```
 
 <Aside type="danger" title="Secrets that were already committed">
-Adding `.env` to `.gitignore` or deleting it in a later commit doesn't remove its contents from old commits. Anyone with a copy of the repo can still read it through `git log -p`. Treat that key as leaked: revoke it in the provider's dashboard, then create a new one.
+If you add `.env` to `.gitignore`, or delete it in a later commit, its contents are still in the old commits. Anyone with a copy of the repo can read it through `git log -p`. Treat that key as leaked: revoke it in the provider's dashboard, then create a new one.
 </Aside>
 
 <Aside type="tip" title="If an AI agent does the work">
@@ -197,8 +197,10 @@ Agents often run `git add .` or `git add -A`. Before that, check `git status --s
 
 ## Summary
 
-- `.gitignore` keeps dependencies, build output, logs, and secret files out of the untracked list.
-- `*.log` matches in any folder, `!` makes an exception, a leading `/` ties a pattern to the top folder, and `**/` matches at any depth.
-- `git status --ignored` and `git check-ignore -v` help track down which rule applies.
-- A file that is already tracked needs `git rm --cached` first. A secret that was already committed must be replaced, not just deleted.
-- Personal patterns like `.DS_Store` only need to be written once in a global file through `core.excludesFile`.
+`.gitignore` keeps dependencies, build output, logs, and secret files out of the untracked list. `*.log` matches in any folder, `!` makes an exception, a leading `/` ties a pattern to the top folder, and `**/` matches at any depth. To find out which rule applies, use `git status --ignored` and `git check-ignore -v`.
+
+If Git already tracks a file, you need `git rm --cached` first. If a secret was already committed, replace it, because deleting it isn't enough. You only need to write personal patterns like `.DS_Store` once, in a global file that you set through `core.excludesFile`.
+
+---
+
+**Reviewer's Note:** `git rm --cached` keeps the file only on your own computer. The commit records a deletion, so when teammates pull it, Git removes the file from their folders. For a file they still need, like a local config, warn them to make a copy first.

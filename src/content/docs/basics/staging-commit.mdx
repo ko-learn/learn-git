@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-This morning Rani raised the price of the milk coffee and also added opening hours to the README. Those two changes aren't related, so it's tidier for each to be its own commit.
+When you pack boxes for a move, you don't throw the plates in with the winter coats. You sort first, then you close the box. The staging area is where you sort. This morning Rani raised the price of the milk coffee and also added opening hours to the README. Those two changes have nothing to do with each other, so it's tidier to give each its own commit.
 
 This chapter uses the `coffee-shop` repo with one commit. Run the block below from a folder that doesn't contain `coffee-shop` yet:
 
@@ -26,7 +26,7 @@ git add . && git commit -q -m "Start the coffee shop project"
 
 ## The three places of a change
 
-A change passes through three places: the working tree, the staging area, then the repository. The picture below shows how it moves.
+A change passes through three places: first the working tree, then the staging area, and finally the repository. The picture below shows how it moves.
 
 ![How files move from the working directory to the repository](../../../assets/diagrams/three-areas.svg)
 
@@ -55,7 +55,7 @@ Changes not staged for commit:
 no changes added to commit (use "git add" and/or "git commit -a")
 ```
 
-Both changes only exist in the working tree for now, the folder you edit every day. Before becoming a commit, a change has to go through the staging area (also called the index), where you put together the contents of the next commit. A finished commit is stored in the repository, also known as the `.git` folder.
+Right now, both changes only exist in the working tree, the folder you edit every day. Before a change becomes a commit, it has to go through the staging area (also called the index), where you put together the next commit. A finished commit is stored in the repository, also known as the `.git` folder.
 
 ## Choosing what goes into the commit
 
@@ -78,13 +78,13 @@ Changes not staged for commit:
         modified:   README.md
 ```
 
-Now `git status` has two sections. `menu.txt` is under `Changes to be committed`, while the README is still waiting under `Changes not staged for commit`.
+Now `git status` has two sections. `menu.txt` is under `Changes to be committed`, and the README is still waiting under `Changes not staged for commit`.
 
-Sometimes the two changes you want to separate are in the same file. For that case there is `git add -p`, which shows the changes piece by piece and asks something like `Stage this hunk [y,n,q,a,d,s,e,p,?]?`. Answer `y` to include that piece, `n` to skip it, or `s` to split it into smaller pieces.
+Sometimes the two changes you want to separate are in the same file. For that case there's `git add -p`. It shows the changes piece by piece and asks something like `Stage this hunk [y,n,q,a,d,s,e,p,?]?`. Answer `y` to include that piece, `n` to skip it, or `s` to split it into smaller pieces.
 
 ## git diff and git diff --staged
 
-Before committing, check the contents. With no options, `git diff` compares the working tree with the staging area, so only changes that haven't been added show up:
+Before you commit, check what's in there. With no options, `git diff` compares the working tree with the staging area, so you only see changes that you haven't added yet:
 
 ```bash
 git diff
@@ -100,7 +100,7 @@ index ac19fd0..b76bbda 100644
 +Open every day 07.00-21.00
 ```
 
-The `--staged` option compares the staging area with the last commit. This is the content of the commit you are about to make:
+The `--staged` option compares the staging area with the last commit. This is what your next commit will contain:
 
 ```bash
 git diff --staged
@@ -117,11 +117,11 @@ index 8e6b03b..6f47a7c 100644
  Iced tea 8000
 ```
 
-Lines starting with `-` are removed, and lines starting with `+` are added. Even changing one number is recorded as one line removed and one new line, because the diff compares whole lines.
+Lines starting with `-` are removed, and lines starting with `+` are added. Even if you change just one number, Git shows one removed line and one new line, because the diff compares whole lines.
 
 ## Commit messages that are easy to read
 
-The first line of a commit message becomes the title shown in `git log --oneline`, so keep it short, around 50 characters, and write it as a command: "Raise milk coffee price", not "Milk coffee price was raised". If the reason needs explaining, write it in a second paragraph. A second `-m` option becomes that paragraph:
+The first line of a commit message becomes the title in `git log --oneline`. Keep it short, around 50 characters, and write it as a command: "Raise milk coffee price", not "Milk coffee price was raised". If you need to explain the reason, write it in a second paragraph. A second `-m` option becomes that paragraph:
 
 ```bash
 git commit -m "Raise milk coffee price" -m "Milk prices from the supplier rise from January."
@@ -140,11 +140,11 @@ Date:   Mon Jan 5 09:09:00 2026 +0700
     Milk prices from the supplier rise from January.
 ```
 
-Whether to write in Indonesian or English is up to your team's agreement. What matters is being consistent, so the history reads well from top to bottom.
+Your team decides whether to write in Indonesian or English. Just be consistent, so the history reads well from top to bottom.
 
 ## git commit -a and new files
 
-The `-a` option puts every tracked file into the commit without a separate `git add`. This option often surprises people, because files that were never added are still left behind:
+The `-a` option puts every tracked file into the commit, without a separate `git add`. It often surprises people, because it leaves out files that you never added:
 
 ```bash
 echo "Toast 15000" > food.txt
@@ -158,16 +158,14 @@ git status --short
 ?? food.txt
 ```
 
-The README goes in, but `food.txt` is still untracked, marked `??` in the short format of `git status --short`. A new file always needs a `git add` first.
+The README goes in, but `food.txt` is still untracked. In the short format of `git status --short`, you can tell by the `??`. A new file always needs a `git add` first.
 
 <Aside type="tip" title="If an AI agent does the work">
-Ask the agent to stop after `git add`, then read the result of `git diff --staged` yourself. `git diff --staged --stat` shows the list of files that came along. If a file has nothing to do with the task, take it out with `git restore --staged <file>`. Ask for small commits too, each holding one change, so they are easy to undo if something turns out to be wrong.
+Ask the agent to stop after `git add`, then read the result of `git diff --staged` yourself. `git diff --staged --stat` lists the files that came along. If a file has nothing to do with the task, take it out with `git restore --staged <file>`. Ask for small commits too, with one change in each. Then they're easy to undo if something turns out to be wrong.
 </Aside>
 
 ## Summary
 
-- Changes move from the working tree to the staging area with `git add`, then to the repository with `git commit`.
-- `git add <file>` chooses which files go into the commit, and `git add -p` chooses piece by piece.
-- `git diff` shows unstaged changes, while `git diff --staged` shows the contents of the next commit.
-- Keep the commit title short and written as a command. Write the reason for the change in a second paragraph.
-- `git commit -a` only takes files that are already tracked, so new files still need `git add`.
+Changes move from the working tree to the staging area with `git add`, then to the repository with `git commit`. With `git add <file>` you choose which files go into the commit, and with `git add -p` you choose piece by piece. `git diff` shows unstaged changes, and `git diff --staged` shows what the next commit will contain.
+
+Keep the title of a commit short, and write it as a command. The reason for the change goes in a second paragraph. `git commit -a` only takes files that Git already tracks, so new files still need `git add`.

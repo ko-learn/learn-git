@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Rani wants to try a seasonal menu item, iced palm sugar coffee, but the menu on the website has to stay safe while the idea is still uncertain. A branch gives her a separate line of work: commits on that line don't touch `main` until she decides to merge them.
+A cook who wants to try a new sauce takes a small pan. The big pot stays as it is. A branch is your small pan. Rani wants to try a seasonal menu item, iced palm sugar coffee, but the menu on the website has to stay safe while she isn't sure about the idea. On a branch, she has a separate line of work. Commits there don't touch `main` until she decides to merge them.
 
 Run the block below from a folder that doesn't contain `coffee-shop` yet:
 
@@ -45,7 +45,7 @@ cat .git/HEAD
 ref: refs/heads/main
 ```
 
-In this practice repo, the branch `main` is just a small file holding the hash of the last commit. When you make a new commit, Git writes the hash of that commit into the same file, so the branch moves forward with it. `HEAD` points at the active branch, and from that Git knows which branch to move forward. Because it only holds one hash, creating a new branch takes almost no time or space.
+In this practice repo, the branch `main` is just a small file that holds the hash of the last commit. When you make a new commit, Git writes its hash into the same file, and that's how the branch moves forward. `HEAD` points at the active branch, so Git knows which branch to move. Because a branch only holds one hash, creating a new one takes almost no time or space.
 
 ## Creating and switching branches
 
@@ -62,7 +62,7 @@ Switched to a new branch 'menu-feature'
 * menu-feature
 ```
 
-In older tutorials, you will often meet `git checkout -b menu-feature`. The result is the same, but `checkout` is also used for other things, such as restoring files. `git switch` is only for moving between branches, so it's harder to misuse.
+In older tutorials, you'll often see `git checkout -b menu-feature`. The result is the same, but `checkout` also does other things, such as restoring files. `git switch` only moves between branches, so it's harder to use it wrongly.
 
 ## Committing on another branch
 
@@ -84,7 +84,7 @@ Iced tea 8000
 Toast 15000
 ```
 
-The iced palm sugar coffee isn't in `menu.txt`. When you switch branches, Git adjusts the contents of the folder to the commit that the target branch points at. Meanwhile, work on `main` goes on:
+The iced palm sugar coffee isn't in `menu.txt`. When you switch branches, Git changes the contents of the folder to match the commit that the other branch points at. Meanwhile, work on `main` goes on:
 
 ```bash
 echo "Open every day 07.00-21.00" >> README.md
@@ -102,11 +102,11 @@ git log --oneline --graph --all
 * 54a3968 Start the coffee shop project
 ```
 
-Both branches start from the commit `Add toast`, then each has its own commits. The opening hours commit isn't on `menu-feature`, and the iced palm sugar coffee commit isn't on `main`.
+Both branches start from the commit `Add toast`, and after that each has its own commits. The opening hours commit isn't on `menu-feature`, and the iced palm sugar coffee commit isn't on `main`.
 
 ## Deleting a branch
 
-It turns out palm sugar is hard to get, so Rani cancels that menu item. Before deleting the branch, first check which commits exist only there:
+It turns out that palm sugar is hard to get, so Rani cancels that menu item. Before she deletes the branch, she checks which commits exist only there:
 
 ```bash
 git log --oneline main..menu-feature
@@ -120,7 +120,7 @@ hint: If you are sure you want to delete it, run 'git branch -D menu-feature'
 hint: Disable this message with "git config advice.forceDeleteBranch false"
 ```
 
-`main..menu-feature` means the commits that are on `menu-feature` but not yet on `main`. Because `main` is active and those commits haven't reached it, `-d` refuses to delete the branch. If you are sure, use `-D`:
+`main..menu-feature` means the commits that are on `menu-feature` but not yet on `main`. Because `main` is active and doesn't have those commits yet, `-d` refuses to delete the branch. If you're sure, use `-D`:
 
 ```bash
 git branch -D menu-feature
@@ -131,16 +131,15 @@ Deleted branch menu-feature (was cda5ed8).
 ```
 
 <Aside type="caution">
-After a branch is deleted with `-D`, its commits are no longer pointed at by any branch and don't show up in `git log --all`. They can still be found through the [reflog](../../advanced/reflog/) as long as Git hasn't cleaned them up. The output of `-D` also prints the hash, here `cda5ed8`, so note it down if you are unsure.
+After you delete a branch with `-D`, no branch points at its commits anymore, and you won't see them in `git log --all`. You can still find them through the [reflog](../../advanced/reflog/), as long as Git hasn't cleaned them up. The output of `-D` also prints the hash, here `cda5ed8`, so write it down if you aren't sure.
 </Aside>
 
 <Aside type="tip" title="If an AI agent does the work">
-Ask the agent to work on a new branch, for example `git switch -c agent/tidy-menu`, and not straight on `main`. When it is done, `git log --oneline main..agent/tidy-menu` shows the commits it made, and `git diff main...agent/tidy-menu` (three dots) shows all its changes since the branch was created. If the result isn't used, `git branch -D agent/tidy-menu` throws it away without touching `main`.
+Ask the agent to work on a new branch, for example `git switch -c agent/tidy-menu`, and not straight on `main`. When it's done, `git log --oneline main..agent/tidy-menu` shows the commits it made, and `git diff main...agent/tidy-menu` (three dots) shows all its changes since the branch was created. If you don't want the result, `git branch -D agent/tidy-menu` throws it away without touching `main`.
 </Aside>
 
 ## Summary
 
-- A branch is just a pointer to one commit, and `HEAD` points at the active branch.
-- `git switch -c name` creates a new branch and switches to it, and `git switch name` moves to an existing branch.
-- Commits on one branch don't show up on another until they are merged. `git log --oneline --graph --all` shows the branching.
-- `git branch -d` refuses to delete a branch whose commits haven't been merged, while `-D` deletes it anyway.
+A branch is just a pointer to one commit, and `HEAD` points at the active branch. `git switch -c name` creates a new branch and switches to it, and `git switch name` moves to a branch that already exists. Commits on one branch don't show up on another until you merge them. With `git log --oneline --graph --all`, you can see how the branches split.
+
+`git branch -d` refuses to delete a branch if its commits haven't been merged. `-D` deletes it anyway.

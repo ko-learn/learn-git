@@ -7,9 +7,9 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Merge joins two branches with a merge commit, and the history forks. Rebase takes another road: the commits on the feature branch are pasted again on top of the latest `main`, as if the feature had only been started after the last commit on `main`.
+Imagine that you wrote two pages on top of an old draft, and meanwhile the draft got a new page. You could staple the two versions together. Or you could take your two pages and put them behind the newest draft. The first way is a merge: it joins two branches with a merge commit, and the history forks. The second way is a rebase. Git puts the commits of the feature branch on top of the latest `main`, as if you had only started the feature after the last commit there.
 
-The block below creates a repo with a branch `promo-feature` that is one commit behind `main`. Run it from a folder that doesn't contain `coffee-shop` yet:
+The block below creates a repo with a branch `promo-feature` that's one commit behind `main`. Run it from a folder that doesn't contain `coffee-shop` yet:
 
 <details>
 <summary>Set up the practice repo</summary>
@@ -34,7 +34,7 @@ git commit -q -am "Document opening hours in the README"
 
 ## A history that forks
 
-First look at the starting state:
+First look at how things are at the start:
 
 ```bash
 git log --oneline --graph --all
@@ -70,7 +70,7 @@ Switched to branch 'promo-feature'
 Successfully rebased and updated refs/heads/promo-feature.
 ```
 
-Git pastes the two commits again one by one. The lines `Rebasing (1/2)` and `Rebasing (2/2)` flash by in the terminal for a moment, then get overwritten by the message `Successfully rebased`. Now look at the graph:
+Git applies the two commits again, one by one. In the terminal, the lines `Rebasing (1/2)` and `Rebasing (2/2)` appear for a moment, until the message `Successfully rebased` overwrites them. Now look at the graph:
 
 ```bash
 git log --oneline --graph --all
@@ -83,7 +83,7 @@ git log --oneline --graph --all
 * 45457dd Start the coffee shop project
 ```
 
-The history is straight now. The hashes of both promo commits also changed (`0ccf31c` became `5e64017`, `f4dd8bf` became `d24cdff`), because the old commits weren't moved, but made again with a new parent. Merging it into `main` is just a fast-forward:
+The history is straight now. The hashes of both promo commits also changed (`0ccf31c` became `5e64017`, `f4dd8bf` became `d24cdff`). Git didn't move the old commits. It made them again with a new parent. When you merge the branch into `main`, you just get a fast-forward:
 
 ```bash
 git switch main
@@ -151,7 +151,7 @@ Toast 14000
 >>>>>>> ca9043b (Discount on toast)
 ```
 
-During a rebase, `HEAD` holds the version from `main`, because your commit is being pasted on top of it. The version from the commit being applied is under `=======`. Choose the content:
+During a rebase, `HEAD` holds the version from `main`, because Git is putting your commit on top of it. The version from your commit is under `=======`. Choose the content:
 
 ```txt title="menu.txt"
 Milk coffee 18000
@@ -176,9 +176,9 @@ If you change your mind halfway, `git rebase --abort` puts the branch back as it
 
 ## The golden rule
 
-Don't rebase commits that other people already have. Rebase makes new commits with new hashes, while Budi's copy of the repo still holds the old commits. If a branch that has been pushed gets rebased, the next push is refused unless it is forced, and Budi will get duplicate commits or confusing conflicts when he pulls.
+Don't rebase commits that other people already have. A rebase makes new commits with new hashes, but Budi's copy of the repo still holds the old ones. If you rebase a branch that you've already pushed, the server refuses the next push unless you force it. And when Budi pulls, he gets duplicate commits or confusing conflicts.
 
-Rebase is safe for commits that are still only on your own computer. That is what `git pull --rebase` does, covered in the chapter [Fetch and Pull](../../remote/fetch-pull/): local commits that haven't been pushed are pasted again on top of the latest commits from the server.
+You can safely rebase commits that are still only on your own computer. `git pull --rebase` does just that, as the chapter [Fetch and Pull](../../remote/fetch-pull/) explains. It takes the local commits that you haven't pushed and applies them again on top of the latest commits from the server.
 
 ## Interactive rebase
 
@@ -191,15 +191,14 @@ pick d24cdff Add afternoon promo
 # Rebase 15b62a7..d24cdff onto 15b62a7 (2 commands)
 ```
 
-Below it there is still a list of commands in comments. Each commit line starts with a command. Change `pick` to `squash` to merge a commit into the one above it, `reword` to change its message, or `drop` to throw it away. The order of the lines may be swapped too. Interactive rebase is good for tidying commits before they are shared, and the golden rule still applies.
+Below it, you also see a list of commands in comments. Each commit line starts with a command. Change `pick` to `squash` to merge a commit into the one above it, to `reword` to change its message, or to `drop` to throw it away. You can swap the order of the lines too. Interactive rebase is good for cleaning up commits before you share them, and the golden rule still applies.
 
 <Aside type="tip" title="If an AI agent does the work">
-If an agent rebases a branch that is already on the server, compare `git log --oneline promo-feature..origin/promo-feature` with `git log --oneline origin/promo-feature..promo-feature`. If the first command shows commits, the local history has drifted away from the server. Don't let the agent run `git push --force` to a shared branch. On a branch that is only yours, use `git push --force-with-lease`, which is cancelled if someone else pushed to that branch since you last fetched.
+If an agent rebases a branch that's already on the server, compare `git log --oneline promo-feature..origin/promo-feature` with `git log --oneline origin/promo-feature..promo-feature`. If the first command shows commits, the local history is no longer the same as the one on the server. Don't let the agent run `git push --force` to a shared branch. On a branch that only you use, run `git push --force-with-lease`. It cancels the push if someone else pushed to that branch since you last fetched.
 </Aside>
 
 ## Summary
 
-- `git rebase main` remakes the commits of the active branch on top of `main` with new hashes, so the history is straight and the next merge is just a fast-forward.
-- On a conflict, resolve the file, `git add`, then `git rebase --continue`, or cancel with `git rebase --abort`.
-- Don't rebase commits that have been pushed to a shared branch. `git pull --rebase` is safe because it only moves local commits.
-- `git rebase -i` can squash, reword, drop, or reorder commits.
+`git rebase main` makes the commits of the active branch again on top of `main`, with new hashes. The history stays straight, and the next merge is just a fast-forward. On a conflict, resolve the file, run `git add`, then `git rebase --continue`. To cancel, run `git rebase --abort`.
+
+Don't rebase commits that you've pushed to a shared branch. `git pull --rebase` is safe, because it only moves local commits. With `git rebase -i`, you can squash, reword, drop, or reorder commits.

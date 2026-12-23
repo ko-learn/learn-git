@@ -7,51 +7,51 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-If you have ever saved `report-final.docx`, then `report-final-revised.docx`, then `report-final-revised2.docx`, you have already managed versions by hand. That still works for one file, but it quickly turns into a mess when what changes is a whole project folder that several people work on.
+Think of the save points in a video game. You save before a hard level, and if it goes wrong, you go back. Git gives your projects save points like that. If you've ever saved `report-final.docx`, then `report-final-revised.docx`, then `report-final-revised2.docx`, you've already managed versions by hand. That still works for one file. But once several people change a whole project folder, it quickly turns into a mess.
 
 ## The problem of copied folders
 
-Rani is building a simple website for her coffee shop. Before changing the price list, she copies the whole folder to `coffee-shop-backup`. A week later `coffee-shop-backup-2` and `coffee-shop-try-theme` show up, and Rani has already forgotten how the three differ. When Budi joins in to help, they swap files over chat, and one person's work gets overwritten several times.
+Rani is building a simple website for her coffee shop. Before she changes the price list, she copies the whole folder to `coffee-shop-backup`. A week later there's also a `coffee-shop-backup-2` and a `coffee-shop-try-theme`, and Rani has already forgotten how the three differ. When Budi joins in to help, they send each other files over chat, and several times one person's work gets overwritten.
 
-Version control replaces that habit. Every change is recorded with its author, its time, and a short message about why, so a question like "since when has the toast been 16000?" can be answered in seconds. A new idea can be tried on a separate line and thrown away if it fails, without touching the version in use. Git combines the changes of Rani and Budi, and if both change the same line, Git stops and asks them to choose.
+Version control replaces that habit. It records every change with its author, its time, and a short message about why. So you can answer a question like "since when has the toast been 16000?" in seconds. You can try a new idea on a separate line of work and throw it away if it fails, without touching the version in use. Git combines the changes of Rani and Budi. If both changed the same line, Git stops and asks them to choose.
 
 ## How Git stores history
 
-Every time you make a commit, Git takes a photo of the contents of all the files it tracks at that moment. The history of your project becomes a series of **snapshots**, and you can go back to any of them. A file whose contents didn't change isn't stored twice either, because a new commit just points at the same old contents.
+Every time you make a commit, Git takes a photo of the contents of all the files it tracks at that moment. The history of your project becomes a series of **snapshots**, and you can go back to any of them. This doesn't waste space on files that didn't change. A new commit just points at the same old contents, so Git doesn't store them twice.
 
-Git is also a distributed system. In older systems like Subversion, the history lives on one central server, and making a commit or viewing the log has to go through that server. In Git, every copy of the repo carries its whole history. You can still work on a train with no signal, and if the server breaks, the copy on anyone's laptop can be used to restore it.
+Git is also a distributed system. In older systems like Subversion, the history lives on one central server, and you need that server to make a commit or view the log. In Git, every copy of the repo carries the whole history. You can keep working on a train with no signal. And if the server breaks, you can restore it from the copy on anyone's laptop.
 
 ## Git, GitHub, and GitLab
 
-These names are often mixed up. Git runs on your computer: it makes commits, keeps the history in the `.git` folder, and merges branches. GitHub, GitLab, and Bitbucket keep a copy of a repo on their servers, then add features like pull requests, issue trackers, and CI. Git can still be used without an account on any service, and almost every chapter on this site can be done on your own computer.
+People often mix up these names. Git runs on your computer: it makes commits, keeps the history in the `.git` folder, and merges branches. GitHub, GitLab, and Bitbucket keep a copy of a repo on their servers, and add features like pull requests, issue trackers, and CI. You can use Git without an account on any of these services, and you can do almost every chapter on this site on your own computer.
 
 ## Terms you will meet often
 
 - A repository, or repo, is a project folder whose history is tracked by Git.
-- A commit holds one snapshot plus a message, an author name, and a time. Its ID is a hash that is usually written with just its first seven characters, for example `9e8ec92`.
+- A commit holds one snapshot plus a message, the name of the author, and a time. Its ID is a hash, and people usually write just the first seven characters, for example `9e8ec92`.
 - A branch gives a name to one line of work, for example `main` or `menu-feature`. New commits always go onto the active branch.
-- A remote points at a copy of the repo somewhere else, usually GitHub or an office server, where you send and fetch commits.
+- A remote points at a copy of the repo somewhere else, usually on GitHub or an office server. You send commits there and fetch them from there.
 
 ## Check whether Git is installed
 
-Git may already be on your computer. Try typing this command in a terminal:
+You may already have Git on your computer. Try typing this command in a terminal:
 
 ```bash
 git --version
 ```
 
-The result looks roughly like the one below, with a version number that almost certainly differs. Git for Windows adds a suffix like `.windows.1`, and the Git that comes with macOS adds a note `(Apple Git-...)`. If what comes out is `command not found` instead, [the next chapter](../installation-configuration/) covers how to install it.
+You'll see something like the line below, though your version number is almost certainly different. Git for Windows adds a suffix like `.windows.1`, and the Git that comes with macOS adds a note `(Apple Git-...)`. If you get `command not found` instead, [the next chapter](../installation-configuration/) shows you how to install Git.
 
 ```text
 git version 2.45.1
 ```
 
 <Aside type="tip" title="If an AI agent does the work">
-An AI coding agent can change a dozen files at once, and Git is what keeps all those changes checkable. Before handing over a task, commit or stash your work until `git status` shows `nothing to commit, working tree clean`. After the agent is done, `git diff` shows every line it changed, and files it just created show up in `git status` as untracked.
+An AI coding agent can change a dozen files at once, and thanks to Git you can still check all those changes. Before you hand over a task, commit or stash your work until `git status` shows `nothing to commit, working tree clean`. When the agent is done, `git diff` shows every line it changed, and `git status` lists the files it just created as untracked.
 </Aside>
 
 ## Summary
 
-- Git records history as a series of snapshots. Every commit stores its author, time, message, and an ID in the form of a hash.
-- Every clone carries the whole history, so committing and reading the log can be done without internet.
-- Git runs on your computer. GitHub and GitLab keep a copy of the repo on a server and add features like pull requests.
+Git records history as a series of snapshots. Every commit stores its author, its time, a message, and an ID in the form of a hash. Every clone carries the whole history, so you can commit and read the log without internet.
+
+Git runs on your computer. GitHub and GitLab keep a copy of the repo on a server, and add features like pull requests.

@@ -7,12 +7,12 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Once Rani and Budi are both active, pushing straight to `main` starts to get risky: a change nobody has checked can go live on the cafe's website right away. Many teams solve this with a simple habit. Each change is worked on in its own branch, then goes into `main` through a pull request.
+In a good kitchen, someone tastes the soup before it goes to the table. Once Rani and Budi both work on the project, pushing straight to `main` starts to get risky, because a change that nobody checked can go live on the cafe's website right away. Many teams solve this with a simple habit. They work on each change in its own branch, and it goes into `main` through a pull request.
 
 <details>
 <summary>Set up the practice repo</summary>
 
-Same as the previous chapter: a practice server, Rani's repo that has been pushed, and Budi's clone with his identity set.
+This is the same as in the previous chapter: a practice server, Rani's repo that has already been pushed, and Budi's clone with his identity set.
 
 ```bash
 git init -q --bare ~/server/coffee-shop.git
@@ -48,23 +48,23 @@ Switched to a new branch 'promo-feature'
  create mode 100644 promo.txt
 ```
 
-The branch is then pushed to the server:
+Then she pushes the branch to the server:
 
 ```bash
 git push -u origin promo-feature
 ```
 
-The result looks like the first push in the chapter [Remotes](../remote-basics/): a `[new branch]` line, closing with `branch 'promo-feature' set up to track 'origin/promo-feature'.` If the remote is GitHub, there is also a `remote:` message with a link to create a pull request.
+The result looks like the first push in the chapter [Remotes](../remote-basics/): a `[new branch]` line, and at the end `branch 'promo-feature' set up to track 'origin/promo-feature'.` If the remote is GitHub, you also see a `remote:` message with a link to create a pull request.
 
 ## Pull requests and reviews
 
-On GitHub, a branch that was just pushed brings up a Compare & pull request button. Choose `main` as the base and `promo-feature` as the compare branch, write a title and a short description (what changed and why), then ask Budi to be the reviewer. GitLab has the same flow under the name merge request.
+On GitHub, a Compare & pull request button appears after you push a branch. Choose `main` as the base and `promo-feature` as the compare branch, write a title and a short description (what changed and why), then ask Budi to be the reviewer. GitLab works the same way, but calls it a merge request.
 
-Budi reads the changes in the Files changed tab, leaves comments on certain lines, then chooses Approve or Request changes. If something needs fixing, Rani only has to commit again on `promo-feature` and push. The pull request updates along with it, so it doesn't need to be created again.
+Budi reads the changes in the Files changed tab, leaves comments on certain lines, then chooses Approve or Request changes. If something needs fixing, Rani only has to commit again on `promo-feature` and push. The pull request updates by itself, so she doesn't need to create it again.
 
 ## Catching up with a main that has moved
 
-While a pull request waits for review, other changes can get into `main` first. Here Budi raises the price of iced tea, then Rani fetches the latest `main` and merges it into the feature branch:
+While a pull request waits for a review, other changes can get into `main` first. Here Budi raises the price of iced tea. Then Rani fetches the latest `main` and merges it into the feature branch:
 
 ```bash
 cd ~/budi/coffee-shop
@@ -87,17 +87,17 @@ To /home/you/server/coffee-shop.git
    34854c3..11353c6  promo-feature -> promo-feature
 ```
 
-Now Rani's pull request is tested together with the latest code. `--no-edit` uses the default merge message without opening an editor. The pull request page on GitHub also has an Update branch button, which with its default choice does the same merge. If only you use that branch, `git rebase origin/main` followed by `git push --force-with-lease` is fine too, and the result is a straight history.
+Now Rani's pull request is tested together with the latest code. `--no-edit` uses the default merge message without opening an editor. The page of the pull request on GitHub also has an Update branch button, and its default choice does the same merge. If only you use that branch, you can also run `git rebase origin/main` followed by `git push --force-with-lease`, and you get a straight history.
 
 ## Merging the pull request
 
-Once approved, the pull request is merged with a button on GitHub. There are three choices:
+Once the pull request is approved, you merge it with a button on GitHub. There are three choices:
 
 - Create a merge commit: all commits from the branch go in as they are, plus one merge commit.
-- Squash and merge: all commits are squeezed into one new commit on `main`.
-- Rebase and merge: the commits from the branch are copied one by one on top of `main`, with no merge commit.
+- Squash and merge: GitHub squeezes all commits into one new commit on `main`.
+- Rebase and merge: GitHub copies the commits from the branch one by one on top of `main`, with no merge commit.
 
-The first choice can be simulated from Budi's clone:
+You can try out the first choice from Budi's clone:
 
 ```bash
 cd ~/budi/coffee-shop
@@ -121,7 +121,7 @@ To /home/you/server/coffee-shop.git
 
 ## Cleaning up branches
 
-The page of a pull request that has been merged shows a Delete branch button. From the terminal, Budi can delete that branch right on the server:
+After the merge, the page of the pull request shows a Delete branch button. From the terminal, Budi can delete that branch right on the server:
 
 ```bash
 git push origin --delete promo-feature
@@ -151,7 +151,7 @@ Finally, Rani moves to `main`:
 git switch main
 ```
 
-Git points out that `main` on Rani's laptop is behind `origin/main`. Pull the result of the merge, then delete the local branch:
+Git tells her that `main` on her laptop is behind `origin/main`. She pulls the result of the merge, then deletes the local branch:
 
 ```bash
 git pull
@@ -169,13 +169,11 @@ Deleted branch promo-feature (was 11353c6).
 ```
 
 <Aside type="tip" title="If an AI agent does the work">
-Read the whole diff of a pull request an agent made, not just its description: `git fetch`, then `git diff origin/main...origin/<branch>`. Match the description against `git log --stat origin/main..origin/<branch>`. A file that changed but isn't mentioned in the description is worth asking about. Merge only if every check in the Checks tab passes.
+When an agent made a pull request, read the whole diff and not just the description: `git fetch`, then `git diff origin/main...origin/<branch>`. Compare the description with `git log --stat origin/main..origin/<branch>`. If a file changed and the description doesn't mention it, ask about it. Merge only if every check in the Checks tab passes.
 </Aside>
 
 ## Summary
 
-- Each change is worked on in its own branch, pushed with `git push -u origin <branch>`, then submitted through a pull request (a merge request on GitLab).
-- Review happens on the pull request. Fixes only need to be committed and pushed to the same branch.
-- If `main` has moved, merge `origin/main` into your branch, or rebase if the branch is only yours.
-- GitHub offers three ways to merge: a merge commit, squash, and rebase.
-- After the merge, delete the branch on the server with `git push origin --delete`, clean other clones with `git fetch --prune`, then delete the local branch with `git branch -d`.
+Work on each change in its own branch, push it with `git push -u origin <branch>`, then open a pull request (a merge request on GitLab). The review happens on the pull request, and you only need to commit fixes and push them to the same branch. If `main` has moved, merge `origin/main` into your branch, or rebase if only you use the branch.
+
+GitHub offers three ways to merge: a merge commit, squash, and rebase. After the merge, delete the branch on the server with `git push origin --delete`, clean up other clones with `git fetch --prune`, then delete the local branch with `git branch -d`.

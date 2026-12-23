@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-The layer cake is ready to sell and the opening hours have been written, each on its own branch. Now everything needs to go into `main`, and how Git combines them depends on what happened on `main` while those branches were being worked on.
+Two streams run side by side, then flow into one river. A merge does that with two lines of work. The layer cake is ready to sell and the opening hours are written, each on its own branch. Now everything needs to go into `main`. How Git combines them depends on what happened on `main` in the meantime.
 
 The practice repo only needs one commit. Create it from a folder that doesn't contain `coffee-shop` yet:
 
@@ -45,7 +45,7 @@ Fast-forward
  1 file changed, 1 insertion(+)
 ```
 
-While `add-cake` was being worked on, `main` got no new commits. Git only needs to move `main` forward to the same commit as `add-cake`, without making a new commit. That is what `Fast-forward` means in the output. The graph shows both branches now pointing at the same commit:
+While Rani was working on `add-cake`, `main` got no new commits. So Git only needs to move `main` forward to the same commit as `add-cake`, and it doesn't have to make a new one. That's what `Fast-forward` means in the output. The graph shows that both branches now point at the same commit:
 
 ```bash
 git log --oneline --graph --all
@@ -64,7 +64,7 @@ When both branches have moved forward, Git makes a new commit with two parents, 
 
 Image: [Bunyk](https://commons.wikimedia.org/wiki/File:Git_branches_merge.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-The story is different if `main` moved too. Write the opening hours on the branch `opening-hours`, then add a new menu item straight on `main`:
+It's a different story if `main` moved too. Write the opening hours on the branch `opening-hours`, then add a new menu item straight on `main`:
 
 ```bash
 git switch -c opening-hours
@@ -84,7 +84,7 @@ Merge made by the 'ort' strategy.
  1 file changed, 1 insertion(+)
 ```
 
-Now both branches have commits the other doesn't, so `main` can't simply be moved forward. Git compares the tips of both branches with the commit where they split, combines their changes, then makes a **merge commit**. In the terminal, Git opens an editor with the message `Merge branch 'opening-hours'` already filled in. Save and close the editor, or add `--no-edit` if that default message is enough.
+Now each branch has commits that the other one doesn't, so Git can't simply move `main` forward. It compares the tips of both branches with the commit where they split, combines their changes, then makes a **merge commit**. In the terminal, Git opens an editor with the message `Merge branch 'opening-hours'` already filled in. Save and close the editor, or add `--no-edit` if the default message is enough for you.
 
 ## Reading the merge graph
 
@@ -111,11 +111,11 @@ Date:   Mon Jan 5 09:13:00 2026 +0700
     Merge branch 'opening-hours'
 ```
 
-Read the graph from the bottom. The line splits at `|/`, where `opening-hours` was created, then joins again at `|\` on the merge commit. The left line holds commits from `main`, and the right line holds commits from `opening-hours`. A row `* |` means that commit is on the left line, while the right line just passes by next to it. The line `Merge:` in the second output shows that the merge commit has two parents, one from each branch.
+Read the graph from the bottom. The line splits at `|/`, where `opening-hours` was created, then joins again at `|\` on the merge commit. The left line holds commits from `main`, and the right line holds commits from `opening-hours`. A row with `* |` means that the commit is on the left line, and the right line just passes by next to it. The line `Merge:` in the second output shows that the merge commit has two parents, one from each branch.
 
 ## Forcing a merge commit with --no-ff
 
-Sometimes a team wants every feature recorded as one merge commit, even when a fast-forward could actually be done. The `--no-ff` option does that:
+Sometimes a team wants to record every feature as one merge commit, even when Git could do a fast-forward. The `--no-ff` option does that:
 
 ```bash
 git switch -c monday-promo
@@ -147,11 +147,11 @@ Merge made by the 'ort' strategy.
 * 54a3968 Start the coffee shop project
 ```
 
-`main` got no new commits since `monday-promo` was created, but Git still makes a merge commit, and `Add Monday promo` gets its own lane in the graph. Also try `git log --oneline --first-parent`: the commits inside `opening-hours` and `monday-promo` are hidden, and each is represented only by its merge commit.
+`main` got no new commits since `monday-promo` was created, but Git still makes a merge commit, and `Add Monday promo` gets its own lane in the graph. Also try `git log --oneline --first-parent`. It hides the commits inside `opening-hours` and `monday-promo`, and only shows the merge commit for each of them.
 
 ## Tidying up merged branches
 
-`git branch --merged` lists the branches whose commits are all already in the active branch. Branches in that list are safe to delete with `-d`:
+`git branch --merged` lists the branches whose commits are all in the active branch already. You can safely delete the branches in that list with `-d`:
 
 ```bash
 git branch --merged
@@ -168,16 +168,14 @@ Deleted branch opening-hours (was 722c0ec).
 Deleted branch monday-promo (was 293980c).
 ```
 
-The commits are still in the history of `main`. Only the branch label is gone.
+The commits are still in the history of `main`. Only the label of each branch is gone.
 
 <Aside type="caution">
-`git merge branch-name` always pulls that branch into the active branch. If you forget to switch to `main` first, `main` gets merged into the feature branch instead. Check the `On branch` line in `git status` before merging.
+`git merge branch-name` always pulls that branch into the active branch. If you forget to switch to `main` first, you merge `main` into the feature branch by mistake. So check the `On branch` line in `git status` before you merge.
 </Aside>
 
 ## Summary
 
-- If the target branch hasn't moved, `git merge` just does a fast-forward with no new commit.
-- If both branches moved forward, Git makes a merge commit with two parents.
-- `git log --oneline --graph --all` shows where branches split and join again.
-- `--no-ff` forces a merge commit even when a fast-forward is possible.
-- `git branch --merged` shows the branches that are safe to delete with `git branch -d`.
+If the target branch hasn't moved, `git merge` just does a fast-forward with no new commit. If both branches moved forward, Git makes a merge commit with two parents. `git log --oneline --graph --all` shows where branches split and join again.
+
+`--no-ff` forces a merge commit even when a fast-forward is possible. And `git branch --merged` shows the branches that you can safely delete with `git branch -d`.

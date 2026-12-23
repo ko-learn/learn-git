@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-The cafe's website is now used by customers, and Rani wants to point at exactly which commit is live without digging through `git log`. The way to do it is to give that commit a fixed name with a tag.
+In a long book, you put a sticky note on the page you'll need again. A tag is that sticky note for a commit. Customers now use the cafe's website, and Rani wants to know exactly which commit is live without searching through `git log`. So she gives that commit a fixed name.
 
 <details>
 <summary>Set up the practice repo</summary>
@@ -31,7 +31,7 @@ git push -q -u origin main
 
 ## Lightweight and annotated
 
-The first release of the website is at the commit `Add toast`, one before `HEAD`. The second release, the rainy season menu, is at the newest commit:
+The first release of the website is at the commit `Add toast`, one before `HEAD`. The second release, the menu for the rainy season, is at the newest commit:
 
 ```bash
 git tag v1.0.0 HEAD~1
@@ -44,7 +44,7 @@ v1.0.0
 v1.1.0
 ```
 
-`v1.0.0` is a lightweight tag, just a name pointing at a commit. `v1.1.0` was made with `-a`, so it is an annotated tag: a separate object that stores the author, date, and a message. For releases, use annotated tags. When there are many tags, `git tag -l "v1.*"` filters the list by a pattern.
+`v1.0.0` is a lightweight tag, just a name that points at a commit. `v1.1.0` was made with `-a`, so it's an annotated tag: a separate object that stores the author, the date, and a message. Use annotated tags for releases. When you have many tags, `git tag -l "v1.*"` filters the list by a pattern.
 
 ## Looking inside a tag
 
@@ -75,11 +75,11 @@ index ed87335..d93d808 100644
 +Ginger drink 12000
 ```
 
-The top part up to the message `Rainy season menu` belongs only to the annotated tag. `git show v1.0.0` shows the commit right away without that part.
+The top part, up to the message `Rainy season menu`, belongs only to the annotated tag. `git show v1.0.0` goes straight to the commit, without that part.
 
 ## git describe
 
-After a release, work goes on. `git describe` names the current position based on the nearest tag:
+After a release, the work goes on. `git describe` gives your current position a name, based on the nearest tag:
 
 ```bash
 echo "Iced milk coffee 20000" >> menu.txt
@@ -91,11 +91,11 @@ git describe
 v1.1.0-1-ga0192b0
 ```
 
-It means one commit after `v1.1.0`, specifically the commit `a0192b0` (the letter `g` in front of it is a Git marker). A name like this is handy for labeling trial builds. By default, `describe` only looks at annotated tags, and lightweight tags are only used if you add `--tags`.
+It means one commit after `v1.1.0`, and to be exact, the commit `a0192b0` (Git puts the letter `g` in front of the hash). A name like this is a handy label for trial builds. By default, `describe` only looks at annotated tags. It only uses lightweight tags if you add `--tags`.
 
 ## Pushing tags to the server
 
-A plain `git push` doesn't carry tags. Push a release tag by naming it:
+A plain `git push` doesn't send your tags. To push a release tag, name it:
 
 ```bash
 git push
@@ -109,29 +109,28 @@ To /home/you/server/coffee-shop.git
  * [new tag]         v1.1.0 -> v1.1.0
 ```
 
-The first push only moves `main`, and `v1.1.0` only reaches the server with the second push. `git push origin --tags` pushes every tag at once, including lightweight tags you may have been using just for yourself.
+The first push only moves `main`, and `v1.1.0` only reaches the server with the second one. `git push origin --tags` pushes every tag at once. That includes lightweight tags that you may have made just for yourself.
 
 <Aside type="caution">
-Don't move a tag that has been pushed to a different commit. Clones that already fetched the tag don't change along with it, so `v1.1.0` on Budi's laptop can differ from yours. If the release turns out to be wrong, make a new version like `v1.1.1`.
+Once you've pushed a tag, don't move it to a different commit. Clones that already fetched the tag don't change along with it, so `v1.1.0` on Budi's laptop could be different from yours. If the release turns out to be wrong, make a new version like `v1.1.1`.
 </Aside>
 
 ## Version numbers and GitHub Releases
 
-The pattern `v1.1.0` follows semantic versioning, MAJOR.MINOR.PATCH. The last number goes up for small fixes, the middle number for new features that don't break old ones, and the first number for changes that force existing users to adjust. A fix for a price typo, for example, is just `v1.1.1`.
+The pattern `v1.1.0` follows semantic versioning, MAJOR.MINOR.PATCH. The last number goes up for small fixes. The middle number goes up for new features that don't break old ones. The first number goes up for changes that force existing users to adapt. If you fix a typo in a price, for example, the new version is just `v1.1.1`.
 
-On GitHub, a tag can be turned into a Release: a page with release notes and files to download. Create one from the Releases menu on the repo page, or with the GitHub CLI:
+On GitHub, you can turn a tag into a Release: a page with release notes and files to download. Create one from the Releases menu on the page of the repo, or with the GitHub CLI:
 
 ```bash title="GitHub CLI"
 gh release create v1.1.0 --notes "Add ginger drink for the rainy season menu"
 ```
 
 <Aside type="tip" title="If an AI agent does the work">
-If an agent prepares a release, check the commit its tag points at with `git rev-list -n 1 v1.1.0`, then match it against the commit you actually want to release in `git log --oneline -n 3 main`. Compare the changelog it wrote with `git log --oneline v1.0.0..v1.1.0`: every point must have a commit, and no important commit may be missing. A wrong tag that hasn't been pushed can still be deleted with `git tag -d v1.1.0`.
+If an agent prepares a release, check the commit that its tag points at with `git rev-list -n 1 v1.1.0`. Compare it with the commit you really want to release in `git log --oneline -n 3 main`. Then compare the changelog it wrote with `git log --oneline v1.0.0..v1.1.0`. Every point must have a commit, and no important commit may be missing. If a tag is wrong and you haven't pushed it yet, you can still delete it with `git tag -d v1.1.0`.
 </Aside>
 
 ## Summary
 
-- A lightweight tag is just a name for a commit, while an annotated tag (`git tag -a`) also stores the author, date, and a message. For releases, use annotated tags.
-- `git tag -l` lists tags, `git show <tag>` shows what is inside, and `git describe` names the current position relative to the nearest tag.
-- Tags don't go with a plain `git push`. Push them with `git push origin <tag>` or `--tags`, and don't move a tag that has been published.
-- Version numbers follow the MAJOR.MINOR.PATCH pattern, and GitHub Releases builds a release page on top of a tag.
+A lightweight tag is just a name for a commit. An annotated tag (`git tag -a`) also stores the author, the date, and a message, so use that one for releases. `git tag -l` lists tags, `git show <tag>` shows what's inside, and `git describe` names your current position relative to the nearest tag.
+
+A plain `git push` doesn't send tags. Push them with `git push origin <tag>` or `--tags`, and don't move a tag that you've published. Version numbers follow the MAJOR.MINOR.PATCH pattern, and GitHub Releases builds a release page on top of a tag.

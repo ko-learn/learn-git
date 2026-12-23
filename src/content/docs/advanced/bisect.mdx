@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-The price of the milk coffee in `prices.txt` suddenly reads 1900, and nobody remembers when the number changed. The history is already eight commits long, too many to open one by one.
+Someone asks you to guess a number between 1 and 100. You don't start at 1. You say 50, and with "higher" or "lower" you throw away half of the numbers at once. `git bisect` searches for a bug that way. The price of the milk coffee in `prices.txt` suddenly reads 1900, and nobody remembers when the number changed. The history is already eight commits long, too many to open one by one.
 
 <details>
 <summary>Set up the practice repo</summary>
@@ -38,7 +38,7 @@ git commit -qam "Add matcha latte"
 
 ## The check script
 
-Bisect needs a way to judge a commit: still good or already broken. A small script that fails when any price is under 5000 is enough here. Save it as `check.sh` in the repo folder, without committing it:
+Bisect needs a way to judge a commit: is it still good, or already broken? Here, a small script that fails when any price is under 5000 is enough. Save it as `check.sh` in the repo folder, and don't commit it:
 
 ```sh title="check.sh"
 #!/bin/sh
@@ -55,11 +55,11 @@ chmod +x check.sh
 odd price: Milk coffee 1900
 ```
 
-The script exits with code 0 when every price looks sane, and 1 when something is off. Because it is untracked, `check.sh` stays in the folder even while bisect jumps between commits.
+The script exits with code 0 when every price looks normal, and with 1 when something is wrong. Git doesn't track `check.sh`, so the file stays in the folder even while bisect jumps between commits.
 
 ## Starting a bisect
 
-To start, Git needs two points: a commit that is definitely bad and one that is definitely good. The newest commit is clearly bad, while the first commit, `HEAD~7`, is still good:
+To start, Git needs two points: a commit that's definitely bad and one that's definitely good. The newest commit is clearly bad, and the first commit, `HEAD~7`, is still good:
 
 ```bash
 git bisect start
@@ -74,7 +74,7 @@ Bisecting: 3 revisions left to test after this (roughly 2 steps)
 [8625f3ca6d0c2449acec034981cf1b39db9a5a4c] Add pulled tea
 ```
 
-Git jumps straight to the commit in the middle of the range, `Add pulled tea`, then waits for your verdict. Run the script and report the result:
+Git jumps straight to the commit in the middle of the range, `Add pulled tea`, then waits for your answer. Run the script and report the result:
 
 ```bash
 ./check.sh
@@ -86,11 +86,11 @@ Bisecting: 1 revision left to test after this (roughly 1 step)
 [25a179ccc9725cbb39fe561c27e931c698c58c58] Add croissant
 ```
 
-`check.sh` prints nothing, so that commit is good, and half of the range is ruled out at once. Every answer throws away half of the commits that are left, so eight commits are done in about three steps. Even a thousand commits take only about ten, because 2 to the power of 10 is already 1,024.
+`check.sh` prints nothing, so that commit is good, and you can rule out half of the range at once. Every answer throws away half of the commits that are left, so with eight commits you're done in about three steps. Even a thousand commits take only about ten, because 2 to the power of 10 is already 1,024.
 
 ## Let the script judge
 
-Running the script and typing `good` or `bad` can be handed over to Git. `git bisect run` runs the command you give it at every step and reads its exit code: 0 means good, 1 to 127 means bad, except 125, which means skip that commit.
+You can let Git run the script and type `good` or `bad` for you. `git bisect run` runs your command at every step and reads its exit code: 0 means good, 1 to 127 means bad, except 125, which means skip that commit.
 
 ```bash
 git bisect run ./check.sh
@@ -115,15 +115,15 @@ Date:   Mon Jan 5 09:07:00 2026 +0700
 bisect found first bad commit
 ```
 
-The suspect is found: the commit `Update milk coffee price`. The line `prices.txt | 2 +-` shows that one line was replaced, and `git show` with the hash of that commit will show 18000 turning into 1900.
+We've found it: the commit `Update milk coffee price`. The line `prices.txt | 2 +-` shows that one line was replaced. If you run `git show` with the hash of that commit, you'll see 18000 turn into 1900.
 
 <Aside>
-If an old commit can't be tested at all, for example because the build fails for some other reason, make the script exit with code 125. That commit is skipped and not counted as bad.
+Sometimes you can't test an old commit at all, for example because the build fails for some other reason. In that case, make the script exit with code 125. Git skips that commit and doesn't count it as bad.
 </Aside>
 
 ## Going back to your branch
 
-During a bisect, `HEAD` hops around with no branch (detached). End the session so you return to the branch you started on:
+During a bisect, `HEAD` jumps around and isn't on any branch (Git calls this detached). End the session to return to the branch you started on:
 
 ```bash
 git bisect reset
@@ -137,12 +137,11 @@ Switched to branch 'main'
 If you forget this step, `git status` keeps reminding you with the line `You are currently bisecting`.
 
 <Aside type="tip" title="If an AI agent does the work">
-If the bug can be detected with one command, for example `npm test` or a script like `check.sh`, give that command to the agent and ask it to run `git bisect run`. When it finishes, open `git show <hash>` of the commit it found yourself and judge whether that change makes sense as the cause. `git bisect log` shows the good or bad answer at every step, and `git status` must no longer show `You are currently bisecting`.
+If one command can detect the bug, for example `npm test` or a script like `check.sh`, give that command to the agent and ask it to run `git bisect run`. When it finishes, open `git show <hash>` of the commit it found, and judge for yourself whether that change makes sense as the cause. `git bisect log` shows the good or bad answer at every step, and `git status` must no longer show `You are currently bisecting`.
 </Aside>
 
 ## Summary
 
-- `git bisect` finds the first broken commit by halving the range at every step, so a thousand commits take about ten steps.
-- Start with `git bisect start`, mark one commit `bad` and one `good`, then judge each commit Git picks.
-- `git bisect run` automates the judging through exit codes: 0 is good, 1 to 127 is bad, and 125 is skipped.
-- Always finish with `git bisect reset` to go back to the branch you started on.
+`git bisect` finds the first broken commit by cutting the range in half at every step, so a thousand commits take about ten steps. Start with `git bisect start`, mark one commit `bad` and one `good`, then judge each commit that Git picks.
+
+`git bisect run` does the judging for you through exit codes: 0 is good, 1 to 127 is bad, and 125 is skipped. Always finish with `git bisect reset`, so you go back to the branch you started on.

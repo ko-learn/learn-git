@@ -7,12 +7,12 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Budi just pushed a commit to the server. That commit won't show up on Rani's laptop by itself, because Git only talks to the server when you ask it to.
+A letter in your mailbox doesn't walk into your house. You have to go and get it. Git works the same way. Budi just pushed a commit to the server, but it won't show up on Rani's laptop by itself, because Git only talks to the server when you ask it to.
 
 <details>
 <summary>Set up the practice repo</summary>
 
-This block creates a practice server, Rani's repo that has been pushed, and Budi's clone at `~/budi/coffee-shop`. The `-C` option runs `git config` in Budi's folder, so commits from there are recorded under Budi's name.
+This block creates a practice server, Rani's repo that has already been pushed, and Budi's clone at `~/budi/coffee-shop`. The `-C` option runs `git config` in Budi's folder, so commits from there are recorded under Budi's name.
 
 ```bash
 git init -q --bare ~/server/coffee-shop.git
@@ -32,7 +32,7 @@ git -C ~/budi/coffee-shop config user.email budi@example.com
 
 ## Budi sends a commit
 
-In Budi's folder, add one menu item then push:
+In Budi's folder, add one menu item, then push:
 
 ```bash
 cd ~/budi/coffee-shop
@@ -48,7 +48,7 @@ To /home/you/server/coffee-shop.git
    c248ec0..b8fc278  main -> main
 ```
 
-The last line shows `main` on the server moving from `c248ec0` to Budi's commit, `b8fc278`.
+The last line shows that `main` on the server moved from `c248ec0` to Budi's commit, `b8fc278`.
 
 ## A stale status
 
@@ -66,7 +66,7 @@ Your branch is up to date with 'origin/main'.
 nothing to commit, working tree clean
 ```
 
-It still says up to date, even though the server has moved one commit ahead. `git status` only compares `main` with `origin/main`, and that record was last updated when Rani pushed. `git fetch` takes the new commits from the server and updates `origin/main`, without touching Rani's branch or files:
+It still says up to date, even though the server is already one commit ahead. `git status` only compares `main` with `origin/main`, and Git last updated that record when Rani pushed. `git fetch` takes the new commits from the server and updates `origin/main`, without touching Rani's branch or files:
 
 ```bash
 git fetch
@@ -83,7 +83,7 @@ Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.
 nothing to commit, working tree clean
 ```
 
-Before combining, take a peek at what came in. `main..origin/main` means the commits that are on `origin/main` but not yet on `main`:
+Before you combine anything, take a look at what came in. `main..origin/main` means the commits that are on `origin/main` but not yet on `main`:
 
 ```bash
 git log --oneline main..origin/main
@@ -104,7 +104,7 @@ index 8dfe230..447495f 100644
 
 ## pull: fetch then merge
 
-The picture below shows the direction data moves for `fetch` and `pull` between the remote and the local repository.
+The picture below shows which way the data moves for `fetch` and `pull`, between the remote and the local repository.
 
 ![Git operations between remote and local](../../../assets/diagrams/fetch-pull.svg)
 
@@ -123,11 +123,11 @@ Fast-forward
  1 file changed, 1 insertion(+)
 ```
 
-The fetch found no new commits this time, so the `From` line doesn't show up. Because Rani's `main` has no commits of its own, Git only moves `main` forward to Budi's commit without making a new commit, exactly the fast-forward from the chapter [Merge](../../branch/merge/).
+The fetch found no new commits this time, so you don't see the `From` line. Rani's `main` has no commits of its own. That's why Git only moves `main` forward to Budi's commit and doesn't make a new one. It's exactly the fast-forward from the chapter [Merge](../../branch/merge/).
 
 ## When the history forks
 
-This time Rani and Budi both commit before fetching each other's changes. Budi adds `opening-hours.txt` and pushes, while Rani adds a menu item on her laptop, then pulls:
+This time Rani and Budi both commit before they fetch each other's changes. Budi adds `opening-hours.txt` and pushes. Rani adds a menu item on her laptop, then pulls:
 
 ```bash
 cd ~/budi/coffee-shop
@@ -159,7 +159,7 @@ hint: invocation.
 fatal: Need to specify how to reconcile divergent branches.
 ```
 
-The fetch still runs, as the `From` line shows, but the combining is cancelled. Rani's `main` has one commit the server doesn't have, and the server has one commit Rani doesn't have. There are two ways to put them together, and Git wants you to choose.
+The fetch still runs, as you can see from the `From` line, but Git cancels the second half. Rani's `main` has one commit that the server doesn't have, and the server has one commit that Rani doesn't have. There are two ways to put them together, and Git wants you to choose.
 
 ## Rebase or merge
 
@@ -173,7 +173,7 @@ git pull --rebase
 Successfully rebased and updated refs/heads/main.
 ```
 
-The line `Rebasing (1/1)` flashes by for a moment before it gets overwritten by that message. The fetch is quiet too, because Budi's commit was already fetched in the earlier attempt. The history is straight now:
+The line `Rebasing (1/1)` appears for a moment before that message overwrites it. The fetch is quiet too, because the earlier attempt already fetched Budi's commit. The history is straight now:
 
 ```bash
 git log --oneline --graph
@@ -186,21 +186,20 @@ git log --oneline --graph
 * c248ec0 Add initial menu
 ```
 
-The commit `Add boiled coffee` now has a new hash because it was rewritten on top of Budi's commit. `git pull --no-rebase` chooses the other road: both histories are left as they are, then joined with a merge commit.
+The commit `Add boiled coffee` now has a new hash, because Git rewrote it on top of Budi's commit. `git pull --no-rebase` does it the other way. It leaves both histories as they are, then joins them with a merge commit.
 
-So you aren't asked every time, save your choice for all repos: `git config --global pull.rebase true` to always rebase, or `false` to always merge. A third choice, `git config --global pull.ff only`, makes a pull run only if it can fast-forward. A forked history is stopped with the message `Not possible to fast-forward, aborting.`, then you decide the next step.
+If you don't want Git to ask every time, save your choice for all repos: `git config --global pull.rebase true` to always rebase, or `false` to always merge. There's a third choice: with `git config --global pull.ff only`, a pull runs only if it can fast-forward. If the history has forked, it stops with the message `Not possible to fast-forward, aborting.`, and you decide what to do next.
 
 <Aside type="caution">
-Rebase rewrites commits. `git pull --rebase` only touches local commits that aren't upstream yet, so it is safe for this case, but don't rebase commits other people already use. The rule is covered in the chapter [Rebase](../../branch/rebase/).
+Rebase rewrites commits. `git pull --rebase` only touches local commits that aren't upstream yet, so it's safe here. But don't rebase commits that other people already use. The chapter [Rebase](../../branch/rebase/) explains that rule.
 </Aside>
 
 <Aside>
-With `--no-rebase`, Git opens an editor for the merge commit message. The default message, `Merge branch 'main' of ...`, can be saved as it is.
+With `--no-rebase`, Git opens an editor for the message of the merge commit. You can save the default message, `Merge branch 'main' of ...`, as it is.
 </Aside>
 
 ## Summary
 
-- `git fetch` updates `origin/main` without changing your branch or files, so it is safe to run any time.
-- The up to date message from `git status` is only as fresh as the last fetch. Check what came in with `git log main..origin/main` before combining.
-- `git pull` is a fetch followed by a merge. If `main` has no commits of its own, the result is a fast-forward.
-- When the history forks, a pull with no setting stops and asks you to choose `--rebase` or `--no-rebase`. The settings `pull.rebase` or `pull.ff only` keep that choice.
+`git fetch` updates `origin/main` without changing your branch or your files, so you can safely run it any time. When `git status` says up to date, that's only as fresh as your last fetch. Check what came in with `git log main..origin/main` before you combine anything. `git pull` is a fetch followed by a merge, and if `main` has no commits of its own, you get a fast-forward.
+
+When the history forks, a pull with no setting stops and asks you to choose `--rebase` or `--no-rebase`. You can save that choice with the settings `pull.rebase` or `pull.ff only`.

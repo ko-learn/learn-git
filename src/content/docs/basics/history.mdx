@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-A customer complains that the price of the milk coffee on the website is different from last week. Rani needs to know who changed it, when, and why, and all the answers are in Git's history.
+A ship keeps a logbook. When something looks odd, the crew reads back to find out what happened. Git keeps a logbook for your code. A customer complains that the price of the milk coffee on the website is different from last week. Rani needs to know who changed it, when, and why, and all the answers are in the history.
 
 This chapter needs a repo with a few commits from Rani and Budi, plus one branch. Run the block below from a folder that doesn't contain `coffee-shop` yet:
 
@@ -58,9 +58,9 @@ Date:   Mon Jan 5 09:06:00 2026 +0700
     Document opening hours in the README
 ```
 
-If the history is long, Git opens it in a pager. Scroll with the arrow keys, then press `q` to leave.
+If the history is long, Git opens it in a pager, a small program for reading long text. Scroll with the arrow keys, then press `q` to leave.
 
-For a quick picture, `--oneline` squeezes each commit into one line. Add `--graph` to draw lines between commits and `--all` so other branches show up too:
+For a quick picture, `--oneline` squeezes each commit into one line. Add `--graph` to draw lines between the commits, and `--all` to show the other branches too:
 
 ```bash
 git log --oneline --graph --all
@@ -76,11 +76,11 @@ git log --oneline --graph --all
 * 54a3968 Start the coffee shop project
 ```
 
-The commit `Add Monday promo` exists only on the branch `promo-feature`, so without `--all` it won't show up. How to read the branching lines in the graph is covered further in the chapter [Merge](../../branch/merge/).
+The commit `Add Monday promo` exists only on the branch `promo-feature`, so without `--all` you wouldn't see it. The chapter [Merge](../../branch/merge/) says more about how to read the branching lines in the graph.
 
 ## Opening a commit
 
-`git show` shows the details of one commit. A commit can be pointed at by its short hash, or relative to `HEAD`: `HEAD~1` means one commit before the last one, `HEAD~2` two commits before, and so on. The `--stat` option sums up the diff as a list of files:
+`git show` shows the details of one commit. You can point at a commit by its short hash, or by its distance from `HEAD`: `HEAD~1` means one commit before the last one, `HEAD~2` two commits before, and so on. The `--stat` option sums up the diff as a list of files:
 
 ```bash
 git show --stat HEAD~1
@@ -97,7 +97,7 @@ Date:   Mon Jan 5 09:06:00 2026 +0700
  1 file changed, 1 insertion(+)
 ```
 
-Without `--stat`, the full diff is printed too. This is the commit that changed the price of the milk coffee:
+Without `--stat`, Git also prints the full diff. This is the commit that changed the price of the milk coffee:
 
 ```bash
 git show HEAD~2
@@ -121,7 +121,7 @@ index 3bc3135..fd776c1 100644
  Toast 15000
 ```
 
-The same options also work in `git log`. For example, `git log -p -3` shows the diffs of the last three commits, and `git log --stat` shows the list of changed files for each commit.
+You can use the same options in `git log`. For example, `git log -p -3` shows the diffs of the last three commits, and `git log --stat` lists the changed files for each commit.
 
 ## Searching for a specific commit
 
@@ -136,7 +136,7 @@ git log --oneline -- README.md
 54a3968 Start the coffee shop project
 ```
 
-The `--author` option filters by author, and `--grep` by the contents of the commit message:
+The `--author` option filters by author, and `--grep` filters by the text of the commit message:
 
 ```bash
 git log --oneline --author=Budi
@@ -155,7 +155,7 @@ git log --oneline --grep=price
 54c7408 Raise milk coffee price
 ```
 
-Sometimes what you remember is the code itself, not the commit message. The `-S` option (pickaxe) finds commits that added or removed a piece of text:
+Sometimes you remember the code itself, not the commit message. The `-S` option (called the pickaxe) finds commits that added or removed a piece of text:
 
 ```bash
 git log --oneline -S "18000"
@@ -166,11 +166,11 @@ git log --oneline -S "18000"
 54a3968 Start the coffee shop project
 ```
 
-The number `18000` appears in the first commit and disappears in the price increase commit, so both show up. Try changing the text to `"Milk coffee"`: the price increase commit doesn't show up, because the number of times `Milk coffee` appears in that file didn't change.
+The number `18000` appears in the first commit and disappears in the price increase commit, so you see both. Try changing the text to `"Milk coffee"`. Now the price increase commit doesn't show up, because `Milk coffee` appears in that file just as many times as before.
 
 ## Who wrote this line
 
-`git blame` shows the contents of a file, and in front of each line is the last commit that changed it:
+`git blame` shows the contents of a file. In front of each line, you see the last commit that changed it:
 
 ```bash
 git blame menu.txt
@@ -182,16 +182,14 @@ git blame menu.txt
 cc8f6021 (Budi 2026-01-05 09:04:00 +0700 3) Toast 15000
 ```
 
-Each line starts with a short hash, the author's name, the time, and the line number. The milk coffee line points to `54c7408e`, the price increase commit that was opened earlier with `git show HEAD~2`, and the toast line comes from Budi's commit. The hash in `git blame` is a little longer than usual, but it can be used in `git show` directly.
+Each line starts with a short hash, the author's name, the time, and the line number. The milk coffee line points to `54c7408e`, the price increase commit that we opened earlier with `git show HEAD~2`. The toast line comes from Budi's commit. The hash in `git blame` is a little longer than usual, but you can use it directly in `git show`.
 
 <Aside type="tip" title="If an AI agent does the work">
-If an agent says the fix is in a certain commit, check it yourself. `git show --stat <hash>` shows the files that commit touched, and `git show <hash>` shows its diff. A change not mentioned in the commit message, for example a config file that also changed, is worth asking about before you accept it.
+If an agent says that the fix is in a certain commit, check it yourself. `git show --stat <hash>` shows the files that the commit touched, and `git show <hash>` shows its diff. If you find a change that the commit message doesn't mention, for example in a config file, ask about it before you accept the commit.
 </Aside>
 
 ## Summary
 
-- `git log` shows the full history, `--oneline` shortens it, and `--graph --all` draws every branch.
-- `git show` opens one commit. Point at the commit with a short hash or the notation `HEAD~1`, `HEAD~2`.
-- `--stat` sums up the changes as a list of files, while `-p` shows the full diff.
-- `-- <file>`, `--author`, `--grep`, and `-S` filter history by file, author, message, and the content of changes.
-- `git blame` shows the last commit that changed each line of a file.
+`git log` shows the full history, `--oneline` shortens it, and `--graph --all` draws every branch. `git show` opens one commit, and you point at it with a short hash or with `HEAD~1`, `HEAD~2`. `--stat` sums up the changes as a list of files, and `-p` shows the full diff.
+
+To filter the history, use `-- <file>` for a file, `--author` for an author, `--grep` for the message, and `-S` for the changed text itself. `git blame` shows the last commit that changed each line of a file.

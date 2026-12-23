@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Rani is putting together the rainy season menu when Budi says the closing time in `README.md` is misspelled. The new menu isn't ready to commit, yet the closing time fix has to be done right now.
+You're doing a puzzle on the dinner table, and suddenly guests arrive. You slide the half-finished puzzle onto a board, put it away, and take it out again later. `git stash` is that board. Rani is working on the menu for the rainy season when Budi says that the closing time in `README.md` is wrong. The new menu isn't ready to commit, but she has to fix the closing time right now.
 
 <details>
 <summary>Set up the practice repo</summary>
@@ -25,7 +25,7 @@ git commit -q -m "Add initial menu"
 
 ## Saving half-finished work
 
-`git stash` saves changes that haven't been committed into a separate place, then returns the working tree to the state of the last commit. Rani has changed `menu.txt` and created a new file, `promo.txt`:
+`git stash` saves changes that you haven't committed in a separate place, then puts the working tree back to the last commit. Rani has changed `menu.txt` and created a new file, `promo.txt`:
 
 ```bash
 printf 'Ginger drink 12000\nGinger coffee 16000\n' >> menu.txt
@@ -39,7 +39,7 @@ Saved working directory and index state On main: rainy season menu
 ?? promo.txt
 ```
 
-`menu.txt` is saved, but `promo.txt` was left behind. By default, stash only deals with files Git already tracks. Bring it back first with `pop` (covered below), then do it again with `-u` so untracked files are saved too:
+Git saved `menu.txt`, but it left `promo.txt` behind. By default, stash only handles files that Git already tracks. Bring the changes back first with `pop` (more about that below), then do it again with `-u`, so untracked files are saved too:
 
 ```bash
 git stash pop -q
@@ -51,7 +51,7 @@ git status --short
 Saved working directory and index state On main: rainy season menu
 ```
 
-This time `git status --short` prints nothing, a sign that the working tree is clean. The text from `-m` becomes the label of the stash. A plain `git stash` also saves the changes, but its label is automatically `WIP on main` followed by the last commit, and labels like that are hard to tell apart when there are many stashes.
+This time `git status --short` prints nothing, which means the working tree is clean. The text from `-m` becomes the label of the stash. A plain `git stash` also saves the changes, but then the label is `WIP on main` followed by the last commit. When you have many stashes, it's hard to tell labels like that apart.
 
 With a clean working tree, Rani fixes the closing time:
 
@@ -67,7 +67,7 @@ git commit -am "Fix closing time"
 
 ## Looking inside a stash
 
-The list of stashes and their contents can be seen at any time:
+You can look at the list of stashes and their contents at any time:
 
 ```bash
 git stash list
@@ -87,11 +87,11 @@ index 8dfe230..39dc90b 100644
 +Ginger coffee 16000
 ```
 
-`stash@{0}` is always the newest stash, and older ones shift to `stash@{1}`, `stash@{2}`, and so on. The diff above only holds `menu.txt`, because `git stash show` hides untracked files. Add `--include-untracked` if you want to see `promo.txt` too.
+`stash@{0}` is always the newest stash, and older ones move to `stash@{1}`, `stash@{2}`, and so on. The diff above only holds `menu.txt`, because `git stash show` hides untracked files. Add `--include-untracked` if you want to see `promo.txt` too.
 
 ## pop or apply
 
-The closing time is sorted out, so it's time to get back to the menu:
+Rani has fixed the closing time, so she can go back to the menu:
 
 ```bash
 git stash pop
@@ -112,15 +112,15 @@ no changes added to commit (use "git add" and/or "git commit -a")
 Dropped refs/stash@{0} (fff1c2717be50a457d2d8c97192db5dc381b3d8a)
 ```
 
-`pop` brings back the changes, then removes the stash from the list, as the `Dropped` line shows. `git stash apply` also brings back the changes, but keeps the stash. That is useful if the same changes need to go onto several branches. A stash you no longer need is thrown away with `git stash drop`.
+`pop` brings back the changes, then removes the stash from the list, as you can see in the `Dropped` line. `git stash apply` also brings back the changes, but it keeps the stash. That's useful if you want the same changes on several branches. When you no longer need a stash, throw it away with `git stash drop`.
 
 <Aside type="caution">
-If the contents of a stash clash with commits that came in later, `pop` stops with `CONFLICT` and writes `The stash entry is kept in case you need it again.` Resolve the conflict as in the chapter [Resolving Conflicts](../../branch/conflicts/), then throw away the stash itself with `git stash drop`.
+If a stash clashes with commits that came in later, `pop` stops with `CONFLICT` and writes `The stash entry is kept in case you need it again.` Resolve the conflict as in the chapter [Resolving Conflicts](../../branch/conflicts/), then throw away the stash yourself with `git stash drop`.
 </Aside>
 
 ## An alternative: a WIP commit on a branch
 
-A stash is easy to forget, because it doesn't show up in `git log` and isn't pushed. If the work is going to be left for a longer time, a temporary commit on a branch of its own is safer. `git add -A` takes in every change, including new files:
+It's easy to forget a stash, because it doesn't show up in `git log` and it isn't pushed. If you're going to leave the work for a longer time, a temporary commit on its own branch is safer. `git add -A` takes in every change, including new files:
 
 ```bash
 git switch -c wip-rainy-season
@@ -137,15 +137,14 @@ Switched to a new branch 'wip-rainy-season'
 Switched to branch 'main'
 ```
 
-`main` is clean again, while the earlier work is safe on the branch `wip-rainy-season` and can be pushed as a backup. When you pick it up again, tidy that WIP commit with `git commit --amend` before submitting it through a pull request.
+`main` is clean again. The earlier work is safe on the branch `wip-rainy-season`, and you can push it as a backup. When you come back to it, clean up that WIP commit with `git commit --amend` before you open a pull request.
 
 <Aside type="tip" title="If an AI agent does the work">
-An agent may run `git stash` so tests run on a clean working tree, then forget to bring the changes back. After the agent's session ends, run `git stash list`. If there is an entry you don't recognize, look at its contents with `git stash show -p --include-untracked stash@{0}` before deciding to pop or drop it.
+An agent may run `git stash` so that the tests run on a clean working tree, then forget to bring the changes back. After the agent's session ends, run `git stash list`. If you see an entry you don't recognize, look inside with `git stash show -p --include-untracked stash@{0}` before you decide to pop or drop it.
 </Aside>
 
 ## Summary
 
-- `git stash push -m "message"` saves uncommitted changes and cleans the working tree. Add `-u` so untracked files are saved too.
-- `git stash list` shows the stashes with `stash@{0}` as the newest, and `git stash show -p` shows their contents.
-- `pop` brings the changes back and removes the stash, while `apply` leaves it in place. When there is a conflict, the stash isn't removed.
-- Work that will be left for a long time is safer as a WIP commit on its own branch.
+`git stash push -m "message"` saves uncommitted changes and cleans the working tree. Add `-u` to save untracked files too. `git stash list` shows the stashes, with `stash@{0}` as the newest, and `git stash show -p` shows what's in them.
+
+`pop` brings the changes back and removes the stash, and `apply` leaves the stash in place. If there's a conflict, `pop` keeps the stash as well. If you're going to leave your work for a long time, a WIP commit on its own branch is safer.
